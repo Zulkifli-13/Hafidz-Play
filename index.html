@@ -861,9 +861,9 @@
       </div>
 
       <!-- SUB-TAB 3: BELAJAR BACA QUR'AN BERTAHAP -->
-      <div id="iqra-section-quran" class="hidden space-y-5">
-        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="iqra-section-quran" class="hidden space-y-4">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-3.5 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-black uppercase tracking-wider">
                 Jembatan Sebelum Hafalan Surah
@@ -877,21 +877,21 @@
             </div>
 
             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start shrink-0">
-              <button type="button" id="iqra-qmode-read-btn" onclick="setIqraQuranPracticeMode('read')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs">
+              <button type="button" id="iqra-qmode-read-btn" onclick="setIqraQuranPracticeMode('read')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs">
                 Mode Baca &amp; Eja
               </button>
-              <button type="button" id="iqra-qmode-arrange-btn" onclick="setIqraQuranPracticeMode('arrange')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950">
+              <button type="button" id="iqra-qmode-arrange-btn" onclick="setIqraQuranPracticeMode('arrange')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold transition text-stone-600 hover:text-emerald-950">
                 Mode Susun Urutan
               </button>
             </div>
           </div>
 
-          <div id="iqra-quran-stage-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+          <div id="iqra-quran-stage-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 sm:gap-2"></div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div id="iqra-quran-lesson-list" class="lg:col-span-5 space-y-2.5"></div>
-          <div id="iqra-quran-practice-panel" class="lg:col-span-7 bg-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+          <div id="iqra-quran-lesson-list" class="lg:col-span-5 space-y-2"></div>
+          <div id="iqra-quran-practice-panel" class="lg:col-span-7 bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-6 shadow-sm"></div>
         </div>
       </div>
 
@@ -4027,22 +4027,23 @@
 
       const { stage, lesson, lessonIdx } = getActiveQuranLesson();
 
-      stageTabsEl.innerHTML = QURAN_STAGES.map(st => {
+      stageTabsEl.innerHTML = QURAN_STAGES.map((st, idx) => {
         const active = st.id === stage.id;
+        const isFifthOddMobile = idx === QURAN_STAGES.length - 1 ? 'col-span-2 sm:col-span-1' : '';
         return `
           <button
             type="button"
             onclick="selectIqraQuranStage('${st.id}')"
-            class="p-2.5 rounded-2xl border-2 text-left transition ${
+            class="${isFifthOddMobile} px-2.5 py-2 sm:p-2.5 rounded-xl sm:rounded-2xl border-2 text-left transition ${
               active
                 ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
                 : 'bg-slate-50 text-stone-700 border-slate-200 hover:border-emerald-400'
             }"
           >
-            <div class="text-[10px] font-black uppercase tracking-wider ${active ? 'text-amber-300' : 'text-emerald-700'}">
+            <div class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider ${active ? 'text-amber-300' : 'text-emerald-700'}">
               ${st.shortTitle}
             </div>
-            <div class="text-xs font-extrabold truncate mt-0.5">
+            <div class="text-[11px] sm:text-xs font-extrabold truncate mt-0.5">
               ${st.title.replace(/^Tahap \d+:\s*/, '')}
             </div>
           </button>
@@ -4050,35 +4051,37 @@
       }).join('');
 
       lessonListEl.innerHTML = `
-        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3">
           <div class="text-xs font-black text-amber-950">${stage.title}</div>
-          <p class="text-xs text-stone-600 mt-1 leading-relaxed font-medium">${stage.goal}</p>
+          <p class="text-[11px] sm:text-xs text-stone-600 mt-0.5 leading-snug sm:leading-relaxed font-medium">${stage.goal}</p>
         </div>
-        ${stage.lessons.map((item, idx) => {
-          const active = idx === lessonIdx;
-          const vCount = (item.variants || []).length;
-          const isRead = Boolean(iqraState.quranReadDoneMap[`${item.id}_0`]);
-          return `
-            <button
-              type="button"
-              onclick="selectIqraQuranLesson(${idx})"
-              class="w-full p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2 ${
-                active
-                  ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-2xs'
-                  : 'bg-white border-emerald-100 text-stone-700 hover:border-emerald-300'
-              }"
-            >
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-black truncate">${item.title}</div>
-                <div class="text-[11px] font-semibold text-stone-500 truncate mt-0.5">${item.focus} • ${vCount} contoh</div>
-              </div>
-              ${isRead
-                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black shrink-0">Dibaca</span>'
-                : '<i class="fa-solid fa-chevron-left text-xs text-emerald-600 shrink-0"></i>'
-              }
-            </button>
-          `;
-        }).join('')}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+          ${stage.lessons.map((item, idx) => {
+            const active = idx === lessonIdx;
+            const vCount = (item.variants || []).length;
+            const isRead = Boolean(iqraState.quranReadDoneMap[`${item.id}_0`]);
+            return `
+              <button
+                type="button"
+                onclick="selectIqraQuranLesson(${idx})"
+                class="w-full px-3.5 py-2.5 sm:p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2 ${
+                  active
+                    ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-2xs'
+                    : 'bg-white border-emerald-100 text-stone-700 hover:border-emerald-300'
+                }"
+              >
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-black truncate">${item.title}</div>
+                  <div class="text-[11px] font-semibold text-stone-500 truncate mt-0.5">${item.focus} • ${vCount} contoh</div>
+                </div>
+                ${isRead
+                  ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black shrink-0">Dibaca</span>'
+                  : '<i class="fa-solid fa-chevron-left text-xs text-emerald-600 shrink-0"></i>'
+                }
+              </button>
+            `;
+          }).join('')}
+        </div>
       `;
 
       renderIqraQuranPracticePanel();
