@@ -851,7 +851,7 @@
             Panduan Tajwid Dasar
           </h3>
           <p class="text-xs sm:text-sm text-stone-600 mt-0.5 leading-relaxed">
-            Pelajari kaidah pokok bacaan Al-Qur'an lengkap dengan huruf pemicu, contoh lafaz, dan cara membaca.
+            Pelajari kaidah pokok bacaan Al-Qur'an. Klik kartu hukum tajwid untuk membuka penjelasan panjang dan mendetail.
           </p>
 
           <div id="iqra-tajwid-category-tabs" class="mt-4 flex flex-wrap gap-2"></div>
@@ -912,7 +912,10 @@
       </div>
     </section>
 
-  </main>
+    <!-- MODAL DETAIL TAJWID -->
+    <div id="tajwidDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div id="tajwidDetailModalCard" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto max-h-[88vh] overflow-y-auto"></div>
+    </div>
 
   <!-- MODAL KONFIRMASI RESET -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -3065,135 +3068,326 @@
     const TAJWID_RULES = {
       'nun-sukun': [
         {
+          id: 'izhar-halqi',
           name: 'Izhar Halqi (Jelas)',
           letters: 'ء ، هـ ، ع ، ح ، غ ، خ',
           exampleArabic: 'مِنْ عِلْمٍ',
           exampleLatin: "min 'ilmin",
           explanation: 'Nun sukun atau tanwin dibaca jelas tanpa dengung ketika bertemu salah satu dari 6 huruf tenggorokan (halqi).',
+          detail: {
+            howToRead: 'Ucapkan huruf nun sukun (نْ) atau bunyi tanwin (-an, -in, -un) secara tegas dan jernih sesuai makhraj ujung lidah tanpa menahan dengung di hidung (ghunnah), lalu langsung lanjutkan ke huruf tenggorokan di depannya.',
+            mushafSign: 'Pada mushaf standar (seperti Madinah/LPMQ), nun sukun umumnya bertanda sukun kecil (ـْ) dan dua harakat tanwin cenderung sejajar/rapat (ـًـ ، ـٍـ ، ـٌـ).',
+            extraExamples: [
+              { ar: 'مَنْ آمَنَ', lat: 'man aamana (Hamzah)' },
+              { ar: 'عَلِيمٌ حَكِيمٌ', lat: "'aliimun hakiimun (Ha besar)" },
+              { ar: 'مِنْ غِلٍّ', lat: 'min ghillin (Ghain)' }
+            ],
+            commonMistake: 'Sering terbaca samar atau berdengung (seperti ikhfa/idgham) karena terburu-buru berpindah ke huruf setelahnya.'
+          }
         },
         {
+          id: 'idgham-bighunnah',
           name: 'Idgham Bighunnah (Melebur + Dengung)',
           letters: 'ي ، ن ، م ، و',
           exampleArabic: 'مَنْ يَقُوْلُ',
           exampleLatin: 'may yaquulu',
           explanation: 'Suara dileburkan ke huruf berikutnya sambil mendengung (2 harakat) jika berada di lain kata.',
+          detail: {
+            howToRead: 'Masukkan dan leburkan bunyi nun sukun atau tanwin ke dalam huruf ي ، ن ، م ، و yang ada di depannya sambil mengalirkan dengung (ghunnah) dari pangkal hidung selama 2 harakat.',
+            mushafSign: 'Nun sukun sering tanpa tanda sukun tertulis dan huruf idgham di depannya berharakat (tidak bertasydid), sedangkan tanwin tampak tidak sejajar/beriringan.',
+            extraExamples: [
+              { ar: 'مَنْ يَعْمَلْ', lat: 'may ya\'mal (bertemu Ya)' },
+              { ar: 'مِنْ نِعْمَةٍ', lat: 'min ni\'matin (bertemu Nun)' },
+              { ar: 'خَيْرًا يَرَهُ', lat: 'khayray yarahu (tanwin bertemu Ya)' }
+            ],
+            commonMistake: 'Jika nun sukun dan salah satu huruf tersebut berada dalam satu kata (seperti دُنْيَا ، بُنْيَانٌ ، صِنْوَانٌ ، قِنْوَانٌ), hukumnya bukan idgham bighunnah melainkan Izhar Mutlaq sehingga dibaca jelas.'
+          }
         },
         {
+          id: 'idgham-bilaghunnah',
           name: 'Idgham Bilaghunnah (Melebur Tanpa Dengung)',
           letters: 'ل ، ر',
           exampleArabic: 'مِنْ رَبِّهِمْ',
           exampleLatin: 'mir rabbihim',
           explanation: 'Suara nun sukun/tanwin dileburkan ke Lam atau Ra tanpa disertai dengung.',
+          detail: {
+            howToRead: 'Lelehkan bunyi nun sukun atau tanwin langsung ke huruf Lam (ل) atau Ra (ر) secara penuh tanpa menahan dengung di hidung (0 harakat dengung).',
+            mushafSign: 'Huruf ل atau ر setelah nun sukun/tanwin biasanya tampak bertasydid (ـّ) sebagai penanda peleburan sempurna.',
+            extraExamples: [
+              { ar: 'مِنْ لَدُنْهُ', lat: 'mil ladunhu (bertemu Lam)' },
+              { ar: 'غَفُورٌ رَحِيمٌ', lat: 'ghafuurur rahiim (tanwin bertemu Ra)' }
+            ],
+            commonMistake: 'Menahan dengung saat bertemu Ra atau Lam padahal kaidah dasarnya melebur tanpa dengung.'
+          }
         },
         {
+          id: 'iqlab',
           name: 'Iqlab (Mengubah ke Bunyi Mim)',
           letters: 'ب',
           exampleArabic: 'مِنْ بَعْدِ',
           exampleLatin: "mim ba'di",
           explanation: 'Nun sukun atau tanwin berubah menjadi bunyi "m" yang didengungkan saat bertemu huruf Ba.',
+          detail: {
+            howToRead: 'Ganti bunyi huruf nun menjadi bunyi huruf mim yang lembut dengan merapatkan bibir secara ringan (tanpa menekan keras hingga memantul/menjepit berlebihan) disertai dengung 2 harakat.',
+            mushafSign: 'Sering ditandai dengan huruf mim kecil (مـ) di atas nun sukun atau di dekat tanwin sebelum huruf Ba.',
+            extraExamples: [
+              { ar: 'مِنْ بَعْدِهِ', lat: 'mim ba\'dihi' },
+              { ar: 'سَمِيعٌ بَصِيرٌ', lat: 'samii\'um bashiir' }
+            ],
+            commonMistake: 'Membunyikan huruf nun terlebih dahulu sebelum menutup bibir, atau menekan bibir terlalu keras.'
+          }
         },
         {
+          id: 'ikhfa-haqiqi',
           name: 'Ikhfa Haqiqi (Samar + Dengung)',
           letters: '15 huruf selain izhar, idgham, dan iqlab',
           exampleArabic: 'مِنْ قَبْلُ',
           exampleLatin: 'min qablu',
           explanation: 'Bacaan disamarkan antara jelas dan lebur dengan dengung 2 harakat serta menyesuaikan tebal/tipis huruf berikutnya.',
+          detail: {
+            howToRead: 'Samar-kan bunyi nun sukun/tanwin dengan memposisikan lidah mendekati makhraj huruf ikhfa berikutnya (tanpa menempelkan lidah seperti nun jelas) sambil menahan dengung 2 harakat.',
+            mushafSign: 'Nun sukun umumnya tidak diberi tanda sukun, dan huruf setelahnya tidak bertasydid.',
+            extraExamples: [
+              { ar: 'مِنْ تَحْتِهَا', lat: 'min tahtihaa (tipis)' },
+              { ar: 'مِنْ طَيِّبَاتِ', lat: 'min thayyibaati (tebal)' },
+              { ar: 'كُنْتُمْ', lat: 'kuntum (samar sebelum Ta)' }
+            ],
+            commonMistake: 'Membaca nun terlalu jelas seperti Izhar atau menempelkan ujung lidah penuh di langit-langit.'
+          }
         },
       ],
       'mim-sukun': [
         {
+          id: 'ikhfa-syafawi',
           name: 'Ikhfa Syafawi',
           letters: 'ب',
           exampleArabic: 'تَرْمِيْهِمْ بِحِجَارَةٍ',
           exampleLatin: 'tarmiihim bihijaarah',
           explanation: 'Mim sukun bertemu Ba dibaca samar dengan dengung sekitar 2 harakat.',
+          detail: {
+            howToRead: 'Katupkan kedua bibir secara lembut tanpa menekan keras saat mim sukun bertemu Ba, lalu tahan dengung selama 2 harakat sebelum membuka bibir ke huruf Ba.',
+            mushafSign: 'Mim sukun umumnya tidak bertanda sukun di mushaf dan langsung diikuti huruf ب.',
+            extraExamples: [
+              { ar: 'وَمَا هُمْ بِخَارِجِينَ', lat: 'wa maa hum bikhaarijiin' },
+              { ar: 'تَنْبِئُهُمْ بِمَا', lat: 'tanbi-uhum bimaa' }
+            ],
+            commonMistake: 'Mengatupkan bibir terlalu rapat dan keras hingga suara terputus atau terdengar seperti mim mati biasa tanpa dengung.'
+          }
         },
         {
+          id: 'idgham-mitslain',
           name: 'Idgham Mitslain / Mimi',
           letters: 'م',
           exampleArabic: 'لَهُمْ مَا',
           exampleLatin: 'lahum maa',
           explanation: 'Mim sukun bertemu Mim berharakat disatukan menjadi satu Mim bertasydid dengan dengung 2 harakat.',
+          detail: {
+            howToRead: 'Satukan mim sukun dengan mim berharakat di depannya menjadi satu bunyi mim yang ditekan dan didengungkan selama 2 harakat.',
+            mushafSign: 'Mim pertama biasanya tidak bertanda sukun dan mim kedua bertanda tasydid (مّ).',
+            extraExamples: [
+              { ar: 'لَهُمْ مَا يَشَاءُونَ', lat: 'lahum maa yasyaa-uun' },
+              { ar: 'فِي قُلُوبِهِمْ مَرَضٌ', lat: 'fii quluubihim maradh' }
+            ],
+            commonMistake: 'Membaca dua kali terputus tanpa menahan dengung 2 harakat.'
+          }
         },
         {
+          id: 'izhar-syafawi',
           name: 'Izhar Syafawi',
           letters: 'Selain huruf م dan ب',
           exampleArabic: 'هُمْ فِيْهَا',
           exampleLatin: 'hum fiihaa',
           explanation: 'Mim sukun dibaca jelas di bibir tanpa mendengung panjang.',
+          detail: {
+            howToRead: 'Baca mim sukun dengan jelas dari pertemuan dua bibir lalu langsung ke huruf berikutnya tanpa menahan dengung—terutama saat bertemu huruf و atau ف.',
+            mushafSign: 'Mim sukun tampak bertanda sukun (مْ) sebelum huruf selain mim dan ba.',
+            extraExamples: [
+              { ar: 'عَلَيْهِمْ وَلَا', lat: '\'alayhim wa laa (waspada dengung berlebih)' },
+              { ar: 'هُمْ فِيهَا خَالِدُونَ', lat: 'hum fiihaa khaaliduun' }
+            ],
+            commonMistake: 'Menyamarkan atau mendengungkan mim sukun terlalu panjang saat bertemu huruf Wau (و) atau Fa (ف).'
+          }
         },
       ],
       'qalqalah-ghunnah': [
         {
+          id: 'qalqalah',
           name: 'Qalqalah Sughra & Kubra',
           letters: 'ق ، ط ، ب ، ج ، د',
           exampleArabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
           exampleLatin: 'qul huwallahu ahad',
           explanation: 'Pantulan suara pada huruf qalqalah yang bersukun: pantulan kecil di tengah kata (sughra) dan lebih tegas saat waqaf (kubra).',
+          detail: {
+            howToRead: 'Pantulkan makhraj huruf ق ، ط ، ب ، ج ، د secara murni dan seimbang tanpa menyeret ke vokal harakat tertentu (a/i/u) secara berlebihan. Pantulan lebih ringan di tengah kalimat (sughra) dan lebih jelas saat berhenti/waqaf (kubra).',
+            mushafSign: 'Huruf memiliki tanda sukun asli di tengah kata atau menjadi sukun karena berhenti (waqaf) di akhir kata/ayat.',
+            extraExamples: [
+              { ar: 'يَدْخُلُونَ', lat: 'yadkhuluuna (Dal sukun di tengah — sughra)' },
+              { ar: 'وَالْفَلَقِ ← وَالْفَلَقْ', lat: 'wal-falaq (Qaf sukun saat waqaf — kubra)' },
+              { ar: 'مُحِيطٌ ← مُحِيطْ', lat: 'muhiith (Tha sukun saat waqaf)' }
+            ],
+            commonMistake: 'Menambahkan vokal "e" atau "a" yang terlalu tebal/panjang di akhir pantulan hingga mengubah bunyi.'
+          }
         },
         {
+          id: 'ghunnah',
           name: 'Ghunnah Musyaddadah',
           letters: 'نّ ، مّ',
           exampleArabic: 'إِنَّ ، ثُمَّ',
           exampleLatin: 'inna, tsumma',
           explanation: 'Huruf Nun dan Mim yang bertasydid wajib ditahan dengungnya selama 2 harakat.',
+          detail: {
+            howToRead: 'Tekan huruf Nun (نّ) atau Mim (مّ) yang bertasydid sambil menahan suara dengung di pangkal hidung selama 2 harakat (kurang lebih satu ayunan ketukan sedang), kemudian lepaskan ke harakat huruf tersebut.',
+            mushafSign: 'Terdapat tanda tasydid (ـّ) di atas huruf ن atau م.',
+            extraExamples: [
+              { ar: 'إِنَّ اللَّهَ', lat: 'innallaaha' },
+              { ar: 'عَمَّ يَتَسَاءَلُونَ', lat: '\'amma yatasaa-aluun' }
+            ],
+            commonMistake: 'Membaca tasydid terlalu cepat tanpa menahan dengung 2 harakat.'
+          }
         },
       ],
       'mad': [
         {
+          id: 'mad-thabii',
           name: 'Mad Thabi\'i (Mad Asli)',
           letters: 'ا (setelah fathah) ، وْ (setelah dhammah) ، يْ (setelah kasrah)',
           exampleArabic: 'قَالَ ، يَقُوْلُ ، قِيْلَ',
           exampleLatin: 'qaala, yaquulu, qiila',
           explanation: 'Panjang bacaan standar 2 harakat (sekitar 1 ayunan ketukan normal) selama tidak diikuti hamzah atau sukun.',
+          detail: {
+            howToRead: 'Panangkan bunyi harakat fathah sebelum Alif (ا), dhammah sebelum Wau sukun (وْ), atau kasrah sebelum Ya sukun (يْ) dengan durasi konsisten 2 harakat.',
+            mushafSign: 'Huruf mad umumnya tanpa tanda sukun (pada mushaf tertentu) atau bertanda harakat panjang/alif kecil (khath/mad asli).',
+            extraExamples: [
+              { ar: 'نُوْحِيْهَا', lat: 'nuuhiihaa (memiliki tiga mad thabi\'i beruntun)' },
+              { ar: 'مَالِكِ', lat: 'maaliki (alif berdiri setelah Mim)' }
+            ],
+            commonMistake: 'Membaca mad terlalu pendek (hanya 1 harakat seperti harakat biasa) atau memanjangkannya berlebihan tanpa sebab mad far\'i.'
+          }
         },
       ],
       'alif-lam': [
         {
+          id: 'lam-qamariyah',
           name: 'Alif Lam Qamariyah (Izhar Qamari)',
           letters: 'ء ، ب ، غ ، ح ، ج ، ك ، و ، خ ، ف ، ع ، ق ، ي ، م ، هـ (ابْغِ حَجَّكَ وَخَفْ عَقِيْمَهُ)',
           exampleArabic: 'الْحَمْدُ ، الْكَوْثَرُ',
           exampleLatin: 'al-hamdu, al-kawtsaru',
           explanation: 'Lam sukun pada ال dibaca jelas (izhar) dengan tanda sukun tertulis dan diikuti huruf yang tidak bertasydid.',
+          detail: {
+            howToRead: 'Lafalkan bunyi "al" dengan jelas pada huruf Lam sukun sebelum berpindah ke huruf qamariyah setelahnya.',
+            mushafSign: 'Huruf Lam pada ال memiliki tanda sukun (الْ) dan huruf setelahnya tidak bertasydid.',
+            extraExamples: [
+              { ar: 'الْأَرْضِ', lat: 'al-ardhi' },
+              { ar: 'الْغَفُورُ', lat: 'al-ghafuur' }
+            ],
+            commonMistake: 'Menghilangkan bunyi "l" pada kata yang diawali ال qamariyah.'
+          }
         },
         {
+          id: 'lam-syamsiyah',
           name: 'Alif Lam Syamsiyah (Idgham Syamsi)',
           letters: 'ط ، ث ، ص ، ر ، ت ، ض ، ذ ، ن ، د ، س ، ظ ، ز ، ش ، ل (14 huruf)',
           exampleArabic: 'الشَّمْسُ ، النَّاسُ',
           exampleLatin: 'asy-syamsu, an-naasu',
           explanation: 'Bunyi "al" melebur langsung ke huruf syamsiyah setelahnya yang umumnya bertasydid, sehingga bunyi "l" tidak terdengar.',
+          detail: {
+            howToRead: 'Langsung ucapkan huruf syamsiyah setelah hamzah washal tanpa membunyikan huruf Lam (ل), dan tahan dengung 2 harakat bila huruf syamsiyahnya adalah Nun (نّ).',
+            mushafSign: 'Huruf Lam pada ال tidak berharakat sukun dan huruf syamsiyah setelahnya bertasydid (ـّ).',
+            extraExamples: [
+              { ar: 'الرَّحْمَٰنِ', lat: 'ar-rahmaan (melebur ke Ra bertasydid)' },
+              { ar: 'الطَّامَّةُ', lat: 'ath-thaammah (melebur ke Tha bertasydid)' }
+            ],
+            commonMistake: 'Membunyikan huruf "l" ("al-syamsu" atau "al-naasu") padahal hurufnya syamsiyah.'
+          }
         },
       ],
       'tafkhim-tarqiq': [
         {
+          id: 'hukum-ra',
           name: 'Hukum Ra (Tebal & Tipis)',
           letters: 'ر',
           exampleArabic: 'رَبُّنَا ، رِزْقًا',
           exampleLatin: 'rabbunaa (tebal), rizqan (tipis)',
           explanation: 'Ra dibaca tebal (tafkhim) jika berharakat fathah/dhammah atau sukun setelah fathah/dhammah; dibaca tipis (tarqiq) jika berharakat kasrah atau sukun setelah kasrah asli.',
+          detail: {
+            howToRead: 'Perhatikan harakat huruf Ra itu sendiri maupun harakat huruf sebelum Ra ketika Ra bersukun. Untuk Ra tebal (tafkhim), pangkal lidah sedikit terangkat sehingga bunyi "r" terasa penuh dan bulat; untuk Ra tipis (tarqiq), lidah berada pada posisi datar/rendah sehingga bunyi "r" ringan dan jernih.',
+            mushafSign: 'Umumnya tidak ada tanda khusus berbeda; perhatikan harakat fathah/dhammah/kasrah atau sukun pada huruf ر.',
+            extraExamples: [
+              { ar: 'رَحْمَةً', lat: 'rahmah (tebal — Ra fathah)' },
+              { ar: 'فِرْعَوْنَ', lat: "fir'awn (tipis — Ra sukun setelah kasrah asli)" }
+            ],
+            commonMistake: 'Membaca Ra kasrah terlalu tebal atau menggetarkan ujung lidah secara berlebihan.'
+          }
         },
         {
+          id: 'lafadz-allah',
           name: 'Lafadz Allah (Jalalah)',
           letters: 'اللّٰه',
           exampleArabic: 'هُوَ اللَّهُ ، بِسْمِ اللَّهِ',
           exampleLatin: 'huwallahu (tebal), bismillahi (tipis)',
           explanation: 'Lam pada lafaz Allah dibaca tebal jika didahului fathah atau dhammah, dan dibaca tipis jika didahului kasrah.',
+          detail: {
+            howToRead: 'Lihat harakat huruf terakhir tepat sebelum lafaz Allah (اللّٰه). Jika didahului fathah (-َ) atau dhammah (-ُ), bunyi Lam dibaca tebal (tafkhim); jika didahului kasrah (-ِ), bunyi Lam dibaca tipis (tarqiq).',
+            mushafSign: 'Pada lafaz اللّٰه terdapat tasydid di atas Lam dan alif kecil (kharijah) di atasnya.',
+            extraExamples: [
+              { ar: 'نَصْرُ اللَّهِ', lat: 'nashrullahi (tebal — didahului dhammah)' },
+              { ar: 'قُلِ اللَّهُمَّ', lat: 'qulillahumma (tipis — didahului kasrah)' }
+            ],
+            commonMistake: 'Menyamakan seluruh lafaz Allah dengan satu cara baca saja tanpa melihat harakat sebelumnya.'
+          }
         },
       ],
       'waqaf': [
         {
+          id: 'waqaf-sukun',
           name: 'Waqaf & Sukun Akhir Ayat',
           letters: 'مـ ، لا ، ج ، صلى ، قلى',
           exampleArabic: 'الْعَالَمِينَ ← الْعَالَمِينْ',
           exampleLatin: 'al-\'aalamiina → al-\'aalamiin',
           explanation: 'Saat berhenti (waqaf) di akhir kata/ayat, harakat terakhir umumnya disukunkan (atau mengikuti kaidah mad \'aridh lissukun / qalqalah kubra bila huruf qalqalah).',
+          detail: {
+            howToRead: [
+              'Hentikan suara pada huruf terakhir kata/ayat lalu matikan (sukun) harakat akhirnya.',
+              'Jika sebelum huruf terakhir terdapat huruf mad (ا ، وْ ، يْ), panjang bacaan saat berhenti dapat dipanjangkan 2, 4, atau 6 harakat secara konsisten (Mad \'Aridh Lissukun).',
+              'Jika huruf terakhir yang disukunkan termasuk huruf qalqalah (ق ، ط ، ب ، ج ، د), berikan pantulan yang jelas saat berhenti (Qalqalah Kubra).'
+            ],
+            mushafSign: 'Tanda nomor ayat (seperti ﴿١﴾) atau simbol waqaf di atas/akhir kata.',
+            extraExamples: [
+              { ar: 'أَحَدٌ ← أَحَدْ', lat: 'ahad', note: 'Dal disukunkan dengan pantulan qalqalah kubra saat berhenti' },
+              { ar: 'نَسْتَعِينُ ← نَسْتَعِينْ', lat: "nasta'iin", note: 'Nun disukunkan dengan mad \'aridh lissukun (2, 4, atau 6 harakat)' }
+            ],
+            commonMistake: 'Tetap membunyikan vokal akhir (-u / -i / -un / -in) saat berhenti penuh di akhir ayat.'
+          }
         },
         {
-          name: 'Tanda Waqaf Umum',
-          letters: 'مـ (wajib berhenti) ، لا (jangan berhenti) ، ج (boleh berhenti/lanjut)',
+          id: 'tanda-waqaf',
+          name: 'Tanda Waqaf Umum (Rincian Per Tanda)',
+          letters: 'مـ ، لا ، ج ، صلى ، قلى ، ۛ ... ۛ ، س',
           exampleArabic: 'قَالَ ۖ ثُمَّ',
-          exampleLatin: 'perhatikan tanda di atas/akhir lafaz',
-          explanation: 'Tanda مـ menandakan waqaf lazim (lebih baik berhenti agar makna tidak berubah), sedangkan لا menandakan larangan berhenti pada tanda tersebut bila kalimat bersambung.',
+          exampleLatin: 'panduan berhenti & melanjutkan tiap tanda waqaf',
+          explanation: 'Setiap tanda waqaf pada mushaf memberi petunjuk apakah lebih utama berhenti (waqaf), melanjut (washal), atau boleh memilih salah satunya.',
+          detail: {
+            howToRead: [
+              'مـ (Waqaf Lazim): Wajib/lebih utama berhenti karena jika langsung disambung dikhawatirkan mengubah makna kalimat.',
+              'لا (Laa Washal / Jangan Berhenti): Bila berada di tengah kalimat bersambung, lebih baik jangan berhenti tepat di tanda ini; namun jika di akhir ayat atau terpaksa kehabisan nafas, boleh berhenti lalu ulangi dari kata sebelumnya yang sesuai.',
+              'ج (Waqaf Ja\'iz): Boleh berhenti maupun langsung melanjutkan bacaan dengan kedudukan yang sama baiknya.',
+              'صلى (Al-Washlu Aula): Melanjutkan bacaan (washal) lebih utama daripada berhenti, meskipun berhenti tetap diperbolehkan.',
+              'قلى (Al-Waqfu Aula): Berhenti (waqaf) lebih utama daripada melanjutkan bacaan, meskipun melanjutkan tetap diperbolehkan.',
+              'ۛ ... ۛ (Mu\'anaqah / Muraqabah): Dua titik tiga berpasangan; berhenti pada salah satu tanda saja (jangan berhenti di keduanya dan jangan pula menyambung keduanya bila tidak perlu).',
+              'س (Saktah): Berhenti sejenak (sekitar 2 harakat) tanpa mengambil nafas baru, lalu lanjutkan bacaan.'
+            ],
+            mushafSign: 'Simbol kecil berwarna/berbentuk khusus di atas lafaz atau di antara dua lafaz pada mushaf.',
+            extraExamples: [
+              { ar: 'مـ', lat: 'Waqaf Lazim', note: 'Berhenti untuk menjaga kejelasan makna' },
+              { ar: 'لا', lat: 'Laa Washal', note: 'Utamakan lanjut bila kalimat belum selesai' },
+              { ar: 'ج', lat: 'Waqaf Ja\'iz', note: 'Boleh berhenti atau lanjut' },
+              { ar: 'صلى', lat: 'Al-Washlu Aula', note: 'Lebih utama disambung (washal)' },
+              { ar: 'قلى', lat: 'Al-Waqfu Aula', note: 'Lebih utama berhenti (waqaf)' },
+              { ar: 'ۛ ... ۛ', lat: 'Mu\'anaqah', note: 'Berhenti pada salah satu dari dua tanda berpasangan' },
+              { ar: 'س', lat: 'Saktah', note: 'Berhenti sebentar tanpa ambil nafas lalu lanjut' }
+            ],
+            commonMistake: 'Mengabaikan tanda waqaf sehingga berhenti di tempat yang memotong makna atau menyambung bacaan yang seharusnya berhenti.'
+          }
         },
       ],
     };
@@ -4131,6 +4325,7 @@
       selectedHarakat: 'fathah',
       visitedIds: loadIqraVisitedStorage(),
       activeTajwidCategory: 'nun-sukun',
+      expandedTajwidIds: {},
       quranStageId: 'stage-1',
       quranLessonIdx: 0,
       quranVariantIdx: 0,
@@ -4452,6 +4647,152 @@
       renderIqraTajwidSection();
     }
 
+    function escapeHtmlAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function openTajwidDetailModal(categoryId, ruleIdx) {
+      const rules = TAJWID_RULES[categoryId] || [];
+      const rule = rules[ruleIdx];
+      const modal = document.getElementById('tajwidDetailModal');
+      const card = document.getElementById('tajwidDetailModalCard');
+      if (!rule || !modal || !card) return;
+
+      playSfx('pop');
+
+      const detailObj = rule.detail || {};
+      const steps = Array.isArray(detailObj.howToRead) && detailObj.howToRead.length > 0
+        ? detailObj.howToRead
+        : (typeof detailObj.howToRead === 'string' && detailObj.howToRead.trim()
+            ? [detailObj.howToRead.trim()]
+            : [rule.explanation]);
+
+      const extraExamples = Array.isArray(detailObj.extraExamples) ? detailObj.extraExamples : [];
+      const mushafSignText = detailObj.mushafSign || '';
+      const commonMistakeText = detailObj.commonMistake || '';
+
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3 border-b border-emerald-100 pb-3.5">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+              Penjelasan Lengkap Tajwid
+            </span>
+            <h4 class="text-lg sm:text-xl font-black text-emerald-950 mt-1">
+              ${escapeHtmlAttr(rule.name)}
+            </h4>
+          </div>
+          <button
+            type="button"
+            onclick="closeTajwidDetailModal()"
+            aria-label="Tutup penjelasan"
+            class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 flex items-center justify-center shrink-0 transition"
+          >
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
+          ${escapeHtmlAttr(rule.explanation)}
+        </p>
+
+        <div class="bg-amber-50/75 border border-amber-200 rounded-2xl p-3.5 space-y-1">
+          <div class="text-[11px] font-black uppercase tracking-wider text-amber-800">
+            Huruf / Tanda Terkait
+          </div>
+          <div class="iqra-arabic-glyph text-xl sm:text-2xl font-bold text-emerald-950">
+            ${escapeHtmlAttr(rule.letters)}
+          </div>
+          ${mushafSignText ? `
+            <p class="text-xs text-stone-600 font-medium pt-1">
+              <strong class="text-stone-800 font-extrabold">Ciri di Mushaf:</strong> ${escapeHtmlAttr(mushafSignText)}
+            </p>
+          ` : ''}
+        </div>
+
+        <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3.5 space-y-1.5">
+          <div class="text-[11px] font-black uppercase tracking-wider text-emerald-900">
+            Contoh Utama
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-900">
+              ${escapeHtmlAttr(rule.exampleLatin)}
+            </span>
+            <span class="iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-emerald-950 shrink-0">
+              ${escapeHtmlAttr(rule.exampleArabic)}
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-black uppercase tracking-wider text-emerald-900">
+            Langkah &amp; Cara Membaca
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-stone-700 font-medium">
+            ${steps.map(step => `<li class="leading-relaxed">${escapeHtmlAttr(step)}</li>`).join('')}
+          </ol>
+        </div>
+
+        ${extraExamples.length > 0 ? `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-emerald-900">
+              Kesimpulan Ringkas
+            </div>
+            <div class="space-y-2">
+              ${extraExamples.map(ex => {
+                const exArabic = ex.ar || ex.arabic || '';
+                const exLatin = ex.lat || ex.latin || '';
+                const exNote = ex.note || '';
+                return `
+                  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-slate-800">${escapeHtmlAttr(exLatin)}</div>
+                      ${exNote ? `<div class="text-[11px] text-stone-500 font-medium mt-0.5">${escapeHtmlAttr(exNote)}</div>` : ''}
+                    </div>
+                    <span class="iqra-arabic-glyph text-xl sm:text-2xl font-bold text-emerald-950 shrink-0">
+                      ${escapeHtmlAttr(exArabic)}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${commonMistakeText ? `
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3.5 text-xs text-rose-950 leading-relaxed">
+            <strong class="font-black">Kesalahan yang Sering Terjadi:</strong> ${escapeHtmlAttr(commonMistakeText)}
+          </div>
+        ` : ''}
+
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="closeTajwidDetailModal()"
+            class="w-full btn-3d-green text-white font-black py-2.5 rounded-2xl text-xs sm:text-sm"
+          >
+            Selesai Membaca
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeTajwidDetailModal() {
+      const modal = document.getElementById('tajwidDetailModal');
+      if (modal && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    window.openTajwidDetailModal = openTajwidDetailModal;
+    window.closeTajwidDetailModal = closeTajwidDetailModal;
+
     function renderIqraTajwidSection() {
       const tabsEl = document.getElementById('iqra-tajwid-category-tabs');
       const cardsEl = document.getElementById('iqra-tajwid-cards-container');
@@ -4474,15 +4815,28 @@
         `;
       }).join('');
 
-      const rules = TAJWID_RULES[iqraState.activeTajwidCategory] || [];
+      const catId = iqraState.activeTajwidCategory;
+      const rules = TAJWID_RULES[catId] || [];
       cardsEl.innerHTML = rules
         .map(
-          (rule) => `
-            <article class="bg-white border-2 border-emerald-100 rounded-3xl p-5 shadow-2xs flex flex-col justify-between gap-4 min-w-0">
+          (rule, idx) => `
+            <article
+              role="button"
+              tabindex="0"
+              onclick="openTajwidDetailModal('${catId}', ${idx})"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTajwidDetailModal('${catId}', ${idx});}"
+              class="bg-white border-2 border-emerald-100 hover:border-emerald-400 rounded-3xl p-5 shadow-2xs flex flex-col justify-between gap-4 min-w-0 cursor-pointer transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            >
               <div>
-                <h4 class="text-base sm:text-lg font-black text-emerald-950">
-                  ${rule.name}
-                </h4>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="text-base sm:text-lg font-black text-emerald-950">
+                    ${rule.name}
+                  </h4>
+                  <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-xl shrink-0">
+                    <span>Detail</span>
+                    <i class="fa-solid fa-up-right-from-square text-[10px]"></i>
+                  </span>
+                </div>
                 <p class="text-xs text-stone-600 mt-1 font-semibold">
                   Huruf: <span class="iqra-arabic-glyph text-base font-bold text-emerald-800">${rule.letters}</span>
                 </p>
@@ -5034,7 +5388,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v31';",
+      "const CACHE_NAME = 'hafidz-play-v36';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -5447,10 +5801,22 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
-          setCapsuleMenuOpen(false);
+        if (e.key === 'Escape') {
+          closeTajwidDetailModal();
+          if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+            setCapsuleMenuOpen(false);
+          }
         }
       });
+
+      const tajwidDetailModal = document.getElementById('tajwidDetailModal');
+      if (tajwidDetailModal) {
+        tajwidDetailModal.addEventListener('click', (e) => {
+          if (e.target === tajwidDetailModal) {
+            closeTajwidDetailModal();
+          }
+        });
+      }
 
       document.getElementById('soundBtn').addEventListener('click', (e) => {
         e.stopPropagation();
