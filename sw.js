@@ -1,5 +1,5 @@
-// Nama versi cache untuk penyimpanan offline Hafidz Play (114 Surah)
-const CACHE_NAME = 'hafidz-play-v17';
+// Nama versi cache untuk penyimpanan offline Hafidz Play (114 Surah & Iqra Tajwid)
+const CACHE_NAME = 'hafidz-play-v31';
 
 // Daftar aset utama aplikasi yang wajib disimpan agar bisa dibuka tanpa internet
 const CORE_ASSETS = [
@@ -10,7 +10,9 @@ const CORE_ASSETS = [
   './icon-512.png',
   'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap'
+  'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap',
+  'https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff2',
+  'https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff'
 ];
 
 // Tahap Install: Menyimpan seluruh aset inti ke dalam cache browser/HP
