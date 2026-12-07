@@ -3057,6 +3057,9 @@
       { id: 'mim-sukun', label: 'Mim Sukun' },
       { id: 'qalqalah-ghunnah', label: 'Qalqalah & Ghunnah' },
       { id: 'mad', label: 'Mad Thabi\'i' },
+      { id: 'alif-lam', label: 'Alif Lam' },
+      { id: 'tafkhim-tarqiq', label: 'Tebal & Tipis' },
+      { id: 'waqaf', label: 'Waqaf & Tanda Baca' },
     ];
 
     const TAJWID_RULES = {
@@ -3145,12 +3148,59 @@
           explanation: 'Panjang bacaan standar 2 harakat (sekitar 1 ayunan ketukan normal) selama tidak diikuti hamzah atau sukun.',
         },
       ],
+      'alif-lam': [
+        {
+          name: 'Alif Lam Qamariyah (Izhar Qamari)',
+          letters: 'ء ، ب ، غ ، ح ، ج ، ك ، و ، خ ، ف ، ع ، ق ، ي ، م ، هـ (ابْغِ حَجَّكَ وَخَفْ عَقِيْمَهُ)',
+          exampleArabic: 'الْحَمْدُ ، الْكَوْثَرُ',
+          exampleLatin: 'al-hamdu, al-kawtsaru',
+          explanation: 'Lam sukun pada ال dibaca jelas (izhar) dengan tanda sukun tertulis dan diikuti huruf yang tidak bertasydid.',
+        },
+        {
+          name: 'Alif Lam Syamsiyah (Idgham Syamsi)',
+          letters: 'ط ، ث ، ص ، ر ، ت ، ض ، ذ ، ن ، د ، س ، ظ ، ز ، ش ، ل (14 huruf)',
+          exampleArabic: 'الشَّمْسُ ، النَّاسُ',
+          exampleLatin: 'asy-syamsu, an-naasu',
+          explanation: 'Bunyi "al" melebur langsung ke huruf syamsiyah setelahnya yang umumnya bertasydid, sehingga bunyi "l" tidak terdengar.',
+        },
+      ],
+      'tafkhim-tarqiq': [
+        {
+          name: 'Hukum Ra (Tebal & Tipis)',
+          letters: 'ر',
+          exampleArabic: 'رَبُّنَا ، رِزْقًا',
+          exampleLatin: 'rabbunaa (tebal), rizqan (tipis)',
+          explanation: 'Ra dibaca tebal (tafkhim) jika berharakat fathah/dhammah atau sukun setelah fathah/dhammah; dibaca tipis (tarqiq) jika berharakat kasrah atau sukun setelah kasrah asli.',
+        },
+        {
+          name: 'Lafadz Allah (Jalalah)',
+          letters: 'اللّٰه',
+          exampleArabic: 'هُوَ اللَّهُ ، بِسْمِ اللَّهِ',
+          exampleLatin: 'huwallahu (tebal), bismillahi (tipis)',
+          explanation: 'Lam pada lafaz Allah dibaca tebal jika didahului fathah atau dhammah, dan dibaca tipis jika didahului kasrah.',
+        },
+      ],
+      'waqaf': [
+        {
+          name: 'Waqaf & Sukun Akhir Ayat',
+          letters: 'مـ ، لا ، ج ، صلى ، قلى',
+          exampleArabic: 'الْعَالَمِينَ ← الْعَالَمِينْ',
+          exampleLatin: 'al-\'aalamiina → al-\'aalamiin',
+          explanation: 'Saat berhenti (waqaf) di akhir kata/ayat, harakat terakhir umumnya disukunkan (atau mengikuti kaidah mad \'aridh lissukun / qalqalah kubra bila huruf qalqalah).',
+        },
+        {
+          name: 'Tanda Waqaf Umum',
+          letters: 'مـ (wajib berhenti) ، لا (jangan berhenti) ، ج (boleh berhenti/lanjut)',
+          exampleArabic: 'قَالَ ۖ ثُمَّ',
+          exampleLatin: 'perhatikan tanda di atas/akhir lafaz',
+          explanation: 'Tanda مـ menandakan waqaf lazim (lebih baik berhenti agar makna tidak berubah), sedangkan لا menandakan larangan berhenti pada tanda tersebut bila kalimat bersambung.',
+        },
+      ],
     };
 
     const QURAN_STAGES = [
       {
         id: 'stage-1',
-        stageNum: 1,
         shortTitle: 'Tahap 1',
         title: 'Tahap 1: Huruf & Harakat',
         goal: 'Membiasakan bunyi huruf dasar berharakat fathah (-a), kasrah (-i), dan dhammah (-u) tanpa terputus.',
@@ -3160,361 +3210,146 @@
             title: 'Latihan 1 • Fathah Dasar',
             focus: 'Bunyi -a pendek & jelas',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'كَتَبَ',
-                latin: 'ka - ta - ba',
-                meaning: 'Latihan 3 huruf berharakat fathah berturut-turut.',
-                parts: ['بَ', 'تَ', 'كَ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'جَعَلَ',
-                latin: 'ja - \'a - la',
-                meaning: 'Latihan fathah dari tengah lidah, tenggorokan, dan tepi lidah.',
-                parts: ['لَ', '\'َ', 'جَ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'نَظَرَ',
-                latin: 'na - zha - ra',
-                meaning: 'Latihan membedakan bunyi tipis dan tebal berharakat fathah.',
-                parts: ['رَ', 'ظَ', 'نَ']
-              },
-              {
-                label: 'Contoh 4',
-                arabic: 'خَلَقَ',
-                latin: 'kha - la - qa',
-                meaning: 'Latihan huruf tebal berharakat fathah secara beruntun.',
-                parts: ['قَ', 'لَ', 'خَ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'كَتَبَ', latin: 'ka - ta - ba', meaning: 'Rangkaian 3 huruf berharakat fathah', parts: ['كَ', 'تَ', 'بَ'] },
+              { label: 'Latihan 2', arabic: 'سَجَدَ', latin: 'sa - ja - da', meaning: 'Latihan fathah huruf tipis & jim', parts: ['سَ', 'جَ', 'دَ'] },
+              { label: 'Latihan 3', arabic: 'ذَهَبَ', latin: 'dza - ha - ba', meaning: 'Latihan dzal, ha, dan ba fathah', parts: ['ذَ', 'هَ', 'بَ'] },
+              { label: 'Latihan 4', arabic: 'نَصَرَ', latin: 'na - sha - ra', meaning: 'Latihan nun, shad tebal, dan ra fathah', parts: ['نَ', 'صَ', 'رَ'] },
+            ],
           },
           {
             id: 's1-l2',
             title: 'Latihan 2 • Gabungan Fathah & Kasrah',
             focus: 'Pindah bunyi -a ke -i',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'عَلِمَ',
-                latin: '\'a - li - ma',
-                meaning: 'Perpindahan dari fathah (\'a) ke kasrah (li) lalu fathah (ma).',
-                parts: ['مَ', 'لِ', '\'َ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'سَمِعَ',
-                latin: 'sa - mi - \'a',
-                meaning: 'Latihan kasrah tipis (mi) di tengah kata.',
-                parts: ['\'َ', 'مِ', 'سَ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'رَحِمَ',
-                latin: 'ra - hi - ma',
-                meaning: 'Latihan kasrah dari tenggorokan tengah (hi).',
-                parts: ['مَ', 'حِ', 'رَ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'عَلِمَ', latin: "'a - li - ma", meaning: 'Latihan ain fathah, lam kasrah, mim fathah', parts: ['عَ', 'لِ', 'مَ'] },
+              { label: 'Latihan 2', arabic: 'حَمِدَ', latin: 'ha - mi - da', meaning: 'Latihan ha, mim kasrah, dan dal fathah', parts: ['حَ', 'مِ', 'دَ'] },
+              { label: 'Latihan 3', arabic: 'رَحِمَ', latin: 'ra - hi - ma', meaning: 'Latihan ra, ha kasrah, dan mim fathah', parts: ['رَ', 'حِ', 'مَ'] },
+            ],
           },
           {
             id: 's1-l3',
-            title: 'Latihan 3 • Gabungan Dhammah (-u)',
-            focus: 'Membulatkan bibir saat -u',
+            title: 'Latihan 3 • Fathah, Kasrah & Dhammah',
+            focus: 'Bibir membulat pada bunyi -u',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'كُتِبَ',
-                latin: 'ku - ti - ba',
-                meaning: 'Bibir membulat pada dhammah (ku), lalu tipis pada ti dan ba.',
-                parts: ['بَ', 'تِ', 'كُ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'رُسُلُ',
-                latin: 'ru - su - lu',
-                meaning: 'Rangkaian tiga huruf berharakat dhammah berturut-turut.',
-                parts: ['لُ', 'سُ', 'رُ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'هُدًى',
-                latin: 'hu - dan',
-                meaning: 'Latihan dhammah (hu) di awal kata.',
-                parts: ['دًى', 'هُ']
-              }
-            ]
-          }
-        ]
+              { label: 'Latihan 1', arabic: 'كُتِبَ', latin: 'ku - ti - ba', meaning: 'Dhammah pada kaf, kasrah pada ta, fathah pada ba', parts: ['كُ', 'تِ', 'بَ'] },
+              { label: 'Latihan 2', arabic: 'رُزِقَ', latin: 'ru - zi - qa', meaning: 'Dhammah pada ra, kasrah pada zai, fathah pada qaf', parts: ['رُ', 'زِ', 'قَ'] },
+              { label: 'Latihan 3', arabic: 'ضُرِبَ', latin: 'dhu - ri - ba', meaning: 'Dhammah tebal pada dhad, kasrah pada ra, fathah pada ba', parts: ['ضُ', 'رِ', 'بَ'] },
+            ],
+          },
+        ],
       },
       {
         id: 'stage-2',
-        stageNum: 2,
         shortTitle: 'Tahap 2',
         title: 'Tahap 2: Huruf Bersambung',
-        goal: 'Mengenali perubahan bentuk huruf di awal, tengah, dan akhir kata serta huruf yang tidak menyambung ke kiri.',
+        goal: 'Mengenali bentuk huruf yang berubah di awal, tengah, dan akhir kata serta huruf non-penyambung.',
         lessons: [
           {
             id: 's2-l1',
-            title: 'Latihan 1 • Sambung Awal, Tengah, Akhir',
-            focus: 'Menyambung huruf berbadan utama',
+            title: 'Latihan 1 • Sambung Awal & Tengah',
+            focus: 'Menjaga titik & bentuk huruf',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'يَكْتُبُ',
-                latin: 'yak - tu - bu',
-                meaning: 'Ya di awal, Kaf di tengah, Ta dan Ba menyambung rapi.',
-                parts: ['بُ', 'تُ', 'كْ', 'يَ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'يَسْجُدُ',
-                latin: 'yas - ju - du',
-                meaning: 'Sin di tengah menyambung ke Jim, sedangkan Dal tidak menyambung ke kiri.',
-                parts: ['دُ', 'جُ', 'سْ', 'يَ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'نَعْبُدُ',
-                latin: 'na\' - bu - du',
-                meaning: 'Ain di tengah menyambung ke Ba, lalu Dal berdiri sendiri di akhir.',
-                parts: ['دُ', 'بُ', 'عْ', 'نَ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'يَكْتُبُ', latin: 'yak - tu - bu', meaning: 'Huruf ya di awal, kaf-ta di tengah, ba di akhir', parts: ['يَـ', 'ـكْـ', 'ـتُـ', 'ـبُ'] },
+              { label: 'Latihan 2', arabic: 'يَسْمَعُ', latin: "yas - ma - 'u", meaning: 'Huruf ya di awal, sin-mim di tengah, ain di akhir', parts: ['يَـ', 'ـسْـ', 'ـمَـ', 'ـعُ'] },
+              { label: 'Latihan 3', arabic: 'يَنْصُرُ', latin: 'yan - shu - ru', meaning: 'Huruf ya di awal, nun-shad di tengah, ra di akhir', parts: ['يَـ', 'ـنْـ', 'ـصُـ', 'ـرُ'] },
+            ],
           },
           {
             id: 's2-l2',
-            title: 'Latihan 2 • Huruf Non-Penyambung',
+            title: 'Latihan 2 • Huruf Lepas di Tengah',
             focus: 'Alif, Dal, Dzal, Ra, Zai, Wau',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'ذَٰلِكَ',
-                latin: 'dzaa - li - ka',
-                meaning: 'Dzal tidak menyambung ke Alif kecil, sedangkan Lam menyambung ke Kaf.',
-                parts: ['كَ', 'لِ', 'ذَٰ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'نُورٌ',
-                latin: 'nuu - run',
-                meaning: 'Nun menyambung ke Wau, namun Wau tidak menyambung ke Ra.',
-                parts: ['رٌ', 'وْ', 'نُ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'وَرَاءَ',
-                latin: 'wa - raa - \'a',
-                meaning: 'Wau berdiri sendiri lalu Ra menyambung ke Alif mad.',
-                parts: ['ءَ', 'ا', 'رَ', 'وَ']
-              }
-            ]
-          }
-        ]
+              { label: 'Latihan 1', arabic: 'خَلَقَ', latin: 'kha - la - qa', meaning: 'Huruf sambung hingga qaf di akhir', parts: ['خَـ', 'ـلَـ', 'ـقَ'] },
+              { label: 'Latihan 2', arabic: 'قَدَرَ', latin: 'qa - da - ra', meaning: 'Dal dan ra tidak menyambung ke huruf setelahnya', parts: ['قَـ', 'دَ', 'رَ'] },
+              { label: 'Latihan 3', arabic: 'وَرَدَ', latin: 'wa - ra - da', meaning: 'Wau dan ra lepas ke kiri, dal di akhir', parts: ['وَ', 'رَ', 'دَ'] },
+            ],
+          },
+        ],
       },
       {
         id: 'stage-3',
-        stageNum: 3,
         shortTitle: 'Tahap 3',
         title: 'Tahap 3: Mad, Sukun & Tasydid',
-        goal: 'Mengatur panjang bacaan 2 harakat (Mad Thabi\'i), berhenti sejenak pada sukun, dan menahan dengung/tekanan tasydid.',
+        goal: 'Melatih panjang bacaan 2 harakat (Mad Thabi\'i), huruf sukun/qalqalah, dan tasydid.',
         lessons: [
           {
             id: 's3-l1',
             title: 'Latihan 1 • Mad Thabi\'i (2 Harakat)',
-            focus: 'Panjang 2 ketukan: ا ، وْ ، يْ',
+            focus: 'Panjang alif, wau sukun & ya sukun',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'قَالَ',
-                latin: 'qaa - la',
-                meaning: 'Qaf fathah bertemu Alif dibaca panjang 2 harakat.',
-                parts: ['لَ', 'ا', 'قَا']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'يَقُولُ',
-                latin: 'ya - quu - lu',
-                meaning: 'Qaf dhammah bertemu Wau sukun dipanjangkan 2 harakat.',
-                parts: ['لُ', 'وْ', 'قُ', 'يَ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'قِيلَ',
-                latin: 'qii - la',
-                meaning: 'Qaf kasrah bertemu Ya sukun dipanjangkan 2 harakat.',
-                parts: ['لَ', 'يْ', 'قِ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'قَالَ', latin: 'qaa - la', meaning: 'Qaf fathah + alif dibaca panjang 2 harakat', parts: ['قَا', 'لَ'] },
+              { label: 'Latihan 2', arabic: 'يَقُوْلُ', latin: 'ya - quu - lu', meaning: 'Qaf dhammah + wau sukun dibaca panjang 2 harakat', parts: ['يَـ', 'قُو', 'لُ'] },
+              { label: 'Latihan 3', arabic: 'قِيْلَ', latin: 'qii - la', meaning: 'Qaf kasrah + ya sukun dibaca panjang 2 harakat', parts: ['قِي', 'لَ'] },
+            ],
           },
           {
             id: 's3-l2',
-            title: 'Latihan 2 • Sukun & Qalqalah',
-            focus: 'Huruf mati & pantulan qalqalah',
+            title: 'Latihan 2 • Sukun, Qalqalah & Tasydid',
+            focus: 'Pantulan sukun & dengung tasydid',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'أَقْبَلَ',
-                latin: 'aq - ba - la',
-                meaning: 'Qaf sukun memantul ringan sebelum Ba dan Lam.',
-                parts: ['لَ', 'بَ', 'أَقْ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'يَدْعُو',
-                latin: 'yad - \'-uu',
-                meaning: 'Dal sukun memantul tipis lalu Ain dhammah panjang 2 harakat.',
-                parts: ['و', '\'ُ', 'دْ', 'يَ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'اِجْعَلْ',
-                latin: 'ij - \'al',
-                meaning: 'Jim sukun memantul jelas di awal kata.',
-                parts: ['لْ', '\'َ', 'جْ', 'اِ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'اِقْرَأْ', latin: "iq - ra'", meaning: 'Qaf sukun memantul tipis, ra fathah, hamzah sukun', parts: ['اِقْـ', 'ـرَأْ'] },
+              { label: 'Latihan 2', arabic: 'رَبَّنَا', latin: 'rab - ba - naa', meaning: 'Ba bertasydid ditekan, nun fathah + alif mad 2 harakat', parts: ['رَبَّـ', 'ـنَا'] },
+              { label: 'Latihan 3', arabic: 'مِنْ رَبِّهِمْ', latin: 'mir - rab - bi - him', meaning: 'Idgham bilaghunnah & ba bertasydid', parts: ['مِنْ', 'رَبِّـ', 'ـهِمْ'] },
+            ],
           },
-          {
-            id: 's3-l3',
-            title: 'Latihan 3 • Tasydid & Ghunnah',
-            focus: 'Penekanan huruf & dengung 2 harakat',
-            variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'إِنَّ',
-                latin: 'in - na',
-                meaning: 'Nun bertasydid ditahan dengungnya selama 2 harakat.',
-                parts: ['نَّ', 'إِ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'ثُمَّ',
-                latin: 'tsum - ma',
-                meaning: 'Mim bertasydid ditahan dengungnya selama 2 harakat.',
-                parts: ['مَّ', 'ثُ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'رَبَّنَا',
-                latin: 'rab - ba - naa',
-                meaning: 'Ba bertasydid ditekan jelas lalu Nun + Alif panjang 2 harakat.',
-                parts: ['نَا', 'بَّ', 'رَ']
-              }
-            ]
-          }
-        ]
+        ],
       },
       {
         id: 'stage-4',
-        stageNum: 4,
         shortTitle: 'Tahap 4',
         title: 'Tahap 4: Rangkai Kata Ayat',
-        goal: 'Menghubungkan beberapa kata pendek dalam satu potongan ayat dengan lancar dan tertib.',
+        goal: 'Merangkai beberapa kata pendek berurutan dari kanan ke kiri sebelum membaca ayat penuh.',
         lessons: [
           {
             id: 's4-l1',
-            title: 'Latihan 1 • Potongan QS. Al-Ikhlas',
-            focus: 'Merangkai kata pendek bertauhid',
+            title: 'Latihan 1 • Rangkaian 2 Kata',
+            focus: 'Menyambung bunyi antar-kata',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
-                latin: 'qul huwallahu ahad',
-                meaning: 'QS. Al-Ikhlas ayat 1: menyambung kata perintah dan nama Allah.',
-                parts: ['أَحَدٌ', 'اللَّهُ', 'هُوَ', 'قُلْ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'اللَّهُ الصَّمَدُ',
-                latin: 'allahush-shamad',
-                meaning: 'QS. Al-Ikhlas ayat 2: perhatikan alif lam syamsiyah pada الصَّمَدُ.',
-                parts: ['الصَّمَدُ', 'اللَّهُ']
-              },
-              {
-                label: 'Contoh 3',
-                arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ',
-                latin: 'lam yalid wa lam yuulad',
-                meaning: 'QS. Al-Ikhlas ayat 3: latihan sukun mim dan pantulan dal.',
-                parts: ['يُولَدْ', 'وَلَمْ', 'يَلِدْ', 'لَمْ']
-              }
-            ]
+              { label: 'Latihan 1', arabic: 'رَبِّ الْعَالَمِينَ', latin: "rab - bil - 'aa - la - mii - na", meaning: 'Tuhan seluruh alam', parts: ['رَبِّ', 'الْعَالَمِينَ'] },
+              { label: 'Latihan 2', arabic: 'مَالِكِ يَوْمِ الدِّينِ', latin: 'maa - li - ki yaw - mid - diin', meaning: 'Pemilik hari pembalasan', parts: ['مَالِكِ', 'يَوْمِ', 'الدِّينِ'] },
+              { label: 'Latihan 3', arabic: 'قُلْ هُوَ اللَّهُ', latin: 'qul hu - wal - laa - hu', meaning: 'Katakanlah: Dialah Allah', parts: ['قُلْ', 'هُوَ', 'اللَّهُ'] },
+            ],
           },
           {
             id: 's4-l2',
-            title: 'Latihan 2 • Potongan QS. An-Nasr',
-            focus: 'Merangkai frasa ayat pendek',
+            title: 'Latihan 2 • Rangkaian 3 Kata',
+            focus: 'Menjaga kesinambungan harakat & mad',
             variants: [
-              {
-                label: 'Contoh 1',
-                arabic: 'نَصْرُ اللَّهِ وَالْفَتْحُ',
-                latin: 'nashrullahi wal-fat-hu',
-                meaning: 'QS. An-Nasr: latihan huruf tebal Shad dan sukun Ta.',
-                parts: ['وَالْفَتْحُ', 'اللَّهِ', 'نَصْرُ']
-              },
-              {
-                label: 'Contoh 2',
-                arabic: 'فَسَبِّحْ بِحَمْدِ رَبِّكَ',
-                latin: 'fa sabbih bihamdi rabbika',
-                meaning: 'QS. An-Nasr: latihan tasydid pada Ba dan sukun pada Ha & Mim.',
-                parts: ['رَبِّكَ', 'بِحَمْدِ', 'فَسَبِّحْ']
-              }
-            ]
-          }
-        ]
+              { label: 'Latihan 1', arabic: 'إِيَّاكَ نَعْبُدُ', latin: "iy - yaa - ka na' - bu - du", meaning: 'Hanya kepada-Mu kami menyembah', parts: ['إِيَّاكَ', 'نَعْبُدُ'] },
+              { label: 'Latihan 2', arabic: 'مِنْ شَرِّ مَا خَلَقَ', latin: 'min syar - ri maa kha - la - qa', meaning: 'Dari kejahatan makhluk yang Dia ciptakan', parts: ['مِنْ شَرِّ', 'مَا', 'خَلَقَ'] },
+              { label: 'Latihan 3', arabic: 'إِذَا جَاءَ نَصْرُ اللَّهِ', latin: 'i - dzaa jaa - a nash - rul - laa - hi', meaning: 'Apabila telah datang pertolongan Allah', parts: ['إِذَا جَاءَ', 'نَصْرُ', 'اللَّهِ'] },
+            ],
+          },
+        ],
       },
       {
         id: 'stage-5',
-        stageNum: 5,
         shortTitle: 'Tahap 5',
         title: 'Tahap 5: Baca Ayat Utuh',
-        goal: 'Membaca satu ayat penuh secara utuh sebelum mulai berlatih menyusun hafalan surah di Hafidz Play.',
+        goal: 'Membaca ayat Al-Qur\'an secara utuh dengan memperhatikan panjang pendek dan tanda baca.',
         lessons: [
           {
             id: 's5-l1',
-            title: 'Latihan 1 • Ayat Utuh QS. Al-\'Asr',
+            title: 'Latihan 1 • Ayat Pendek Pilihan (Al-Ikhlas)',
             focus: 'Membaca ayat utuh dengan tenang',
             variants: [
-              {
-                label: 'Ayat 1',
-                arabic: 'وَالْعَصْرِ',
-                latin: 'wal-\'ashr',
-                meaning: 'QS. Al-\'Asr ayat 1: demi masa.',
-                parts: ['وَالْعَصْرِ']
-              },
-              {
-                label: 'Ayat 2',
-                arabic: 'إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ',
-                latin: 'innal-insaana lafii khusr',
-                meaning: 'QS. Al-\'Asr ayat 2: sesungguhnya manusia benar-benar dalam kerugian.',
-                parts: ['خُسْرٍ', 'فِي', 'لَفِي', 'الْإِنْسَانَ', 'إِنَّ']
-              }
-            ]
+              { label: 'Ayat 1', arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ', latin: 'qul hu - wal - laa - hu a - had', meaning: 'QS. Al-Ikhlas: 1 — Katakanlah: Dialah Allah, Yang Maha Esa.', parts: ['قُلْ', 'هُوَ اللَّهُ', 'أَحَدٌ'] },
+              { label: 'Ayat 2', arabic: 'اللَّهُ الصَّمَدُ', latin: 'al - laa - hush - sha - mad', meaning: 'QS. Al-Ikhlas: 2 — Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu.', parts: ['اللَّهُ', 'الصَّمَدُ'] },
+              { label: 'Ayat 3', arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', latin: 'lam ya - lid wa - lam yuu - lad', meaning: 'QS. Al-Ikhlas: 3 — Dia tiada beranak dan tidak pula diperanakkan.', parts: ['لَمْ يَلِدْ', 'وَلَمْ', 'يُولَدْ'] },
+            ],
           },
           {
             id: 's5-l2',
-            title: 'Latihan 2 • Ayat Utuh QS. Al-Kautsar',
-            focus: 'Membaca ayat utuh berirama',
+            title: 'Latihan 2 • Ayat Pendek Pilihan (Al-\'Asr & Al-Kautsar)',
+            focus: 'Kelancaran bacaan sebelum masuk hafalan surah',
             variants: [
-              {
-                label: 'Ayat 1',
-                arabic: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',
-                latin: 'innaa a\'thaynaakal-kawtsar',
-                meaning: 'QS. Al-Kautsar ayat 1: mad panjang dan huruf lin (أَعْطَيْنَاكَ).',
-                parts: ['الْكَوْثَرَ', 'أَعْطَيْنَاكَ', 'إِنَّا']
-              },
-              {
-                label: 'Ayat 2',
-                arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
-                latin: 'fa shalli lirabbika wan-har',
-                meaning: 'QS. Al-Kautsar ayat 2: dirikanlah shalat karena Tuhanmu dan berkorbanlah.',
-                parts: ['وَالنْحَرْ'.replace('ال',''), 'لِرَبِّكَ', 'فَصَلِّ']
-              }
-            ]
-          }
-        ]
-      }
+              { label: 'Al-\'Asr : 1', arabic: 'وَالْعَصْرِ', latin: "wal - 'ash - ri", meaning: 'QS. Al-\'Asr: 1 — Demi masa.', parts: ['وَالْعَصْرِ'] },
+              { label: 'Al-Kautsar : 1', arabic: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ', latin: "in - naa a' - thay - naa - kal - kaw - tsar", meaning: 'QS. Al-Kautsar: 1 — Sungguh, Kami telah memberimu nikmat yang banyak.', parts: ['إِنَّا', 'أَعْطَيْنَاكَ', 'الْكَوْثَرَ'] },
+              { label: 'Al-Kautsar : 2', arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ', latin: 'fa - shal - li li - rab - bi - ka wan - har', meaning: 'QS. Al-Kautsar: 2 — Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah.', parts: ['فَصَلِّ', 'لِرَبِّكَ', 'وَانْحَرْ'] },
+            ],
+          },
+        ],
+      },
     ];
 
     const QUIZ_QUESTIONS = [
@@ -3560,6 +3395,713 @@
         answer: 1,
         explanation: 'Nun atau Mim bertasydid (ghunnah musyaddadah) dibaca dengung 2 harakat.',
       },
+      {
+        prompt: 'ظ',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Tha', 'Zha', 'Dhad', 'Shad'],
+        answer: 1,
+        explanation: 'Huruf ظ adalah Zha, berkarakter tebal dan memiliki 1 titik di atas.',
+      },
+      {
+        prompt: 'غ',
+        question: 'Bagaimana membedakan huruf Ghain (غ) dengan Ain (ع)?',
+        options: ['Ghain memiliki 1 titik di atas', 'Ghain memiliki 2 titik di bawah', 'Ghain tidak punya tangkai', 'Ghain dibaca tipis'],
+        answer: 0,
+        explanation: 'Bentuk dasar Ghain dan Ain mirip, tetapi Ghain memiliki 1 titik di atas dan dibaca tebal.',
+      },
+      {
+        prompt: 'ـبـ',
+        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
+        options: ['Tunggal', 'Awal kata', 'Tengah kata', 'Akhir kata'],
+        answer: 2,
+        explanation: 'ـبـ memiliki garis sambung di kanan dan kiri sehingga merupakan bentuk tengah dari Ba.',
+      },
+      {
+        prompt: 'رِ',
+        question: 'Bagaimana bacaan huruf Ra berharakat kasrah di atas?',
+        options: ['Ri (tipis / tarqiq)', 'Ra (tebal / tafkhim)', 'Ru (tebal)', 'Ar (memantul)'],
+        answer: 0,
+        explanation: 'Ra berharakat kasrah (رِ) umumnya dibaca tipis (tarqiq).',
+      },
+      {
+        prompt: 'قَا',
+        question: 'Berapa harakat panjang bacaan huruf pada contoh di atas?',
+        options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'],
+        answer: 1,
+        explanation: 'Qaf fathah diikuti Alif merupakan Mad Thabi\'i yang dibaca panjang 2 harakat.',
+      },
+      {
+        prompt: 'مَنْ يَقُوْلُ',
+        question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ya (ي) pada contoh di atas?',
+        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Izhar Syafawi'],
+        answer: 0,
+        explanation: 'Nun sukun bertemu Ya (salah satu huruf ي ، ن ، م ، و) dibaca melebur disertai dengung (Idgham Bighunnah).',
+      },
+      {
+        prompt: 'مِنْ رَبِّهِمْ',
+        question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ra (ر) pada contoh di atas?',
+        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Iqlab', 'Ikhfa Haqiqi'],
+        answer: 1,
+        explanation: 'Nun sukun bertemu Ra termasuk Idgham Bilaghunnah: melebur ke Ra tanpa dengung.',
+      },
+      {
+        prompt: 'مِنْ بَعْدِ',
+        question: 'Bunyi apa yang muncul saat nun sukun bertemu huruf Ba (ب) pada hukum Iqlab?',
+        options: ['Bunyi Mim mendengung', 'Bunyi Nun jelas', 'Bunyi Sin mendesis', 'Tanpa dengung'],
+        answer: 0,
+        explanation: 'Pada hukum Iqlab, nun sukun/tanwin bertemu Ba berubah menjadi bunyi "m" yang didengungkan.',
+      },
+      {
+        prompt: 'مِنْ قَبْلُ',
+        question: 'Apakah hukum bacaan pada lafaz di atas saat nun sukun bertemu Qaf (ق)?',
+        options: ['Izhar Halqi', 'Ikhfa Haqiqi', 'Idgham Bilaghunnah', 'Izhar Syafawi'],
+        answer: 1,
+        explanation: 'Qaf termasuk huruf Ikhfa Haqiqi sehingga dibaca samar dengan dengung 2 harakat dan bernuansa tebal.',
+      },
+      {
+        prompt: 'لَهُمْ مَا',
+        question: 'Apakah nama hukum bacaan ketika mim sukun bertemu mim berharakat?',
+        options: ['Ikhfa Syafawi', 'Idgham Mitslain / Mimi', 'Izhar Syafawi', 'Qalqalah Kubra'],
+        answer: 1,
+        explanation: 'Mim sukun bertemu Mim berharakat disatukan menjadi satu Mim bertasydid dengan dengung 2 harakat.',
+      },
+      {
+        prompt: 'هُمْ فِيْهَا',
+        question: 'Bagaimana cara membaca mim sukun saat bertemu huruf Fa (ف) pada contoh di atas?',
+        options: ['Dibaca jelas (Izhar Syafawi)', 'Dilebur ke Fa', 'Diubah jadi bunyi Ba', 'Dipantulkan'],
+        answer: 0,
+        explanation: 'Fa bukan huruf Mim maupun Ba, sehingga mim sukun dibaca jelas di bibir (Izhar Syafawi).',
+      },
+      {
+        prompt: 'ثُمَّ',
+        question: 'Huruf bertasydid pada kata di atas adalah huruf apa?',
+        options: ['Nun bertasydid', 'Mim bertasydid', 'Tsa bertasydid', 'Ba bertasydid'],
+        answer: 1,
+        explanation: 'ثُمَّ memiliki Mim bertasydid (مّ) yang wajib ditahan dengungnya selama 2 harakat.',
+      },
+      {
+        prompt: 'حَ',
+        question: 'Dari manakah makhraj huruf Ha (ح) keluar?',
+        options: ['Tenggorokan tengah (Al-Halq)', 'Dua bibir (Asy-Syafatain)', 'Ujung lidah', 'Rongga mulut'],
+        answer: 0,
+        explanation: 'Huruf Ha (ح) keluar dari tenggorokan bagian tengah dengan hembusan nafas hangat.',
+      },
+      {
+        prompt: 'بْ',
+        question: 'Apa jenis pantulan yang terjadi pada huruf Ba sukun di tengah kata?',
+        options: ['Qalqalah Sughra (pantulan kecil)', 'Mad Lazim', 'Ghunnah', 'Idgham'],
+        answer: 0,
+        explanation: 'Huruf qalqalah yang bersukun di tengah kata memiliki pantulan ringan yang disebut Qalqalah Sughra.',
+      },
+      {
+        prompt: 'ا',
+        question: 'Apakah nama huruf hijaiyah pertama di atas?',
+        options: ['Alif', 'Lam', 'Hamzah', 'Ba'],
+        answer: 0,
+        explanation: 'Huruf ا adalah Alif, huruf pertama dalam urutan hijaiyah.',
+      },
+      {
+        prompt: 'ب',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ta', 'Ba', 'Tsa', 'Nun'],
+        answer: 1,
+        explanation: 'Huruf ب adalah Ba, memiliki satu titik di bawah badan huruf.',
+      },
+      {
+        prompt: 'ت',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Tsa', 'Ta', 'Jim', 'Ya'],
+        answer: 1,
+        explanation: 'Huruf ت adalah Ta, memiliki dua titik di atas.',
+      },
+      {
+        prompt: 'ج',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ha', 'Kha', 'Jim', 'Dal'],
+        answer: 2,
+        explanation: 'Huruf ج adalah Jim, memiliki satu titik di tengah perut huruf.',
+      },
+      {
+        prompt: 'ح',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Jim', 'Ha', 'Kha', 'Ain'],
+        answer: 1,
+        explanation: 'Huruf ح adalah Ha tanpa titik yang keluar dari tenggorokan tengah.',
+      },
+      {
+        prompt: 'خ',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ha', 'Kha', 'Ghain', 'Dal'],
+        answer: 1,
+        explanation: 'Huruf خ adalah Kha, memiliki satu titik di atas dan berbunyi tebal.',
+      },
+      {
+        prompt: 'د',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Dzal', 'Dal', 'Ra', 'Zai'],
+        answer: 1,
+        explanation: 'Huruf د adalah Dal tanpa titik dan tidak menyambung ke kiri.',
+      },
+      {
+        prompt: 'ذ',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Dal', 'Dzal', 'Zai', 'Ra'],
+        answer: 1,
+        explanation: 'Huruf ذ adalah Dzal, memiliki satu titik di atas dan tidak menyambung ke kiri.',
+      },
+      {
+        prompt: 'ر',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Zai', 'Ra', 'Wau', 'Dal'],
+        answer: 1,
+        explanation: 'Huruf ر adalah Ra tanpa titik dan tidak menyambung ke kiri.',
+      },
+      {
+        prompt: 'ز',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ra', 'Zai', 'Dzal', 'Sin'],
+        answer: 1,
+        explanation: 'Huruf ز adalah Zai, memiliki satu titik di atas dan berdesis lembut.',
+      },
+      {
+        prompt: 'س',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Syin', 'Sin', 'Shad', 'Dhad'],
+        answer: 1,
+        explanation: 'Huruf س adalah Sin tanpa titik dan dibaca tipis.',
+      },
+      {
+        prompt: 'ش',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Sin', 'Syin', 'Shad', 'Kaf'],
+        answer: 1,
+        explanation: 'Huruf ش adalah Syin, memiliki tiga titik di atas dengan angin menyebar.',
+      },
+      {
+        prompt: 'ص',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Sin', 'Dhad', 'Shad', 'Tha'],
+        answer: 2,
+        explanation: 'Huruf ص adalah Shad, berbunyi tebal tanpa titik.',
+      },
+      {
+        prompt: 'ض',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Shad', 'Dhad', 'Zha', 'Ghain'],
+        answer: 1,
+        explanation: 'Huruf ض adalah Dhad, memiliki satu titik di atas dan keluar dari sisi lidah.',
+      },
+      {
+        prompt: 'ط',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Zha', 'Tha', 'Kaf', 'Lam'],
+        answer: 1,
+        explanation: 'Huruf ط adalah Tha, tebal tanpa titik dan termasuk huruf qalqalah.',
+      },
+      {
+        prompt: 'ع',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ghain', 'Ain', 'Fa', 'Qaf'],
+        answer: 1,
+        explanation: 'Huruf ع adalah Ain tanpa titik yang keluar dari tenggorokan tengah.',
+      },
+      {
+        prompt: 'ف',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Qaf', 'Fa', 'Kaf', 'Wau'],
+        answer: 1,
+        explanation: 'Huruf ف adalah Fa, memiliki satu titik di atas dengan kepala bulat lonjong.',
+      },
+      {
+        prompt: 'ق',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Fa', 'Qaf', 'Kaf', 'Lam'],
+        answer: 1,
+        explanation: 'Huruf ق adalah Qaf, memiliki dua titik di atas dan berbunyi tebal.',
+      },
+      {
+        prompt: 'ك',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Qaf', 'Kaf', 'Lam', 'Mim'],
+        answer: 1,
+        explanation: 'Huruf ك adalah Kaf tanpa titik dan dibaca tipis.',
+      },
+      {
+        prompt: 'ل',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Kaf', 'Lam', 'Alif', 'Nun'],
+        answer: 1,
+        explanation: 'Huruf ل adalah Lam dengan tangkai menjulang ke atas.',
+      },
+      {
+        prompt: 'م',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Nun', 'Mim', 'Ha', 'Wau'],
+        answer: 1,
+        explanation: 'Huruf م adalah Mim yang keluar dari dua bibir.',
+      },
+      {
+        prompt: 'ن',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ba', 'Nun', 'Ya', 'Lam'],
+        answer: 1,
+        explanation: 'Huruf ن adalah Nun, memiliki satu titik di atas.',
+      },
+      {
+        prompt: 'و',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ra', 'Zai', 'Wau', 'Ya'],
+        answer: 2,
+        explanation: 'Huruf و adalah Wau, tidak menyambung ke kiri dan membulatkan bibir.',
+      },
+      {
+        prompt: 'هـ',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ha (tenggorokan tengah)', 'Ha (pangkal tenggorokan)', 'Hamzah', 'Mim'],
+        answer: 1,
+        explanation: 'Huruf هـ adalah Ha yang keluar dari pangkal tenggorokan.',
+      },
+      {
+        prompt: 'لا',
+        question: 'Apakah nama gabungan huruf di atas?',
+        options: ['Lam Alif', 'Alif Lam', 'Lam Hamzah', 'Nun Alif'],
+        answer: 0,
+        explanation: 'لا adalah gabungan huruf Lam dan Alif (Lam Alif).',
+      },
+      {
+        prompt: 'ء',
+        question: 'Apakah nama huruf di atas?',
+        options: ['Alif', 'Hamzah', 'Ain', 'Ghain'],
+        answer: 1,
+        explanation: 'ء adalah Hamzah yang keluar tegas dari pangkal tenggorokan.',
+      },
+      {
+        prompt: 'ي',
+        question: 'Apakah nama huruf hijaiyah terakhir pada urutan standar di atas?',
+        options: ['Nun', 'Ta', 'Ya', 'Jim'],
+        answer: 2,
+        explanation: 'Huruf ي adalah Ya, memiliki dua titik di bawah.',
+      },
+      {
+        prompt: 'بَ',
+        question: 'Bagaimana bunyi huruf berharakat fathah di atas?',
+        options: ['Ba', 'Bi', 'Bu', 'Ab'],
+        answer: 0,
+        explanation: 'Ba berharakat fathah (بَ) dibaca "Ba".',
+      },
+      {
+        prompt: 'بِ',
+        question: 'Bagaimana bunyi huruf berharakat kasrah di atas?',
+        options: ['Ba', 'Bi', 'Bu', 'Ib'],
+        answer: 1,
+        explanation: 'Ba berharakat kasrah (بِ) dibaca "Bi".',
+      },
+      {
+        prompt: 'بُ',
+        question: 'Bagaimana bunyi huruf berharakat dhammah di atas?',
+        options: ['Ba', 'Bi', 'Bu', 'Ub'],
+        answer: 2,
+        explanation: 'Ba berharakat dhammah (بُ) dibaca "Bu".',
+      },
+      {
+        prompt: 'تَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ta', 'Ti', 'Tu', 'Tsa'],
+        answer: 0,
+        explanation: 'تَ dibaca "Ta".',
+      },
+      {
+        prompt: 'تِ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ta', 'Ti', 'Tu', 'Tsi'],
+        answer: 1,
+        explanation: 'تِ dibaca "Ti".',
+      },
+      {
+        prompt: 'تُ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ta', 'Ti', 'Tu', 'Tsu'],
+        answer: 2,
+        explanation: 'تُ dibaca "Tu".',
+      },
+      {
+        prompt: 'ثَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ta', 'Tsa', 'Tsi', 'Tsu'],
+        answer: 1,
+        explanation: 'ثَ dibaca "Tsa" dengan ujung lidah menyentuh ujung gigi seri atas.',
+      },
+      {
+        prompt: 'جَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ja', 'Ji', 'Ju', 'Ha'],
+        answer: 0,
+        explanation: 'جَ dibaca "Ja".',
+      },
+      {
+        prompt: 'جِ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ja', 'Ji', 'Ju', 'Hi'],
+        answer: 1,
+        explanation: 'جِ dibaca "Ji".',
+      },
+      {
+        prompt: 'جُ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ja', 'Ji', 'Ju', 'Hu'],
+        answer: 2,
+        explanation: 'جُ dibaca "Ju".',
+      },
+      {
+        prompt: 'خَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ha', 'Kha', 'Khi', 'Khu'],
+        answer: 1,
+        explanation: 'خَ dibaca "Kha" secara tebal.',
+      },
+      {
+        prompt: 'دَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Da', 'Di', 'Du', 'Dza'],
+        answer: 0,
+        explanation: 'دَ dibaca "Da".',
+      },
+      {
+        prompt: 'ذَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Da', 'Dza', 'Za', 'Ra'],
+        answer: 1,
+        explanation: 'ذَ dibaca "Dza".',
+      },
+      {
+        prompt: 'رَ',
+        question: 'Bagaimana bacaan Ra berharakat fathah di atas?',
+        options: ['Ra (tebal)', 'Ri (tipis)', 'Ru (tebal)', 'Za'],
+        answer: 0,
+        explanation: 'Ra berharakat fathah (رَ) dibaca tebal (tafkhim).',
+      },
+      {
+        prompt: 'رُ',
+        question: 'Bagaimana bacaan Ra berharakat dhammah di atas?',
+        options: ['Ra', 'Ri', 'Ru (tebal)', 'Zu'],
+        answer: 2,
+        explanation: 'Ra berharakat dhammah (رُ) dibaca tebal (tafkhim).',
+      },
+      {
+        prompt: 'زَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ra', 'Za', 'Sa', 'Sya'],
+        answer: 1,
+        explanation: 'زَ dibaca "Za".',
+      },
+      {
+        prompt: 'سَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Sa (tipis)', 'Sya', 'Sha (tebal)', 'Za'],
+        answer: 0,
+        explanation: 'سَ dibaca "Sa" tipis.',
+      },
+      {
+        prompt: 'شَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Sa', 'Sya', 'Sha', 'Ja'],
+        answer: 1,
+        explanation: 'شَ dibaca "Sya".',
+      },
+      {
+        prompt: 'ضَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Sha', 'Dha', 'Zha', 'Da'],
+        answer: 1,
+        explanation: 'ضَ dibaca "Dha" secara tebal.',
+      },
+      {
+        prompt: 'طَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ta', 'Tha', 'Zha', 'Ka'],
+        answer: 1,
+        explanation: 'طَ dibaca "Tha" secara tebal.',
+      },
+      {
+        prompt: 'ظَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Tha', 'Zha', 'Dza', 'Dha'],
+        answer: 1,
+        explanation: 'ظَ dibaca "Zha" secara tebal.',
+      },
+      {
+        prompt: 'عَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ["'A (tenggorokan tengah)", 'Gha', 'A', 'Ha'],
+        answer: 0,
+        explanation: "عَ dibaca 'A dari tenggorokan tengah.",
+      },
+      {
+        prompt: 'غَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ["'A", 'Gha', 'Qa', 'Ka'],
+        answer: 1,
+        explanation: 'غَ dibaca "Gha" secara tebal.',
+      },
+      {
+        prompt: 'فَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Fa', 'Qa', 'Ka', 'Wa'],
+        answer: 0,
+        explanation: 'فَ dibaca "Fa".',
+      },
+      {
+        prompt: 'قَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ka', 'Qa', 'Fa', 'Gha'],
+        answer: 1,
+        explanation: 'قَ dibaca "Qa" dari pangkal lidah belakang.',
+      },
+      {
+        prompt: 'كَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Qa', 'Ka', 'La', 'Ma'],
+        answer: 1,
+        explanation: 'كَ dibaca "Ka" secara tipis.',
+      },
+      {
+        prompt: 'لَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ka', 'La', 'Na', 'Ra'],
+        answer: 1,
+        explanation: 'لَ dibaca "La".',
+      },
+      {
+        prompt: 'مَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Na', 'Ma', 'Ba', 'Wa'],
+        answer: 1,
+        explanation: 'مَ dibaca "Ma".',
+      },
+      {
+        prompt: 'نَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Ma', 'Na', 'Ba', 'Ya'],
+        answer: 1,
+        explanation: 'نَ dibaca "Na".',
+      },
+      {
+        prompt: 'وَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Wa', 'Wu', 'Wi', 'Ya'],
+        answer: 0,
+        explanation: 'وَ dibaca "Wa".',
+      },
+      {
+        prompt: 'يَ',
+        question: 'Bagaimana bunyi huruf berharakat di atas?',
+        options: ['Wa', 'Ya', 'Yi', 'Yu'],
+        answer: 1,
+        explanation: 'يَ dibaca "Ya".',
+      },
+      {
+        prompt: 'بـ',
+        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
+        options: ['Awal kata', 'Tengah kata', 'Akhir kata', 'Tunggal'],
+        answer: 0,
+        explanation: 'بـ adalah bentuk awal huruf Ba yang menyambung ke huruf berikutnya.',
+      },
+      {
+        prompt: 'ـب',
+        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
+        options: ['Awal kata', 'Tengah kata', 'Akhir kata', 'Harakat sukun'],
+        answer: 2,
+        explanation: 'ـب adalah bentuk akhir huruf Ba yang tersambung dari huruf sebelumnya.',
+      },
+      {
+        prompt: 'ـسـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Syin', 'Sin', 'Shad', 'Ta'],
+        answer: 1,
+        explanation: 'ـسـ adalah bentuk tengah huruf Sin.',
+      },
+      {
+        prompt: 'ـمـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Nun', 'Mim', 'Fa', 'Qaf'],
+        answer: 1,
+        explanation: 'ـمـ adalah bentuk tengah huruf Mim.',
+      },
+      {
+        prompt: 'ـنـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Ba', 'Ta', 'Nun', 'Ya'],
+        answer: 2,
+        explanation: 'ـنـ adalah bentuk tengah huruf Nun (bertitik satu di atas).',
+      },
+      {
+        prompt: 'ـيـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Nun', 'Ba', 'Ya', 'Tsa'],
+        answer: 2,
+        explanation: 'ـيـ adalah bentuk tengah huruf Ya (bertitik dua di bawah).',
+      },
+      {
+        prompt: 'ـهـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Ha (pangkal tenggorokan)', 'Ta', 'Mim', 'Ain'],
+        answer: 0,
+        explanation: 'ـهـ adalah bentuk tengah huruf Ha.',
+      },
+      {
+        prompt: 'قُو',
+        question: 'Berapa harakat panjang bacaan Mad Thabi\'i pada contoh di atas?',
+        options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'],
+        answer: 1,
+        explanation: 'Qaf dhammah diikuti Wau sukun dibaca panjang 2 harakat.',
+      },
+      {
+        prompt: 'قِي',
+        question: 'Berapa harakat panjang bacaan Mad Thabi\'i pada contoh di atas?',
+        options: ['1 harakat', '2 harakat', '5 harakat', 'Tanpa panjang'],
+        answer: 1,
+        explanation: 'Qaf kasrah diikuti Ya sukun dibaca panjang 2 harakat.',
+      },
+      {
+        prompt: 'مّ',
+        question: 'Berapa harakat dengung yang ditahan pada huruf Mim bertasydid di atas?',
+        options: ['1 harakat', '2 harakat', '3 harakat', 'Tidak dengung'],
+        answer: 1,
+        explanation: 'Mim bertasydid (ghunnah musyaddadah) ditahan dengungnya selama 2 harakat.',
+      },
+      {
+        prompt: 'طْ',
+        question: 'Sifat apa yang muncul saat huruf Tha berharakat sukun?',
+        options: ['Qalqalah (pantulan)', 'Izhar', 'Iqlab', 'Mad'],
+        answer: 0,
+        explanation: 'Tha (ط) termasuk huruf qalqalah sehingga memantul saat sukun.',
+      },
+      {
+        prompt: 'دْ',
+        question: 'Sifat apa yang muncul saat huruf Dal berharakat sukun?',
+        options: ['Qalqalah (pantulan)', 'Ghunnah', 'Ikhfa', 'Idgham'],
+        answer: 0,
+        explanation: 'Dal (د) termasuk huruf qalqalah sehingga memantul saat sukun.',
+      },
+      {
+        prompt: 'جْ',
+        question: 'Sifat apa yang muncul saat huruf Jim berharakat sukun?',
+        options: ['Qalqalah (pantulan)', 'Iqlab', 'Mad Thabi\'i', 'Tarqiq'],
+        answer: 0,
+        explanation: 'Jim (ج) termasuk huruf qalqalah sehingga memantul saat sukun.',
+      },
+      {
+        prompt: 'مِنْ هَادٍ',
+        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ha (هـ)?',
+        options: ['Izhar Halqi', 'Idgham Bighunnah', 'Iqlab', 'Ikhfa Haqiqi'],
+        answer: 0,
+        explanation: 'Ha termasuk huruf halqi (tenggorokan) sehingga dibaca jelas (Izhar Halqi).',
+      },
+      {
+        prompt: 'مَنْ يَعْمَلْ',
+        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ya (ي)?',
+        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Ikhfa Syafawi'],
+        answer: 0,
+        explanation: 'Nun sukun bertemu Ya dibaca melebur disertai dengung 2 harakat (Idgham Bighunnah).',
+      },
+      {
+        prompt: 'مِنْ لَدُنْهُ',
+        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Lam (ل)?',
+        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Iqlab'],
+        answer: 1,
+        explanation: 'Nun sukun bertemu Lam termasuk Idgham Bilaghunnah (melebur tanpa dengung).',
+      },
+      {
+        prompt: 'مِنْ بَعْدِهِ',
+        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ba (ب)?',
+        options: ['Iqlab', 'Izhar Halqi', 'Idgham Bilaghunnah', 'Izhar Syafawi'],
+        answer: 0,
+        explanation: 'Nun sukun bertemu Ba dibaca dengan mengubah bunyi menjadi Mim mendengung (Iqlab).',
+      },
+      {
+        prompt: 'مِنْ تَحْتِهَا',
+        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ta (ت)?',
+        options: ['Ikhfa Haqiqi', 'Izhar Halqi', 'Idgham Bighunnah', 'Iqlab'],
+        answer: 0,
+        explanation: 'Ta termasuk huruf Ikhfa Haqiqi sehingga dibaca samar dengan dengung 2 harakat.',
+      },
+      {
+        prompt: 'تَرْمِيهِمْ بِحِجَارَةٍ',
+        question: 'Hukum bacaan apakah yang terjadi saat mim sukun bertemu Ba (ب)?',
+        options: ['Ikhfa Syafawi', 'Idgham Mitslain', 'Izhar Syafawi', 'Izhar Halqi'],
+        answer: 0,
+        explanation: 'Mim sukun bertemu Ba disebut Ikhfa Syafawi dan dibaca samar dengan dengung.',
+      },
+      {
+        prompt: 'لَهُمْ مَا يَشَاءُونَ',
+        question: 'Hukum bacaan apakah yang terjadi saat mim sukun bertemu Mim (م)?',
+        options: ['Idgham Mitslain / Mimi', 'Ikhfa Syafawi', 'Izhar Syafawi', 'Qalqalah'],
+        answer: 0,
+        explanation: 'Mim sukun bertemu Mim berharakat disebut Idgham Mitslain/Mimi dengan dengung 2 harakat.',
+      },
+      {
+        prompt: 'إِنَّ',
+        question: 'Hukum bacaan apakah pada huruf Nun bertasydid di atas?',
+        options: ['Ghunnah Musyaddadah (dengung 2 harakat)', 'Izhar Halqi', 'Iqlab', 'Qalqalah'],
+        answer: 0,
+        explanation: 'Nun bertasydid dibaca dengan menahan dengung selama 2 harakat.',
+      },
+      {
+        prompt: 'الْحَمْدُ',
+        question: 'Apakah jenis bacaan Alif Lam pada kata di atas?',
+        options: ['Alif Lam Qamariyah (dibaca jelas)', 'Alif Lam Syamsiyah (melebur)', 'Iqlab', 'Idgham Bilaghunnah'],
+        answer: 0,
+        explanation: 'Lam sukun bertemu huruf Ha (ح) yang termasuk huruf qamariyah sehingga dibaca jelas (al-hamdu).',
+      },
+      {
+        prompt: 'الشَّمْسُ',
+        question: 'Apakah jenis bacaan Alif Lam pada kata di atas?',
+        options: ['Alif Lam Qamariyah', 'Alif Lam Syamsiyah (melebur ke Syin)', 'Izhar Halqi', 'Ikhfa Syafawi'],
+        answer: 1,
+        explanation: 'Syin termasuk huruf syamsiyah sehingga bunyi Lam melebur ke huruf Syin bertasydid (asy-syamsu).',
+      },
+      {
+        prompt: 'رَبُّنَا',
+        question: 'Bagaimana cara membaca huruf Ra pada awal kata di atas?',
+        options: ['Tebal (Tafkhim)', 'Tipis (Tarqiq)', 'Mendengung 2 harakat', 'Dipantulkan sukun'],
+        answer: 0,
+        explanation: 'Ra berharakat fathah (رَ) dibaca tebal (tafkhim).',
+      },
+      {
+        prompt: 'رِزْقًا',
+        question: 'Bagaimana cara membaca huruf Ra pada awal kata di atas?',
+        options: ['Tebal (Tafkhim)', 'Tipis (Tarqiq)', 'Ghunnah', 'Iqlab'],
+        answer: 1,
+        explanation: 'Ra berharakat kasrah (رِ) dibaca tipis (tarqiq).',
+      },
+      {
+        prompt: 'بِسْمِ اللَّهِ',
+        question: 'Bagaimana bunyi huruf Lam pada lafaz Allah setelah harakat kasrah (بِسْمِ)?',
+        options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Didengungkan panjang', 'Dipantulkan'],
+        answer: 0,
+        explanation: 'Lafaz Allah yang didahului harakat kasrah dibaca tipis (bismillahi).',
+      },
+      {
+        prompt: 'هُوَ اللَّهُ',
+        question: 'Bagaimana bunyi huruf Lam pada lafaz Allah setelah harakat fathah (هُوَ)?',
+        options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Disamarkan', 'Dilebur tanpa dengung'],
+        answer: 1,
+        explanation: 'Lafaz Allah yang didahului harakat fathah atau dhammah dibaca tebal (huwallahu).',
+      },
+      {
+        prompt: 'مـ (Tanda Waqaf)',
+        question: 'Apa arti tanda waqaf (مـ) pada bacaan Al-Qur\'an?',
+        options: ['Waqaf lazim (lebih baik berhenti)', 'Dilarang berhenti di situ', 'Wajib terus tanpa nafas', 'Bacaan panjang 6 harakat'],
+        answer: 0,
+        explanation: 'Tanda مـ menunjukkan waqaf lazim agar makna kalimat tetap terjaga.',
+      },
+      {
+        prompt: 'لا (Tanda Waqaf)',
+        question: 'Apa maksud tanda waqaf (لا) bila muncul di tengah susunan bacaan?',
+        options: ['Tidak berhenti pada tanda tersebut', 'Wajib berhenti lama', 'Dibaca dengung 2 harakat', 'Huruf bertasydid'],
+        answer: 0,
+        explanation: 'Tanda لا menandakan tidak berhenti pada tanda tersebut (terutama bila melanjutkan kalimat).',
+      },
     ];
 
     function loadIqraVisitedStorage() {
@@ -3595,11 +4137,33 @@
       quranPracticeMode: 'read',
       quranPickedParts: [],
       quranReadDoneMap: {},
+      quizOrder: [],
+      quizCursor: 0,
       quizIndex: 0,
       quizSelected: null,
       quizScore: 0,
       quizAnswered: 0,
     };
+
+    function buildShuffledQuizOrder() {
+      const indices = QUIZ_QUESTIONS.map((_, idx) => idx);
+      const shuffled = shuffle(indices);
+      if (iqraState.quizOrder.length > 0 && shuffled[0] === iqraState.quizOrder[iqraState.quizCursor]) {
+        const swapIdx = shuffled.length > 1 ? 1 : 0;
+        [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
+      }
+      iqraState.quizOrder = shuffled;
+      iqraState.quizCursor = 0;
+      iqraState.quizIndex = shuffled[0] || 0;
+    }
+
+    function ensureIqraQuizOrder() {
+      if (!Array.isArray(iqraState.quizOrder) || iqraState.quizOrder.length !== QUIZ_QUESTIONS.length) {
+        buildShuffledQuizOrder();
+      } else {
+        iqraState.quizIndex = iqraState.quizOrder[iqraState.quizCursor % iqraState.quizOrder.length];
+      }
+    }
 
     function updateIqraHeaderSummary() {}
 
@@ -4339,21 +4903,11 @@
       const arena = document.getElementById('iqra-quiz-arena');
       if (!arena) return;
 
-      const q = QUIZ_QUESTIONS[iqraState.quizIndex % QUIZ_QUESTIONS.length];
+      ensureIqraQuizOrder();
+      const q = QUIZ_QUESTIONS[iqraState.quizIndex] || QUIZ_QUESTIONS[0];
       const hasAnswered = iqraState.quizSelected !== null;
 
       arena.innerHTML = `
-        <div class="flex items-center justify-between gap-2 text-xs font-bold text-stone-500 mb-4">
-          <span>Pertanyaan ${(iqraState.quizIndex % QUIZ_QUESTIONS.length) + 1} dari ${QUIZ_QUESTIONS.length}</span>
-          <button
-            type="button"
-            onclick="resetIqraQuiz()"
-            class="text-emerald-700 hover:text-emerald-950 font-extrabold underline"
-          >
-            Ulangi kuis
-          </button>
-        </div>
-
         <div class="text-center bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-6 mb-6">
           <div class="iqra-arabic-glyph text-5xl sm:text-6xl font-bold text-emerald-950 leading-[1.85]">
             ${q.prompt}
@@ -4414,7 +4968,7 @@
                   onclick="nextIqraQuizQuestion()"
                   class="shrink-0 btn-3d-green text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black"
                 >
-                  Pertanyaan Berikutnya
+                  Latihan Berikutnya
                 </button>
               </div>
             `
@@ -4425,7 +4979,8 @@
 
     function submitIqraQuizAnswer(optionIdx) {
       if (iqraState.quizSelected !== null) return;
-      const q = QUIZ_QUESTIONS[iqraState.quizIndex % QUIZ_QUESTIONS.length];
+      ensureIqraQuizOrder();
+      const q = QUIZ_QUESTIONS[iqraState.quizIndex] || QUIZ_QUESTIONS[0];
       iqraState.quizSelected = optionIdx;
       iqraState.quizAnswered += 1;
 
@@ -4440,14 +4995,20 @@
     }
 
     function nextIqraQuizQuestion() {
-      iqraState.quizIndex += 1;
+      ensureIqraQuizOrder();
+      iqraState.quizCursor += 1;
+      if (iqraState.quizCursor >= iqraState.quizOrder.length) {
+        buildShuffledQuizOrder();
+      } else {
+        iqraState.quizIndex = iqraState.quizOrder[iqraState.quizCursor];
+      }
       iqraState.quizSelected = null;
       playSfx('pop');
       renderIqraQuizArena();
     }
 
     function resetIqraQuiz() {
-      iqraState.quizIndex = 0;
+      buildShuffledQuizOrder();
       iqraState.quizSelected = null;
       iqraState.quizScore = 0;
       iqraState.quizAnswered = 0;
