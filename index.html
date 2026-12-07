@@ -15,20 +15,30 @@
   <title>Hafidz Play — Susun Urutan Kata Ayat</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Nunito & Scheherazade New -->
+  <!-- Google Fonts: Amiri, Nunito, Plus Jakarta Sans & Scheherazade New -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <style>
+    @font-face {
+      font-family: 'LPMQIsepMisbah';
+      src:
+        url('https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff2') format('woff2'),
+        url('https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg-cream: #FFFDF6;
     }
 
     body {
-      font-family: 'Nunito', sans-serif;
+      font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-cream);
       background-image: radial-gradient(#10b98118 1.5px, transparent 1.5px), radial-gradient(#f59e0b18 1.5px, var(--bg-cream) 1.5px);
       background-size: 36px 36px;
@@ -39,13 +49,22 @@
     }
 
     .font-arabic {
-      font-family: 'Scheherazade New', serif;
+      font-family: 'LPMQIsepMisbah', 'Scheherazade New', 'Amiri', serif;
       line-height: 2.2;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     }
 
     .font-arabic-title {
-      font-family: 'Scheherazade New', serif;
-      line-height: 1.6;
+      font-family: 'LPMQIsepMisbah', 'Scheherazade New', 'Amiri', serif;
+      line-height: 1.65;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    .iqra-arabic-glyph {
+      font-family: 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.85;
     }
 
     .btn-3d-green {
@@ -150,7 +169,6 @@
       animation: popIn 0.22s ease-out forwards;
     }
 
-    /* Animasi Bintang Progres Per Ayat (Kompatibel Penuh di Semua Browser HP & Desktop) */
     .star-progress-wrap {
       position: relative;
       display: inline-flex;
@@ -223,7 +241,6 @@
       filter: drop-shadow(0 2px 5px rgba(245, 158, 11, 0.45));
     }
 
-    /* Kapsul Dropdown Vertikal Bertingkat (Flat Pastel Serasi Header) */
     .capsule-tube {
       position: absolute;
       top: 0;
@@ -234,7 +251,6 @@
       overflow: hidden;
       background: #ECFDF5;
       border: 2px solid #A7F3D0;
-      box-shadow: none;
       transition: height 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
     }
     .capsule-tube[data-open="false"]:hover {
@@ -246,7 +262,6 @@
       border-color: #6EE7B7;
       box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
     }
-    /* Otomatis 3 tingkat saat aplikasi sudah terinstal (tanpa tombol Instal di HP) */
     .capsule-tube[data-installed="true"][data-open="true"] {
       height: 182px;
     }
@@ -354,7 +369,6 @@
         <span class="font-black text-sm sm:text-lg tracking-tight text-emerald-950 truncate">HAFIDZ PLAY</span>
       </button>
 
-      <!-- Hanya 3 elemen di kanan header: Support, Bintang, dan Tombol Kapsul Menu -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="supportHeaderBtn" type="button" title="Support Developer" class="h-11 px-3.5 rounded-full bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
           <i class="fa-solid fa-gift text-sky-500 text-sm"></i>
@@ -366,9 +380,7 @@
           <span id="headerStars" class="font-black text-amber-800 text-sm">0</span>
         </div>
 
-        <!-- Kapsul Dropdown Menu (Menghimpun Instal HP, Suara, Offline, Reset) -->
         <div id="headerMenuWrap" class="relative w-11 h-11 shrink-0">
-          <!-- Label Mengambang di Sebelah Kiri Kapsul Saat Terbuka -->
           <div id="capsuleLabels" class="absolute top-[42px] right-[52px] flex flex-col pointer-events-none select-none">
             <div id="installLabelRow" class="h-[46px] flex items-center justify-end">
               <button type="button" data-capsule-proxy="installAppBtn" style="transition-delay: 25ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-sm text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-50">
@@ -392,7 +404,6 @@
             </div>
           </div>
 
-          <!-- Tabung Kapsul Bertingkat (Gaya Flat Pastel) -->
           <div id="capsuleTube" class="capsule-tube" data-open="false" data-installed="false">
             <button id="capsuleToggleBtn" type="button" aria-label="Menu Pengaturan" aria-expanded="false" class="capsule-head focus:outline-none">
               <i id="capsuleToggleIcon" class="fa-solid fa-sliders text-base"></i>
@@ -424,6 +435,33 @@
 
     <!-- ==================== VIEW 1: BERANDA & DAFTAR 114 SURAH ==================== -->
     <section id="homeView" class="space-y-4 sm:space-y-5 animate-pop">
+      <!-- Banner Iqra & Tajwid -->
+      <div class="bg-gradient-to-r from-amber-50 via-white to-emerald-50/70 rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-300 border-2 border-amber-400 shadow-2xs flex items-center justify-center iqra-arabic-glyph text-2xl font-bold shrink-0">
+            اقرأ
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-[10px] font-black uppercase tracking-wide">
+                Iqra &amp; Tajwid
+              </span>
+            </div>
+            <h2 class="text-sm sm:text-base font-black text-slate-800 mt-0.5">
+              Belum Lancar Baca Al-Qur'an? Belajar Huruf Hijaiyah &amp; Tajwid Dulu!
+            </h2>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">
+              Pelajari makhraj, bentuk sambung huruf, harakat, kaidah tajwid, tahapan baca Qur'an, serta kuis latihan.
+            </p>
+          </div>
+        </div>
+
+        <button id="openIqraAppBtn" type="button" class="btn-3d-gold text-amber-950 font-black text-xs sm:text-sm px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 shrink-0">
+          <i class="fa-solid fa-book-quran"></i>
+          <span>Buka Iqra &amp; Tajwid</span>
+        </button>
+      </div>
+
       <!-- Hero Banner -->
       <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-7 text-white shadow-md border-b-4 border-emerald-800">
         <h1 class="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
@@ -434,7 +472,7 @@
         </p>
       </div>
 
-      <!-- Pilihan Mode Hafalan (Di Atas Kolom Pencarian) -->
+      <!-- Pilihan Mode Hafalan -->
       <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
         <div class="text-xs font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
           <i class="fa-solid fa-gamepad text-emerald-600"></i> Pilih Mode Hafalan:
@@ -458,17 +496,14 @@
         </div>
       </div>
 
-      <!-- Search Full Width & Baris Filter + Progres + Sedang Dihafal -->
+      <!-- Search & Filter -->
       <div class="bg-white rounded-3xl p-3.5 sm:p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
-        <!-- Baris 1: Pencarian Full Width -->
         <div class="relative w-full">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></i>
           <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (misal: Al-Fatihah, Yasin, Al-Mulk, 18)..." class="w-full h-10 sm:h-11 pl-10 pr-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition" />
         </div>
 
-        <!-- Baris 2: Filter Surah, Progres Selesai, dan Progres Sedang Dihafal -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
-          <!-- 1. Filter Surah -->
           <div class="relative w-full sm:flex-1 min-w-0">
             <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-xs pointer-events-none"></i>
             <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer truncate">
@@ -517,7 +552,6 @@
             <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-700 text-[11px] pointer-events-none"></i>
           </div>
 
-          <!-- 2. Progres Surah & 3. Progres Sedang Dihafal -->
           <div class="flex flex-nowrap items-center gap-2 w-full sm:w-auto shrink-0">
             <span id="completedSurahCounter" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap truncate min-w-0">
               <i class="fa-solid fa-star text-amber-400 text-xs shrink-0"></i>
@@ -536,9 +570,7 @@
       </div>
 
       <!-- 114 Surah Grid -->
-      <div id="surahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-        <!-- Rendered by JS -->
-      </div>
+      <div id="surahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"></div>
     </section>
 
     <!-- ==================== VIEW 2: LOADING ==================== -->
@@ -557,7 +589,6 @@
 
     <!-- ==================== VIEW 3: GAMEPLAY SUSUN PER KATA ==================== -->
     <section id="gameView" class="hidden max-w-2xl mx-auto space-y-4 animate-pop">
-      <!-- Top Bar -->
       <div class="bg-white rounded-3xl p-3 sm:p-3.5 border-2 border-emerald-100 shadow-sm flex items-center justify-between gap-2">
         <button id="backToMenuBtn" type="button" class="btn-3d-white px-3 py-2 rounded-2xl text-xs font-extrabold text-slate-700 flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-arrow-left"></i>
@@ -586,14 +617,11 @@
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
         <div id="ayahProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
       </div>
 
-      <!-- Mushaf Display Area -->
       <div id="mushafBoard" class="bg-white rounded-3xl border-2 border-emerald-200 shadow-md overflow-hidden">
-        <!-- Ornamental Surah Header -->
         <div class="bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 px-3.5 sm:px-4 py-3 text-white grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
           <div class="order-1 justify-self-start min-w-0">
             <span id="mushafModeBadge" class="inline-flex items-center text-[11px] font-extrabold bg-white/20 border border-white/20 px-2.5 py-1 rounded-xl whitespace-nowrap">
@@ -617,22 +645,17 @@
           </div>
         </div>
 
-        <!-- Indikator Lembar Halaman Mushaf -->
         <div id="mushafPageBar" class="hidden bg-amber-50/90 border-b border-amber-200/80 px-4 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-amber-900">
           <span id="mushafPageLabel"><i class="fa-solid fa-book-open mr-1 text-amber-600"></i> Halaman Mushaf 1 / 2</span>
           <span id="mushafPageRange" class="text-amber-700">Ayat 1–15</span>
         </div>
 
-        <!-- Basmalah -->
         <div id="basmalahBanner" class="bg-emerald-50/70 border-b border-emerald-100 py-2 px-3 text-center font-arabic-title text-xl sm:text-2xl text-emerald-900">
           بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
         </div>
 
-        <!-- Previously Completed Verses in Mode 2 -->
-        <div id="completedVersesBox" class="hidden max-h-28 sm:max-h-36 overflow-y-auto px-4 sm:px-5 py-2.5 bg-slate-50/70 border-b border-slate-100 text-right font-arabic text-lg sm:text-xl text-slate-600 leading-loose" dir="rtl">
-        </div>
+        <div id="completedVersesBox" class="hidden max-h-28 sm:max-h-36 overflow-y-auto px-4 sm:px-5 py-2.5 bg-slate-50/70 border-b border-slate-100 text-right font-arabic text-lg sm:text-xl text-slate-600 leading-loose" dir="rtl"></div>
 
-        <!-- Active Ayah / Full Mushaf Page Construction Zone -->
         <div class="p-3.5 sm:p-6 space-y-3.5">
           <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
             <span id="wordStepCounter" class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200 truncate">
@@ -643,17 +666,12 @@
             </button>
           </div>
 
-          <!-- Target Word Slots (RTL order) -->
-          <div id="activeAyahSlots" dir="rtl" class="min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-            <!-- Slots rendered dynamically -->
-          </div>
+          <div id="activeAyahSlots" dir="rtl" class="min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"></div>
 
-          <!-- Optional Translation Hint -->
           <p id="translationHintBox" class="text-center text-xs sm:text-sm text-slate-500 font-semibold italic line-clamp-3"></p>
         </div>
       </div>
 
-      <!-- Word Selection Bank -->
       <div id="wordBankCard" class="sticky bottom-2 sm:bottom-3 z-20 bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-5 border-2 border-amber-200 shadow-lg space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <span id="bankInstruction" class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
@@ -664,12 +682,8 @@
           </button>
         </div>
 
-        <!-- Word Buttons Container -->
-        <div id="wordChoicesContainer" dir="rtl" class="max-h-[30vh] sm:max-h-[38vh] overflow-y-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-1.5 px-0.5">
-          <!-- Word tiles populated dynamically -->
-        </div>
+        <div id="wordChoicesContainer" dir="rtl" class="max-h-[30vh] sm:max-h-[38vh] overflow-y-auto flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 py-1.5 px-0.5"></div>
 
-        <!-- Full-Ayah Check Button (Mode 2) -->
         <div id="fullModeActions" class="hidden pt-2 flex justify-end">
           <button id="checkFullAyahBtn" type="button" class="w-full sm:w-auto btn-3d-green text-white font-black text-sm px-6 py-3 rounded-2xl disabled:opacity-40">
             <i class="fa-solid fa-check-double mr-1"></i> Periksa Urutan Ayat
@@ -677,7 +691,6 @@
         </div>
       </div>
 
-      <!-- Toast / Next Ayah Banner (Mode 2) -->
       <div id="ayahCompleteBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-emerald-50 border-2 border-emerald-400 shadow-md space-y-3.5 animate-pop">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
@@ -689,8 +702,7 @@
           </div>
         </div>
 
-        <div id="ayahCompleteArabicText" dir="rtl" class="bg-white/90 rounded-2xl px-4 py-3 border border-emerald-200 font-arabic text-2xl sm:text-3xl text-emerald-950 text-center leading-relaxed">
-        </div>
+        <div id="ayahCompleteArabicText" dir="rtl" class="bg-white/90 rounded-2xl px-4 py-3 border border-emerald-200 font-arabic text-2xl sm:text-3xl text-emerald-950 text-center leading-relaxed"></div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
           <button id="listenCompleteAyahBtn" type="button" class="btn-3d-gold text-amber-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2">
@@ -741,6 +753,165 @@
       </div>
     </section>
 
+    <!-- ==================== VIEW 5: IQRA — HURUF HIJAIYAH & TAJWID ==================== -->
+    <section id="iqraView" class="hidden space-y-5 animate-pop">
+      <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-3xl p-4 sm:p-6 border-2 border-amber-400/40 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="backFromIqraBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-slate-800 inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-emerald-700"></i>
+            <span>Kembali ke Hafidz Surah</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-950/80 border border-amber-300/50 flex items-center justify-center shrink-0">
+            <span class="iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-amber-300 leading-none">اقرأ</span>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">
+              Iqra — Huruf Hijaiyah &amp; Tajwid
+            </h2>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+              Belajar huruf hijaiyah, makhraj, harakat, kaidah tajwid, tahapan baca Qur'an, serta kuis latihan.
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi Iqra dan Tajwid" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <button type="button" id="iqra-tab-hijaiyah" onclick="switchIqraTab('hijaiyah')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 shadow-xs">
+            Huruf Hijaiyah
+          </button>
+          <button type="button" id="iqra-tab-tajwid" onclick="switchIqraTab('tajwid')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+            Belajar Tajwid
+          </button>
+          <button type="button" id="iqra-tab-quran" onclick="switchIqraTab('quran')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+            Belajar Baca Qur'an
+          </button>
+          <button type="button" id="iqra-tab-kuis" onclick="switchIqraTab('kuis')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+            Kuis Latihan
+          </button>
+        </nav>
+      </div>
+
+      <!-- SUB-TAB 1: HURUF HIJAIYAH -->
+      <div id="iqra-section-hijaiyah" class="space-y-5">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-black text-emerald-950">
+              Daftar Huruf Hijaiyah
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5 leading-relaxed">
+              Pilih huruf untuk melihat makhraj, bentuk sambung (Tunggal, Awal, Tengah, Akhir), dan bacaan harakat.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button type="button" id="iqra-mode-card-btn" onclick="setIqraListDisplayMode('card')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs">
+                Kartu Huruf
+              </button>
+              <button type="button" id="iqra-mode-compact-btn" onclick="setIqraListDisplayMode('compact')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950">
+                Grid Harakat
+              </button>
+            </div>
+
+            <div id="iqra-harakat-buttons" role="group" aria-label="Pilih harakat grid" class="flex flex-wrap items-center gap-1.5 bg-emerald-50/60 p-1 rounded-xl border border-emerald-200">
+              <button type="button" data-harakat="base" onclick="setIqraGridHarakat('base')" class="iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-700 text-white shadow-2xs">
+                Dasar
+              </button>
+              <button type="button" data-harakat="fathah" onclick="setIqraGridHarakat('fathah')" class="iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-stone-700 hover:bg-emerald-100/70">
+                Fathah (-a)
+              </button>
+              <button type="button" data-harakat="kasrah" onclick="setIqraGridHarakat('kasrah')" class="iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-stone-700 hover:bg-emerald-100/70">
+                Kasrah (-i)
+              </button>
+              <button type="button" data-harakat="dhammah" onclick="setIqraGridHarakat('dhammah')" class="iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-stone-700 hover:bg-emerald-100/70">
+                Dhammah (-u)
+              </button>
+              <button type="button" data-harakat="sukun" onclick="setIqraGridHarakat('sukun')" class="iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-stone-700 hover:bg-emerald-100/70">
+                Sukun
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 xl:col-span-8 min-w-0">
+            <div id="iqra-hijaiyah-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3"></div>
+          </div>
+
+          <aside id="iqra-letter-detail-panel" class="lg:col-span-5 xl:col-span-4 bg-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm min-w-0 lg:sticky lg:top-20"></aside>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: BELAJAR TAJWID -->
+      <div id="iqra-section-tajwid" class="hidden space-y-5">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm">
+          <h3 class="text-base sm:text-lg font-black text-emerald-950">
+            Panduan Tajwid Dasar
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 mt-0.5 leading-relaxed">
+            Pelajari kaidah pokok bacaan Al-Qur'an lengkap dengan huruf pemicu, contoh lafaz, dan cara membaca.
+          </p>
+
+          <div id="iqra-tajwid-category-tabs" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="iqra-tajwid-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- SUB-TAB 3: BELAJAR BACA QUR'AN BERTAHAP -->
+      <div id="iqra-section-quran" class="hidden space-y-5">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-black uppercase tracking-wider">
+                Jembatan Sebelum Hafalan Surah
+              </span>
+              <h3 class="text-base sm:text-lg font-black text-emerald-950 mt-1">
+                Belajar Baca Qur'an Bertahap (5 Tahap)
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-0.5 leading-relaxed">
+                Naikkan kemampuan membaca secara runtut dari bunyi harakat dasar, huruf bersambung, mad &amp; sukun, merangkai kata ayat, hingga membaca ayat utuh.
+              </p>
+            </div>
+
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start shrink-0">
+              <button type="button" id="iqra-qmode-read-btn" onclick="setIqraQuranPracticeMode('read')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs">
+                Mode Baca &amp; Eja
+              </button>
+              <button type="button" id="iqra-qmode-arrange-btn" onclick="setIqraQuranPracticeMode('arrange')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950">
+                Mode Susun Urutan
+              </button>
+            </div>
+          </div>
+
+          <div id="iqra-quran-stage-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div id="iqra-quran-lesson-list" class="lg:col-span-5 space-y-2.5"></div>
+          <div id="iqra-quran-practice-panel" class="lg:col-span-7 bg-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-6 shadow-sm"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 4: KUIS LATIHAN -->
+      <div id="iqra-section-kuis" class="hidden space-y-5">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-emerald-950">
+              Kuis Latihan Hijaiyah &amp; Tajwid
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Jawab pertanyaan untuk menguji pemahaman huruf, harakat, makhraj, dan hukum tajwid.
+            </p>
+          </div>
+        </div>
+
+        <div id="iqra-quiz-arena" class="bg-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 shadow-sm"></div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL KONFIRMASI RESET -->
@@ -758,7 +929,7 @@
     </div>
   </div>
 
-  <!-- MODAL INSTAL DI HP (BERSIH UNTUK PENGGUNA, ALAT DEVELOPER DISEMBUNYIKAN JIKA SUDAH AKTIF) -->
+  <!-- MODAL INSTAL DI HP -->
   <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto">
       <div class="flex items-center gap-3">
@@ -776,7 +947,6 @@
         </div>
       </div>
 
-      <!-- Kotak Info jika Aplikasi Sudah Terinstal di Perangkat -->
       <div id="alreadyInstalledCard" class="hidden bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center space-y-1.5">
         <div class="w-10 h-10 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
           <i class="fa-solid fa-circle-check"></i>
@@ -787,12 +957,10 @@
         </p>
       </div>
 
-      <!-- Tombol Instal Langsung (Muncul saat browser menyediakan prompt otomatis) -->
       <button id="directInstallModalBtn" type="button" class="hidden w-full btn-3d-green text-white py-3 rounded-2xl text-sm font-black flex items-center justify-center gap-2">
         <i class="fa-solid fa-download"></i> Instal Aplikasi Sekarang
       </button>
 
-      <!-- Panduan Singkat Pengguna Android & iPhone -->
       <div id="userInstallGuideBox" class="space-y-2.5 text-xs font-semibold text-slate-600 bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
         <div class="flex items-start gap-2.5">
           <i class="fa-brands fa-android text-emerald-600 text-base mt-0.5"></i>
@@ -804,7 +972,6 @@
         </div>
       </div>
 
-      <!-- Panel Alat Developer / GitHub (Otomatis disembunyikan bila ke-4 file sudah OK, hanya terbuka jika ada file kurang atau diklik manual) -->
       <details id="devPwaDetails" class="group rounded-2xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5">
         <summary class="cursor-pointer list-none flex items-center justify-between text-[11px] font-extrabold text-slate-500 hover:text-emerald-700">
           <span><i class="fa-solid fa-wrench mr-1.5"></i>Pengaturan File PWA (Khusus Developer)</span>
@@ -876,7 +1043,7 @@
     </div>
   </div>
 
-  <!-- MODAL SUPPORT DEVELOPER (BINGKAI POP-UP & UCAPAN) -->
+  <!-- MODAL SUPPORT DEVELOPER -->
   <div id="supportModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative bg-white rounded-3xl shadow-2xl border-2 border-emerald-200 max-w-sm w-full overflow-hidden animate-pop my-auto">
       <button id="closeSupportTopBtn" type="button" aria-label="Tutup" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/20 hover:bg-white/35 text-white backdrop-blur-xs flex items-center justify-center text-sm transition">
@@ -955,7 +1122,6 @@
 
   <!-- APPLICATION SCRIPT -->
   <script>
-    // Daftar Lengkap 114 Surah Al-Qur'an (Beserta Juz & Golongan Makkiyah/Madaniyah)
     const ALL_SURAHS = [
       { no: 1, name: "Al-Fatihah", ar: "الفاتحة", ayahs: 7, type: "Makkiyah", juz: [1] },
       { no: 2, name: "Al-Baqarah", ar: "البقرة", ayahs: 286, type: "Madaniyah", juz: [1, 2, 3] },
@@ -1028,7 +1194,7 @@
       { no: 69, name: "Al-Haqqah", ar: "الحاقة", ayahs: 52, type: "Makkiyah", juz: [29] },
       { no: 70, name: "Al-Ma'arij", ar: "المعارج", ayahs: 44, type: "Makkiyah", juz: [29] },
       { no: 71, name: "Nuh", ar: "نوح", ayahs: 28, type: "Makkiyah", juz: [29] },
-      { no: 72, name: "Al-Jinn", ar: " الجن", ayahs: 28, type: "Makkiyah", juz: [29] },
+      { no: 72, name: "Al-Jinn", ar: "الجن", ayahs: 28, type: "Makkiyah", juz: [29] },
       { no: 73, name: "Al-Muzzammil", ar: "المزمل", ayahs: 20, type: "Makkiyah", juz: [29] },
       { no: 74, name: "Al-Muddassir", ar: "المدثر", ayahs: 56, type: "Makkiyah", juz: [29] },
       { no: 75, name: "Al-Qiyamah", ar: "القيامة", ayahs: 40, type: "Makkiyah", juz: [29] },
@@ -1083,31 +1249,6 @@
         { no: 6, global: 6, ar: "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", id: "Tunjukilah kami jalan yang lurus," },
         { no: 7, global: 7, ar: "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", id: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat." }
       ],
-      95: [
-        { no: 1, global: 6099, ar: "وَٱلتِّينِ وَٱلزَّيْتُونِ", id: "Demi (buah) Tin dan (buah) Zaitun," },
-        { no: 2, global: 6100, ar: "وَطُورِ سِينِينَ", id: "dan demi bukit Sinai," },
-        { no: 3, global: 6101, ar: "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ", id: "dan demi kota (Mekah) ini yang aman," },
-        { no: 4, global: 6102, ar: "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ", id: "sesungguhnya Kami telah menciptakan manusia dalam bentuk yang sebaik-baiknya." },
-        { no: 5, global: 6103, ar: "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ", id: "Kemudian Kami kembalikan dia ke tempat yang serendah-rendahnya," },
-        { no: 6, global: 6104, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh; maka bagi mereka pahala yang tiada putus-putusnya." },
-        { no: 7, global: 6105, ar: "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ", id: "Maka apakah yang menyebabkan kamu mendustakan (hari) pembalasan sesudah (adanya keterangan-keterangan) itu?" },
-        { no: 8, global: 6106, ar: "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ", id: "Bukankah Allah Hakim yang seadil-adilnya?" }
-      ],
-      103: [
-        { no: 1, global: 6177, ar: "وَٱلْعَصْرِ", id: "Demi masa." },
-        { no: 2, global: 6178, ar: "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", id: "Sesungguhnya manusia itu benar-benar dalam kerugian," },
-        { no: 3, global: 6179, ar: "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", id: "kecuali orang-orang yang beriman dan mengerjakan amal saleh dan saling menasihati untuk kebenaran dan saling menasihati untuk kesabaran." }
-      ],
-      108: [
-        { no: 1, global: 6205, ar: "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", id: "Sesungguhnya Kami telah memberikan kepadamu nikmat yang banyak." },
-        { no: 2, global: 6206, ar: "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ", id: "Maka dirikanlah shalat karena Tuhanmu; dan berkorbanlah." },
-        { no: 3, global: 6207, ar: "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ", id: "Sesungguhnya orang-orang yang membenci kamu dialah yang terputus." }
-      ],
-      110: [
-        { no: 1, global: 6214, ar: "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ", id: "Apabila telah datang pertolongan Allah dan kemenangan," },
-        { no: 2, global: 6215, ar: "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًا", id: "dan kamu lihat manusia masuk agama Allah dengan berbondong-bondong," },
-        { no: 3, global: 6216, ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ إِنَّهُۥ كَانَ تَوَّابًۢا", id: "maka bertasbihlah dengan memuji Tuhanmu dan mohonlah ampun kepada-Nya. Sesungguhnya Dia adalah Maha Penerima taubat." }
-      ],
       112: [
         { no: 1, global: 6222, ar: "قُلْ هُوَ ٱللَّهُ أَحَدٌ", id: "Katakanlah: Dia-lah Allah, Yang Maha Esa." },
         { no: 2, global: 6223, ar: "ٱللَّهُ ٱلصَّمَدُ", id: "Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu." },
@@ -1136,14 +1277,11 @@
     const LEGACY_STORAGE_KEY = "juz30_word_order_v2";
     const OFFLINE_JUZ30_KEY = "hafidz_play_juz30_ayat_v2";
     const INSTALLED_FLAG_KEY = "hafidz_play_installed_v1";
+    const IQRA_VISITED_KEY = "hafidz_play_iqra_visited_v1";
     const IDB_NAME = "hafidz_play_quran_idb_v1";
     const IDB_STORE = "surahs";
 
-    // Menyimpan jumlah ayat selesai secara terpisah antara Mode 1 (step) dan Mode 2 (full)
-    let progressByMode = {
-      step: {},
-      full: {}
-    };
+    let progressByMode = { step: {}, full: {} };
 
     const surahCache = new Proxy({}, {
       set(target, prop, value) {
@@ -1184,7 +1322,6 @@
       isSyncingAll: false
     };
 
-    // ==================== EFEK SUARA (WEB AUDIO API) ====================
     let audioCtx = null;
     function playSfx(kind) {
       if (!state.sound) return;
@@ -1236,7 +1373,6 @@
       } catch (e) {}
     }
 
-    // ==================== UTILITAS ARAB & PECAH PER KATA ====================
     function toArabicNumber(num) {
       const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
       return String(num).split('').map(d => digits[Number(d)] || d).join('');
@@ -1301,7 +1437,6 @@
       return arr;
     }
 
-    // ==================== PENYIMPANAN PROGRES PER AYAT & PER MODE ====================
     function getSurahMeta(surahNo) {
       return ALL_SURAHS.find(s => s.no === Number(surahNo)) || null;
     }
@@ -1330,7 +1465,6 @@
     function getVisualStarFillPct(doneAyahs, totalAyahs) {
       if (!totalAyahs || doneAyahs <= 0) return 0;
       if (doneAyahs >= totalAyahs) return 100;
-      // Proporsional & langsung terlihat terisi sejak 1 ayat pertama selesai
       return Math.round(28 + (doneAyahs / totalAyahs) * 60);
     }
 
@@ -1351,10 +1485,7 @@
       }
 
       const doneCount = targetList.filter(s => isSurahCompleted(s.no, mode)).length;
-      return {
-        doneCount,
-        totalTarget: targetList.length
-      };
+      return { doneCount, totalTarget: targetList.length };
     }
 
     function updateGameTargetBadge() {
@@ -1393,7 +1524,6 @@
             full: (parsed.full && typeof parsed.full === 'object') ? parsed.full : {}
           };
         } else {
-          // Migrasi otomatis dari versi sebelumnya
           const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
           if (legacyRaw) {
             const legacyObj = JSON.parse(legacyRaw) || {};
@@ -1447,7 +1577,6 @@
     }
 
     function refreshHeaderStats() {
-      // Bintang di header dihitung khusus surah yang sudah selesai penuh pada mode yang sedang dipilih
       let modeFullCompleted = 0;
       let modeInProgress = 0;
       ALL_SURAHS.forEach(s => {
@@ -1459,25 +1588,15 @@
       });
 
       const headerStarsEl = document.getElementById('headerStars');
-      if (headerStarsEl) {
-        headerStarsEl.textContent = modeFullCompleted;
-      }
+      if (headerStarsEl) headerStarsEl.textContent = modeFullCompleted;
 
-      // Perbarui angka jumlah langsung pada pilihan dropdown filter
       const optInProgress = document.getElementById('optInProgress');
       const optCompleted = document.getElementById('optCompleted');
       const optUncompleted = document.getElementById('optUncompleted');
-      if (optInProgress) {
-        optInProgress.textContent = `Sedang Dihafal (${modeInProgress})`;
-      }
-      if (optCompleted) {
-        optCompleted.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
-      }
-      if (optUncompleted) {
-        optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
-      }
+      if (optInProgress) optInProgress.textContent = `Sedang Dihafal (${modeInProgress})`;
+      if (optCompleted) optCompleted.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
+      if (optUncompleted) optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
 
-      // Update Progres Surah Selesai & Tombol Sedang Dihafal agar sejajar proporsional
       const { doneCount, totalTarget } = getTargetSurahStats(state.playMode);
       const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
       const counterEl = document.getElementById('completedSurahCounter');
@@ -1516,7 +1635,6 @@
       updateGameTargetBadge();
     }
 
-    // ==================== RENDER DAFTAR 114 SURAH + FILTER ====================
     function renderSurahGrid() {
       const queryRaw = document.getElementById('searchSurahInput').value.trim().toLowerCase();
       const queryNorm = queryRaw.replace(/['’`\-\s]/g, '');
@@ -1674,7 +1792,6 @@
       renderSurahGrid();
     }
 
-    // ==================== DATABASE INDEXEDDB & SINKRONISASI OFFLINE 114 SURAH ====================
     function openQuranIdb() {
       return new Promise((resolve, reject) => {
         if (!('indexedDB' in window)) {
@@ -1695,7 +1812,6 @@
 
     async function loadCachedSurahsFromIdb() {
       try {
-        // Migrasi cache Juz 30 lama di localStorage jika ada
         const rawOld = localStorage.getItem(OFFLINE_JUZ30_KEY);
         if (rawOld) {
           const parsed = JSON.parse(rawOld);
@@ -1882,10 +1998,8 @@
       return null;
     }
 
-    // ==================== NAVIGASI VIEW ====================
     function saveCurrentSessionProgressBeforeExit() {
       if (!state.activeSurah) return;
-      // Jika di Mode 2 semua kata pada ayat aktif sudah tersusun rapi & benar lalu user langsung kembali ke beranda
       if (
         state.playMode === 'full' &&
         state.targetWords.length > 0 &&
@@ -1906,7 +2020,14 @@
         refreshHeaderStats();
         renderSurahGrid();
       }
-      ['homeView', 'loadingView', 'gameView', 'resultView'].forEach(id => {
+      if (viewId === 'iqraView') {
+        renderIqraHijaiyahGrid();
+        renderIqraLetterDetail();
+        renderIqraTajwidSection();
+        renderIqraQuranSection();
+        renderIqraQuizArena();
+      }
+      ['homeView', 'loadingView', 'gameView', 'resultView', 'iqraView'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== viewId);
       });
@@ -2005,7 +2126,6 @@
       }
     }
 
-    // ==================== MULAI PERMAINAN SURAH (DUKUNG LANJUT DARI AYAT TERAKHIR) ====================
     async function startSurahGame(surahNo, resumeAyahOverride = null) {
       const surahMeta = ALL_SURAHS.find(s => s.no === surahNo);
       if (!surahMeta) return;
@@ -2021,7 +2141,6 @@
         return;
       }
 
-      // Menentukan titik mulai ayat: lanjut dari ayat terakhir yang belum selesai jika ada
       const savedDone = getCompletedAyahs(surahMeta.no, state.playMode);
       let startFromAyahIdx = 0;
       if (typeof resumeAyahOverride === 'number') {
@@ -2073,7 +2192,6 @@
         });
         pageWordCount += words.length;
 
-        // Untuk Mode 2, tampilkan riwayat ayat yang sudah diselesaikan sebelumnya
         if (vIdx < startFromAyahIdx) {
           state.completedVersesList.push(
             `<span class="inline">${v.ar} <span class="text-emerald-600 font-bold">﴿${toArabicNumber(v.no)}﴾</span> </span>`
@@ -2118,7 +2236,6 @@
       }
     }
 
-    // ==================== MODE 1: 1 HALAMAN MUSHAF UTUH ====================
     function setupFullPageStepMode() {
       document.getElementById('mushafModeBadge').textContent = "Mode 1: 1 Halaman";
       document.getElementById('completedVersesBox').classList.add('hidden');
@@ -2278,7 +2395,6 @@
       }
     }
 
-    // ==================== MODE 2: SUSUN SEMUA KATA PER AYAT ====================
     function loadSingleAyahFullMode(ayahIdx) {
       stopActiveAudio();
       state.ayahIndex = ayahIdx;
@@ -2443,7 +2559,6 @@
       }
     }
 
-    // ==================== BANTUAN KATA (HINT) ====================
     function triggerHintWord() {
       if (state.playMode === 'step') {
         const activeTok = state.pageTokens[state.pageCursor];
@@ -2458,7 +2573,6 @@
           }, 1100);
         }
       } else {
-        // Mode 2: Lepas kata yang salah urutan terlebih dahulu, lalu otomatis pasangkan 1 kata yang tepat
         let mismatchIdx = -1;
         for (let i = 0; i < state.pickedWords.length; i++) {
           if (state.pickedWords[i].word !== state.targetWords[i]) {
@@ -2484,7 +2598,6 @@
       }
     }
 
-    // ==================== SELESAI SURAH / HATI HABIS ====================
     function finishSurahSession() {
       stopActiveAudio();
       const totalAyahs = state.verses.length;
@@ -2545,7 +2658,1801 @@
       showView('resultView');
     }
 
-    // ==================== DETEKSI APLIKASI SUDAH TERINSTAL & PWA HELPER ====================
+    // ==================== MODUL IQRA — HURUF HIJAIYAH, TAJWID, BACA QUR'AN & KUIS ====================
+    const HIJAIYAH_LETTERS = [
+      {
+        id: 'alif', name: 'Alif', arabic: 'ا', transliteration: 'a / i / u',
+        makhrajGroup: 'Al-Jauf (Rongga Mulut)',
+        makhrajDetail: 'Keluar dari rongga mulut dan tenggorokan secara ringan tanpa hambatan udara.',
+        forms: { isolated: 'ا', initial: 'ا', medial: 'ـا', final: 'ـا' },
+        harakat: {
+          fathah: { glyph: 'أَ', sound: 'a', note: 'Dibuka ringan sesuai harakat fathah.' },
+          kasrah: { glyph: 'إِ', sound: 'i', note: 'Turun ringan sesuai harakat kasrah.' },
+          dhammah: { glyph: 'أُ', sound: 'u', note: 'Bibir membulat ringan sesuai dhammah.' },
+          sukun: { glyph: 'اْ', sound: '-', note: 'Alif sukun berfungsi sebagai pemanjang mad setelah fathah.' },
+        },
+        tip: 'Saat berharakat, suara alif tipis dan jelas tanpa memantul.',
+      },
+      {
+        id: 'ba', name: 'Ba', arabic: 'ب', transliteration: 'b',
+        makhrajGroup: 'Asy-Syafatain (Dua Bibir)',
+        makhrajDetail: 'Merapatkan kedua bibir bagian dalam lalu dilepas dengan lembut.',
+        forms: { isolated: 'ب', initial: 'بـ', medial: 'ـبـ', final: 'ـب' },
+        harakat: {
+          fathah: { glyph: 'بَ', sound: 'ba', note: 'Bibir terkatup lalu terbuka dengan bunyi "ba".' },
+          kasrah: { glyph: 'بِ', sound: 'bi', note: 'Bibir sedikit tertarik ke bawah dengan bunyi "bi".' },
+          dhammah: { glyph: 'بُ', sound: 'bu', note: 'Bibir dimonyongkan lembut dengan bunyi "bu".' },
+          sukun: { glyph: 'بْ', sound: 'ab', note: 'Memiliki sifat qalqalah sughra (pantulan kecil) saat sukun.' },
+        },
+        tip: 'Pastikan titik berada tepat di bawah badan huruf.',
+      },
+      {
+        id: 'ta', name: 'Ta', arabic: 'ت', transliteration: 't',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah menyentuh pangkal gigi seri atas bagian dalam.',
+        forms: { isolated: 'ت', initial: 'تـ', medial: 'ـتـ', final: 'ـت' },
+        harakat: {
+          fathah: { glyph: 'تَ', sound: 'ta', note: 'Bunyi "ta" tipis dan bersih.' },
+          kasrah: { glyph: 'تِ', sound: 'ti', note: 'Bunyi "ti" tipis tanpa mendesis.' },
+          dhammah: { glyph: 'تُ', sound: 'tu', note: 'Bunyi "tu" tipis dengan bibir membulat.' },
+          sukun: { glyph: 'تْ', sound: 'at', note: 'Disertai hembusan nafas halus (hams).' },
+        },
+        tip: 'Memiliki dua titik di atas; bedakan dengan Tsa yang bertitik tiga.',
+      },
+      {
+        id: 'tsa', name: 'Tsa', arabic: 'ث', transliteration: 'ts',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah menyentuh ujung gigi seri atas dengan sedikit aliran udara.',
+        forms: { isolated: 'ث', initial: 'ثـ', medial: 'ـثـ', final: 'ـث' },
+        harakat: {
+          fathah: { glyph: 'ثَ', sound: 'tsa', note: 'Ujung lidah sedikit menyembul di antara gigi atas dan bawah.' },
+          kasrah: { glyph: 'ثِ', sound: 'tsi', note: 'Bunyi desis lembut "tsi".' },
+          dhammah: { glyph: 'ثُ', sound: 'tsu', note: 'Bunyi "tsu" tipis dan jelas.' },
+          sukun: { glyph: 'ثْ', sound: 'ats', note: 'Mengalirkan suara dan nafas lembut.' },
+        },
+        tip: 'Jangan tertukar dengan huruf Sin (س) yang berbunyi "s" tajam.',
+      },
+      {
+        id: 'jim', name: 'Jim', arabic: 'ج', transliteration: 'j',
+        makhrajGroup: 'Al-Lisan (Tengah Lidah)',
+        makhrajDetail: 'Tengah lidah menekan ke langit-langit tengah.',
+        forms: { isolated: 'ج', initial: 'جـ', medial: 'ـجـ', final: 'ـج' },
+        harakat: {
+          fathah: { glyph: 'جَ', sound: 'ja', note: 'Bunyi "ja" tegas dari tengah lidah.' },
+          kasrah: { glyph: 'جِ', sound: 'ji', note: 'Bunyi "ji" jelas dari tengah lidah.' },
+          dhammah: { glyph: 'جُ', sound: 'ju', note: 'Bunyi "ju" dengan bibir membulat.' },
+          sukun: { glyph: 'جْ', sound: 'aj', note: 'Memantul (qalqalah) saat sukun atau waqaf.' },
+        },
+        tip: 'Titik tunggal berada tepat di tengah perut huruf.',
+      },
+      {
+        id: 'ha-besar', name: 'Ha', arabic: 'ح', transliteration: 'h (tenggorokan)',
+        makhrajGroup: 'Al-Halq (Tenggorokan Tengah)',
+        makhrajDetail: 'Keluar dari tenggorokan bagian tengah dengan hembusan nafas hangat.',
+        forms: { isolated: 'ح', initial: 'حـ', medial: 'ـحـ', final: 'ـح' },
+        harakat: {
+          fathah: { glyph: 'حَ', sound: 'ha', note: 'Hembusan halus dari tengah tenggorokan, bukan "ha" dada biasa.' },
+          kasrah: { glyph: 'حِ', sound: 'hi', note: 'Jernih dan tipis dari tengah tenggorokan.' },
+          dhammah: { glyph: 'حُ', sound: 'hu', note: 'Bibir membulat lembut dengan aliran dari tenggorokan tengah.' },
+          sukun: { glyph: 'حْ', sound: 'ah', note: 'Mengalirkan nafas halus tanpa tercekik.' },
+        },
+        tip: 'Tidak bertitik; bedakan dengan Kha yang bertitik di atas.',
+      },
+      {
+        id: 'kha', name: 'Kha', arabic: 'خ', transliteration: 'kh',
+        makhrajGroup: 'Al-Halq (Ujung Tenggorokan)',
+        makhrajDetail: 'Keluar dari tenggorokan paling atas (dekat pangkal lidah) dengan karakter tebal.',
+        forms: { isolated: 'خ', initial: 'خـ', medial: 'ـخـ', final: 'ـخ' },
+        harakat: {
+          fathah: { glyph: 'خَ', sound: 'kha', note: 'Tebal (isti\'la) dengan gesekan halus di tenggorokan atas.' },
+          kasrah: { glyph: 'خِ', sound: 'khi', note: 'Tetap menjaga nuansa tebal meski berharakat kasrah.' },
+          dhammah: { glyph: 'خُ', sound: 'khu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'خْ', sound: 'akh', note: 'Mengalirkan suara dan nafas dengan jelas.' },
+        },
+        tip: 'Satu titik berada di atas badan huruf.',
+      },
+      {
+        id: 'dal', name: 'Dal', arabic: 'د', transliteration: 'd',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah menyentuh pangkal gigi seri atas bagian dalam.',
+        forms: { isolated: 'د', initial: 'د', medial: 'ـد', final: 'ـد' },
+        harakat: {
+          fathah: { glyph: 'دَ', sound: 'da', note: 'Bunyi "da" jelas dan ringan.' },
+          kasrah: { glyph: 'دِ', sound: 'di', note: 'Bunyi "di" jelas.' },
+          dhammah: { glyph: 'دُ', sound: 'du', note: 'Bunyi "du" dengan bibir membulat.' },
+          sukun: { glyph: 'دْ', sound: 'ad', note: 'Memiliki pantulan ringan (qalqalah sughra) saat sukun.' },
+        },
+        tip: 'Huruf non-penyambung ke kiri: tidak menyambung ke huruf setelahnya.',
+      },
+      {
+        id: 'dzal', name: 'Dzal', arabic: 'ذ', transliteration: 'dz',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah menyentuh ujung gigi seri atas.',
+        forms: { isolated: 'ذ', initial: 'ذ', medial: 'ـذ', final: 'ـذ' },
+        harakat: {
+          fathah: { glyph: 'ذَ', sound: 'dza', note: 'Ujung lidah menyentuh ujung gigi seri atas dengan suara bergetar.' },
+          kasrah: { glyph: 'ذِ', sound: 'dzi', note: 'Bunyi "dzi" lembut.' },
+          dhammah: { glyph: 'ذُ', sound: 'dzu', note: 'Bunyi "dzu" lembut.' },
+          sukun: { glyph: 'ذْ', sound: 'adz', note: 'Suara mengalir lembut tanpa pantulan.' },
+        },
+        tip: 'Satu titik di atas dan tidak menyambung ke huruf setelahnya.',
+      },
+      {
+        id: 'ra', name: 'Ra', arabic: 'ر', transliteration: 'r',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah sedikit melengkung ke arah gusi atas bagian depan.',
+        forms: { isolated: 'ر', initial: 'ر', medial: 'ـر', final: 'ـر' },
+        harakat: {
+          fathah: { glyph: 'رَ', sound: 'ra', note: 'Dibaca tebal (tafkhim) saat fathah.' },
+          kasrah: { glyph: 'رِ', sound: 'ri', note: 'Umumnya dibaca tipis (tarqiq) saat kasrah.' },
+          dhammah: { glyph: 'رُ', sound: 'ru', note: 'Dibaca tebal saat dhammah.' },
+          sukun: { glyph: 'رْ', sound: 'ar', note: 'Tebal atau tipis bergantung harakat huruf sebelumnya.' },
+        },
+        tip: 'Hindari getaran lidah yang berlebihan (cukup satu getaran lembut).',
+      },
+      {
+        id: 'zai', name: 'Zai', arabic: 'ز', transliteration: 'z',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah mendekati gigi seri bawah dengan desis bersuara.',
+        forms: { isolated: 'ز', initial: 'ز', medial: 'ـز', final: 'ـز' },
+        harakat: {
+          fathah: { glyph: 'زَ', sound: 'za', note: 'Bunyi "za" dengan desis halus.' },
+          kasrah: { glyph: 'زِ', sound: 'zi', note: 'Bunyi "zi" dengan desis halus.' },
+          dhammah: { glyph: 'زُ', sound: 'zu', note: 'Bunyi "zu" dengan desis halus.' },
+          sukun: { glyph: 'زْ', sound: 'az', note: 'Desis bersuara mengalir stabil.' },
+        },
+        tip: 'Bentuknya mirip Ra tetapi memiliki satu titik di atas dan tidak menyambung ke kiri.',
+      },
+      {
+        id: 'sin', name: 'Sin', arabic: 'س', transliteration: 's',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah dekat dengan gigi seri bawah dengan aliran udara mendesis tipis.',
+        forms: { isolated: 'س', initial: 'سـ', medial: 'ـسـ', final: 'ـس' },
+        harakat: {
+          fathah: { glyph: 'سَ', sound: 'sa', note: 'Bunyi "sa" tipis dan jernih.' },
+          kasrah: { glyph: 'سِ', sound: 'si', note: 'Bunyi "si" tipis dan jernih.' },
+          dhammah: { glyph: 'سُ', sound: 'su', note: 'Bunyi "su" tipis.' },
+          sukun: { glyph: 'سْ', sound: 'as', note: 'Desis tipis mengalir (shafir).' },
+        },
+        tip: 'Tidak bertitik; memiliki tiga lengkungan kecil sebelum ekor.',
+      },
+      {
+        id: 'syin', name: 'Syin', arabic: 'ش', transliteration: 'sy',
+        makhrajGroup: 'Al-Lisan (Tengah Lidah)',
+        makhrajDetail: 'Tengah lidah terangkat ke langit-langit tengah dengan penyebaran angin.',
+        forms: { isolated: 'ش', initial: 'شـ', medial: 'ـشـ', final: 'ـش' },
+        harakat: {
+          fathah: { glyph: 'شَ', sound: 'sya', note: 'Bunyi "sya" menyebar lembut.' },
+          kasrah: { glyph: 'شِ', sound: 'syi', note: 'Bunyi "syi" menyebar lembut.' },
+          dhammah: { glyph: 'شُ', sound: 'syu', note: 'Bunyi "syu" menyebar lembut.' },
+          sukun: { glyph: 'شْ', sound: 'asy', note: 'Memiliki sifat tafasysyi (angin menyebar di mulut).' },
+        },
+        tip: 'Memiliki tiga titik di atas badan huruf.',
+      },
+      {
+        id: 'shad', name: 'Shad', arabic: 'ص', transliteration: 'sh',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah Tebal)',
+        makhrajDetail: 'Ujung lidah dekat gigi seri bawah disertai pangkal lidah terangkat (tebal).',
+        forms: { isolated: 'ص', initial: 'صـ', medial: 'ـصـ', final: 'ـص' },
+        harakat: {
+          fathah: { glyph: 'صَ', sound: 'sha', note: 'Bunyi tebal penuh di mulut.' },
+          kasrah: { glyph: 'صِ', sound: 'shi', note: 'Tetap tebal walau berharakat kasrah.' },
+          dhammah: { glyph: 'صُ', sound: 'shu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'صْ', sound: 'ash', note: 'Desis tebal yang mantap.' },
+        },
+        tip: 'Bedakan dengan Sin (س) yang tipis.',
+      },
+      {
+        id: 'dhad', name: 'Dhad', arabic: 'ض', transliteration: 'dh',
+        makhrajGroup: 'Al-Lisan (Sisi Lidah)',
+        makhrajDetail: 'Sisi lidah (kiri atau kanan) menekan ke gigi geraham atas bagian dalam.',
+        forms: { isolated: 'ض', initial: 'ضـ', medial: 'ـضـ', final: 'ـض' },
+        harakat: {
+          fathah: { glyph: 'ضَ', sound: 'dha', note: 'Tebal dan memanjang lembut di sisi lidah (istithalah).' },
+          kasrah: { glyph: 'ضِ', sound: 'dhi', note: 'Tebal dan jelas.' },
+          dhammah: { glyph: 'ضُ', sound: 'dhu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'ضْ', sound: 'adh', note: 'Menahan suara sejenak lalu mengalir lembut.' },
+        },
+        tip: 'Satu titik di atas; ciri khas pelafalan Arab.',
+      },
+      {
+        id: 'tha-besar', name: 'Tha', arabic: 'ط', transliteration: 'th',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah Tebal)',
+        makhrajDetail: 'Ujung lidah menyentuh pangkal gigi seri atas dengan pangkal lidah terangkat.',
+        forms: { isolated: 'ط', initial: 'طـ', medial: 'ـطـ', final: 'ـط' },
+        harakat: {
+          fathah: { glyph: 'طَ', sound: 'tha', note: 'Bunyi "tha" tebal dan bulat.' },
+          kasrah: { glyph: 'طِ', sound: 'thi', note: 'Tebal meski berharakat kasrah.' },
+          dhammah: { glyph: 'طُ', sound: 'thu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'طْ', sound: 'ath', note: 'Memiliki pantulan tebal (qalqalah kubra/sughra).' },
+        },
+        tip: 'Tidak bertitik; bedakan dengan Zha yang bertitik satu di atas.',
+      },
+      {
+        id: 'zha', name: 'Zha', arabic: 'ظ', transliteration: 'zh',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah Tebal)',
+        makhrajDetail: 'Ujung lidah menyentuh ujung gigi seri atas dengan karakter tebal.',
+        forms: { isolated: 'ظ', initial: 'ظـ', medial: 'ـظـ', final: 'ـظ' },
+        harakat: {
+          fathah: { glyph: 'ظَ', sound: 'zha', note: 'Bunyi "zha" tebal.' },
+          kasrah: { glyph: 'ظِ', sound: 'zhi', note: 'Bunyi "zhi" tebal.' },
+          dhammah: { glyph: 'ظُ', sound: 'zhu', note: 'Bunyi "zhu" tebal.' },
+          sukun: { glyph: 'ظْ', sound: 'azh', note: 'Suara mengalir tebal tanpa memantul.' },
+        },
+        tip: 'Memiliki satu titik di atas badan huruf.',
+      },
+      {
+        id: 'ain', name: 'Ain', arabic: 'ع', transliteration: "' (ain)",
+        makhrajGroup: 'Al-Halq (Tenggorokan Tengah)',
+        makhrajDetail: 'Keluar dari tenggorokan bagian tengah dengan kontrol otot tenggorokan yang jernih.',
+        forms: { isolated: 'ع', initial: 'عـ', medial: 'ـعـ', final: 'ـع' },
+        harakat: {
+          fathah: { glyph: 'عَ', sound: "'a", note: 'Buka tenggorokan tengah dengan lembut tanpa tercekik.' },
+          kasrah: { glyph: 'عِ', sound: "'i", note: 'Jernih dari tenggorokan tengah.' },
+          dhammah: { glyph: 'عُ', sound: "'u", note: 'Jernih dengan bibir membulat.' },
+          sukun: { glyph: 'عْ', sound: "a'", note: 'Pertengahan antara mengalir dan tertahan.' },
+        },
+        tip: 'Tidak bertitik; bedakan dengan Ghain yang bertitik satu di atas.',
+      },
+      {
+        id: 'ghain', name: 'Ghain', arabic: 'غ', transliteration: 'gh',
+        makhrajGroup: 'Al-Halq (Ujung Tenggorokan)',
+        makhrajDetail: 'Keluar dari tenggorokan paling atas dengan gesekan tebal.',
+        forms: { isolated: 'غ', initial: 'غـ', medial: 'ـغـ', final: 'ـغ' },
+        harakat: {
+          fathah: { glyph: 'غَ', sound: 'gha', note: 'Tebal dengan gesekan halus di tenggorokan atas.' },
+          kasrah: { glyph: 'غِ', sound: 'ghi', note: 'Tebal dan jelas.' },
+          dhammah: { glyph: 'غُ', sound: 'ghu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'غْ', sound: 'agh', note: 'Mengalirkan suara dengan jelas.' },
+        },
+        tip: 'Satu titik di atas; bentuknya sama seperti Ain kecuali ada titik.',
+      },
+      {
+        id: 'fa', name: 'Fa', arabic: 'ف', transliteration: 'f',
+        makhrajGroup: 'Asy-Syafatain (Bibir & Gigi)',
+        makhrajDetail: 'Ujung gigi seri atas menyentuh bagian dalam bibir bawah.',
+        forms: { isolated: 'ف', initial: 'فـ', medial: 'ـفـ', final: 'ـف' },
+        harakat: {
+          fathah: { glyph: 'فَ', sound: 'fa', note: 'Bunyi "fa" ringan dengan aliran udara.' },
+          kasrah: { glyph: 'فِ', sound: 'fi', note: 'Bunyi "fi" ringan.' },
+          dhammah: { glyph: 'فُ', sound: 'fu', note: 'Bunyi "fu" ringan.' },
+          sukun: { glyph: 'فْ', sound: 'af', note: 'Mengalirkan nafas halus saat sukun.' },
+        },
+        tip: 'Satu titik di atas; kepala huruf bulat lonjong.',
+      },
+      {
+        id: 'qaf', name: 'Qaf', arabic: 'ق', transliteration: 'q',
+        makhrajGroup: 'Al-Lisan (Pangkal Lidah)',
+        makhrajDetail: 'Pangkal lidah diangkat ke langit-langit lunak bagian paling belakang (tebal).',
+        forms: { isolated: 'ق', initial: 'قـ', medial: 'ـقـ', final: 'ـق' },
+        harakat: {
+          fathah: { glyph: 'قَ', sound: 'qa', note: 'Tebal dari pangkal lidah belakang.' },
+          kasrah: { glyph: 'قِ', sound: 'qi', note: 'Tebal walau berharakat kasrah.' },
+          dhammah: { glyph: 'قُ', sound: 'qu', note: 'Tebal dengan bibir membulat.' },
+          sukun: { glyph: 'قْ', sound: 'aq', note: 'Memiliki pantulan tebal (qalqalah) saat sukun.' },
+        },
+        tip: 'Dua titik di atas; ekor huruf turun ke bawah garis.',
+      },
+      {
+        id: 'kaf', name: 'Kaf', arabic: 'ك', transliteration: 'k',
+        makhrajGroup: 'Al-Lisan (Pangkal Lidah)',
+        makhrajDetail: 'Pangkal lidah sedikit ke depan dibanding Qaf, menyentuh langit-langit dengan sifat tipis.',
+        forms: { isolated: 'ك', initial: 'كـ', medial: 'ـكـ', final: 'ـك' },
+        harakat: {
+          fathah: { glyph: 'كَ', sound: 'ka', note: 'Bunyi "ka" tipis dan bersih.' },
+          kasrah: { glyph: 'كِ', sound: 'ki', note: 'Bunyi "ki" tipis.' },
+          dhammah: { glyph: 'كُ', sound: 'ku', note: 'Bunyi "ku" tipis.' },
+          sukun: { glyph: 'كْ', sound: 'ak', note: 'Disertai hembusan nafas halus (hams) tanpa memantul.' },
+        },
+        tip: 'Tidak bertitik; bentuk tunggal memiliki hamzah kecil di dalamnya.',
+      },
+      {
+        id: 'lam', name: 'Lam', arabic: 'ل', transliteration: 'l',
+        makhrajGroup: 'Al-Lisan (Tepi Lidah)',
+        makhrajDetail: 'Sisi depan lidah menyentuh gusi atas tepat di atas gigi seri.',
+        forms: { isolated: 'ل', initial: 'لـ', medial: 'ـلـ', final: 'ـل' },
+        harakat: {
+          fathah: { glyph: 'لَ', sound: 'la', note: 'Umumnya tipis ("la"); tebal pada lafaz Allah setelah fathah/dhammah.' },
+          kasrah: { glyph: 'لِ', sound: 'li', note: 'Tipis dan jelas.' },
+          dhammah: { glyph: 'لُ', sound: 'lu', note: 'Tipis dengan bibir membulat.' },
+          sukun: { glyph: 'لْ', sound: 'al', note: 'Mengalirkan suara dengan jelas.' },
+        },
+        tip: 'Tangkai vertikalnya menjulang ke atas.',
+      },
+      {
+        id: 'mim', name: 'Mim', arabic: 'م', transliteration: 'm',
+        makhrajGroup: 'Asy-Syafatain (Dua Bibir)',
+        makhrajDetail: 'Merapatkan kedua bibir dengan lembut disertai dengung alami (ghunnah).',
+        forms: { isolated: 'م', initial: 'مـ', medial: 'ـمـ', final: 'ـم' },
+        harakat: {
+          fathah: { glyph: 'مَ', sound: 'ma', note: 'Bunyi "ma" lembut.' },
+          kasrah: { glyph: 'مِ', sound: 'mi', note: 'Bunyi "mi" lembut.' },
+          dhammah: { glyph: 'مُ', sound: 'mu', note: 'Bunyi "mu" lembut.' },
+          sukun: { glyph: 'مْ', sound: 'am', note: 'Bibir tertutup rapat dengan jelas.' },
+        },
+        tip: 'Saat bertasydid (مّ), tahan dengung sekitar 2 harakat.',
+      },
+      {
+        id: 'nun', name: 'Nun', arabic: 'ن', transliteration: 'n',
+        makhrajGroup: 'Al-Lisan (Ujung Lidah)',
+        makhrajDetail: 'Ujung lidah menyentuh gusi atas sedikit di bawah makhraj Lam.',
+        forms: { isolated: 'ن', initial: 'نـ', medial: 'ـنـ', final: 'ـن' },
+        harakat: {
+          fathah: { glyph: 'نَ', sound: 'na', note: 'Bunyi "na" tipis.' },
+          kasrah: { glyph: 'نِ', sound: 'ni', note: 'Bunyi "ni" tipis.' },
+          dhammah: { glyph: 'نُ', sound: 'nu', note: 'Bunyi "nu" tipis.' },
+          sukun: { glyph: 'نْ', sound: 'an', note: 'Menjadi hukum Nun Sukun jika bertemu huruf hijaiyah.' },
+        },
+        tip: 'Satu titik di atas; saat bertasydid (نّ) wajib didengungkan 2 harakat.',
+      },
+      {
+        id: 'wau', name: 'Wau', arabic: 'و', transliteration: 'w / u',
+        makhrajGroup: 'Asy-Syafatain (Dua Bibir)',
+        makhrajDetail: 'Membulatkan kedua bibir ke depan tanpa saling merapatkan penuh.',
+        forms: { isolated: 'و', initial: 'و', medial: 'ـو', final: 'ـو' },
+        harakat: {
+          fathah: { glyph: 'وَ', sound: 'wa', note: 'Bibir membulat lalu terbuka tipis.' },
+          kasrah: { glyph: 'وِ', sound: 'wi', note: 'Bibir membulat lalu ke posisi kasrah.' },
+          dhammah: { glyph: 'وُ', sound: 'wu', note: 'Bibir membulat stabil.' },
+          sukun: { glyph: 'وْ', sound: 'aw / u', note: 'Menjadi mad setelah dhammah atau huruf lin setelah fathah.' },
+        },
+        tip: 'Tidak menyambung ke huruf setelahnya.',
+      },
+      {
+        id: 'ha-kecil', name: 'Ha', arabic: 'هـ', transliteration: 'h (dada)',
+        makhrajGroup: 'Al-Halq (Pangkal Tenggorokan)',
+        makhrajDetail: 'Keluar dari tenggorokan paling bawah (pangkal tenggorokan) dengan nafas mengalir.',
+        forms: { isolated: 'ه', initial: 'هـ', medial: 'ـهـ', final: 'ـه' },
+        harakat: {
+          fathah: { glyph: 'هَ', sound: 'ha', note: 'Hembusan halus dari pangkal tenggorokan.' },
+          kasrah: { glyph: 'هِ', sound: 'hi', note: 'Lembut dan jernih.' },
+          dhammah: { glyph: 'هُ', sound: 'hu', note: 'Lembut dengan bibir membulat.' },
+          sukun: { glyph: 'هْ', sound: 'ah', note: 'Mengalirkan nafas halus.' },
+        },
+        tip: 'Bentuknya berubah-ubah sesuai posisi sambung (awal, tengah, akhir).',
+      },
+      {
+        id: 'lam-alif', name: 'Lam Alif', arabic: 'لا', transliteration: 'laa',
+        makhrajGroup: 'Gabungan Lam & Alif',
+        makhrajDetail: 'Rangkaian huruf Lam yang bersambung dengan Alif (dibaca panjang 2 harakat saat mad).',
+        forms: { isolated: 'لا', initial: 'لا', medial: 'ـلا', final: 'ـلا' },
+        harakat: {
+          fathah: { glyph: 'لَا', sound: 'laa', note: 'Dibaca panjang 2 harakat sebagai mad thabi\'i.' },
+          kasrah: { glyph: 'لِا', sound: 'lii', note: 'Bentuk khusus gabungan lam dan alif.' },
+          dhammah: { glyph: 'لُو', sound: 'luu', note: 'Bentuk gabungan dengan harakat dhammah/mad.' },
+          sukun: { glyph: 'لاْ', sound: 'laa', note: 'Diperhatikan panjang pendeknya sesuai konteks kata.' },
+        },
+        tip: 'Sering dihitung sebagai huruf ke-29 dalam metode belajar Iqra.',
+      },
+      {
+        id: 'hamzah', name: 'Hamzah', arabic: 'ء', transliteration: "' (hamzah)",
+        makhrajGroup: 'Al-Halq (Pangkal Tenggorokan)',
+        makhrajDetail: 'Keluar dari pangkal tenggorokan dengan penekanan tegas dan jelas (tidak memantul).',
+        forms: { isolated: 'ء', initial: 'أ / إ', medial: 'ـؤـ / ـئـ', final: 'ء / ـء' },
+        harakat: {
+          fathah: { glyph: 'أَ', sound: 'a', note: 'Tegas dan jelas.' },
+          kasrah: { glyph: 'إِ', sound: 'i', note: 'Tegas dan jelas.' },
+          dhammah: { glyph: 'أُ', sound: 'u', note: 'Tegas dengan bibir membulat.' },
+          sukun: { glyph: 'أْ', sound: "a'", note: 'Suara berhenti tegas tanpa pantulan qalqalah.' },
+        },
+        tip: 'Hamzah dapat menumpang pada Alif, Wau, Ya, atau berdiri sendiri.',
+      },
+      {
+        id: 'ya', name: 'Ya', arabic: 'ي', transliteration: 'y / i',
+        makhrajGroup: 'Al-Lisan (Tengah Lidah)',
+        makhrajDetail: 'Tengah lidah terangkat ke arah langit-langit tengah.',
+        forms: { isolated: 'ي', initial: 'يـ', medial: 'ـيـ', final: 'ـي' },
+        harakat: {
+          fathah: { glyph: 'يَ', sound: 'ya', note: 'Bunyi "ya" tipis dan ringan.' },
+          kasrah: { glyph: 'يِ', sound: 'yi', note: 'Bunyi "yi" tipis.' },
+          dhammah: { glyph: 'يُ', sound: 'yu', note: 'Bunyi "yu" tipis.' },
+          sukun: { glyph: 'يْ', sound: 'ay / i', note: 'Menjadi mad setelah kasrah atau huruf lin setelah fathah.' },
+        },
+        tip: 'Dua titik berada di bawah; saat di awal/tengah tetap memiliki dua titik.',
+      },
+    ];
+
+    const TAJWID_CATEGORIES = [
+      { id: 'nun-sukun', label: 'Nun Sukun & Tanwin' },
+      { id: 'mim-sukun', label: 'Mim Sukun' },
+      { id: 'qalqalah-ghunnah', label: 'Qalqalah & Ghunnah' },
+      { id: 'mad', label: 'Mad Thabi\'i' },
+    ];
+
+    const TAJWID_RULES = {
+      'nun-sukun': [
+        {
+          name: 'Izhar Halqi (Jelas)',
+          letters: 'ء ، هـ ، ع ، ح ، غ ، خ',
+          exampleArabic: 'مِنْ عِلْمٍ',
+          exampleLatin: "min 'ilmin",
+          explanation: 'Nun sukun atau tanwin dibaca jelas tanpa dengung ketika bertemu salah satu dari 6 huruf tenggorokan (halqi).',
+        },
+        {
+          name: 'Idgham Bighunnah (Melebur + Dengung)',
+          letters: 'ي ، ن ، م ، و',
+          exampleArabic: 'مَنْ يَقُوْلُ',
+          exampleLatin: 'may yaquulu',
+          explanation: 'Suara dileburkan ke huruf berikutnya sambil mendengung (2 harakat) jika berada di lain kata.',
+        },
+        {
+          name: 'Idgham Bilaghunnah (Melebur Tanpa Dengung)',
+          letters: 'ل ، ر',
+          exampleArabic: 'مِنْ رَبِّهِمْ',
+          exampleLatin: 'mir rabbihim',
+          explanation: 'Suara nun sukun/tanwin dileburkan ke Lam atau Ra tanpa disertai dengung.',
+        },
+        {
+          name: 'Iqlab (Mengubah ke Bunyi Mim)',
+          letters: 'ب',
+          exampleArabic: 'مِنْ بَعْدِ',
+          exampleLatin: "mim ba'di",
+          explanation: 'Nun sukun atau tanwin berubah menjadi bunyi "m" yang didengungkan saat bertemu huruf Ba.',
+        },
+        {
+          name: 'Ikhfa Haqiqi (Samar + Dengung)',
+          letters: '15 huruf selain izhar, idgham, dan iqlab',
+          exampleArabic: 'مِنْ قَبْلُ',
+          exampleLatin: 'min qablu',
+          explanation: 'Bacaan disamarkan antara jelas dan lebur dengan dengung 2 harakat serta menyesuaikan tebal/tipis huruf berikutnya.',
+        },
+      ],
+      'mim-sukun': [
+        {
+          name: 'Ikhfa Syafawi',
+          letters: 'ب',
+          exampleArabic: 'تَرْمِيْهِمْ بِحِجَارَةٍ',
+          exampleLatin: 'tarmiihim bihijaarah',
+          explanation: 'Mim sukun bertemu Ba dibaca samar dengan dengung sekitar 2 harakat.',
+        },
+        {
+          name: 'Idgham Mitslain / Mimi',
+          letters: 'م',
+          exampleArabic: 'لَهُمْ مَا',
+          exampleLatin: 'lahum maa',
+          explanation: 'Mim sukun bertemu Mim berharakat disatukan menjadi satu Mim bertasydid dengan dengung 2 harakat.',
+        },
+        {
+          name: 'Izhar Syafawi',
+          letters: 'Selain huruf م dan ب',
+          exampleArabic: 'هُمْ فِيْهَا',
+          exampleLatin: 'hum fiihaa',
+          explanation: 'Mim sukun dibaca jelas di bibir tanpa mendengung panjang.',
+        },
+      ],
+      'qalqalah-ghunnah': [
+        {
+          name: 'Qalqalah Sughra & Kubra',
+          letters: 'ق ، ط ، ب ، ج ، د',
+          exampleArabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
+          exampleLatin: 'qul huwallahu ahad',
+          explanation: 'Pantulan suara pada huruf qalqalah yang bersukun: pantulan kecil di tengah kata (sughra) dan lebih tegas saat waqaf (kubra).',
+        },
+        {
+          name: 'Ghunnah Musyaddadah',
+          letters: 'نّ ، مّ',
+          exampleArabic: 'إِنَّ ، ثُمَّ',
+          exampleLatin: 'inna, tsumma',
+          explanation: 'Huruf Nun dan Mim yang bertasydid wajib ditahan dengungnya selama 2 harakat.',
+        },
+      ],
+      'mad': [
+        {
+          name: 'Mad Thabi\'i (Mad Asli)',
+          letters: 'ا (setelah fathah) ، وْ (setelah dhammah) ، يْ (setelah kasrah)',
+          exampleArabic: 'قَالَ ، يَقُوْلُ ، قِيْلَ',
+          exampleLatin: 'qaala, yaquulu, qiila',
+          explanation: 'Panjang bacaan standar 2 harakat (sekitar 1 ayunan ketukan normal) selama tidak diikuti hamzah atau sukun.',
+        },
+      ],
+    };
+
+    const QURAN_STAGES = [
+      {
+        id: 'stage-1',
+        stageNum: 1,
+        shortTitle: 'Tahap 1',
+        title: 'Tahap 1: Huruf & Harakat',
+        goal: 'Membiasakan bunyi huruf dasar berharakat fathah (-a), kasrah (-i), dan dhammah (-u) tanpa terputus.',
+        lessons: [
+          {
+            id: 's1-l1',
+            title: 'Latihan 1 • Fathah Dasar',
+            focus: 'Bunyi -a pendek & jelas',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'كَتَبَ',
+                latin: 'ka - ta - ba',
+                meaning: 'Latihan 3 huruf berharakat fathah berturut-turut.',
+                parts: ['بَ', 'تَ', 'كَ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'جَعَلَ',
+                latin: 'ja - \'a - la',
+                meaning: 'Latihan fathah dari tengah lidah, tenggorokan, dan tepi lidah.',
+                parts: ['لَ', '\'َ', 'جَ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'نَظَرَ',
+                latin: 'na - zha - ra',
+                meaning: 'Latihan membedakan bunyi tipis dan tebal berharakat fathah.',
+                parts: ['رَ', 'ظَ', 'نَ']
+              },
+              {
+                label: 'Contoh 4',
+                arabic: 'خَلَقَ',
+                latin: 'kha - la - qa',
+                meaning: 'Latihan huruf tebal berharakat fathah secara beruntun.',
+                parts: ['قَ', 'لَ', 'خَ']
+              }
+            ]
+          },
+          {
+            id: 's1-l2',
+            title: 'Latihan 2 • Gabungan Fathah & Kasrah',
+            focus: 'Pindah bunyi -a ke -i',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'عَلِمَ',
+                latin: '\'a - li - ma',
+                meaning: 'Perpindahan dari fathah (\'a) ke kasrah (li) lalu fathah (ma).',
+                parts: ['مَ', 'لِ', '\'َ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'سَمِعَ',
+                latin: 'sa - mi - \'a',
+                meaning: 'Latihan kasrah tipis (mi) di tengah kata.',
+                parts: ['\'َ', 'مِ', 'سَ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'رَحِمَ',
+                latin: 'ra - hi - ma',
+                meaning: 'Latihan kasrah dari tenggorokan tengah (hi).',
+                parts: ['مَ', 'حِ', 'رَ']
+              }
+            ]
+          },
+          {
+            id: 's1-l3',
+            title: 'Latihan 3 • Gabungan Dhammah (-u)',
+            focus: 'Membulatkan bibir saat -u',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'كُتِبَ',
+                latin: 'ku - ti - ba',
+                meaning: 'Bibir membulat pada dhammah (ku), lalu tipis pada ti dan ba.',
+                parts: ['بَ', 'تِ', 'كُ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'رُسُلُ',
+                latin: 'ru - su - lu',
+                meaning: 'Rangkaian tiga huruf berharakat dhammah berturut-turut.',
+                parts: ['لُ', 'سُ', 'رُ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'هُدًى',
+                latin: 'hu - dan',
+                meaning: 'Latihan dhammah (hu) di awal kata.',
+                parts: ['دًى', 'هُ']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage-2',
+        stageNum: 2,
+        shortTitle: 'Tahap 2',
+        title: 'Tahap 2: Huruf Bersambung',
+        goal: 'Mengenali perubahan bentuk huruf di awal, tengah, dan akhir kata serta huruf yang tidak menyambung ke kiri.',
+        lessons: [
+          {
+            id: 's2-l1',
+            title: 'Latihan 1 • Sambung Awal, Tengah, Akhir',
+            focus: 'Menyambung huruf berbadan utama',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'يَكْتُبُ',
+                latin: 'yak - tu - bu',
+                meaning: 'Ya di awal, Kaf di tengah, Ta dan Ba menyambung rapi.',
+                parts: ['بُ', 'تُ', 'كْ', 'يَ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'يَسْجُدُ',
+                latin: 'yas - ju - du',
+                meaning: 'Sin di tengah menyambung ke Jim, sedangkan Dal tidak menyambung ke kiri.',
+                parts: ['دُ', 'جُ', 'سْ', 'يَ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'نَعْبُدُ',
+                latin: 'na\' - bu - du',
+                meaning: 'Ain di tengah menyambung ke Ba, lalu Dal berdiri sendiri di akhir.',
+                parts: ['دُ', 'بُ', 'عْ', 'نَ']
+              }
+            ]
+          },
+          {
+            id: 's2-l2',
+            title: 'Latihan 2 • Huruf Non-Penyambung',
+            focus: 'Alif, Dal, Dzal, Ra, Zai, Wau',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'ذَٰلِكَ',
+                latin: 'dzaa - li - ka',
+                meaning: 'Dzal tidak menyambung ke Alif kecil, sedangkan Lam menyambung ke Kaf.',
+                parts: ['كَ', 'لِ', 'ذَٰ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'نُورٌ',
+                latin: 'nuu - run',
+                meaning: 'Nun menyambung ke Wau, namun Wau tidak menyambung ke Ra.',
+                parts: ['رٌ', 'وْ', 'نُ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'وَرَاءَ',
+                latin: 'wa - raa - \'a',
+                meaning: 'Wau berdiri sendiri lalu Ra menyambung ke Alif mad.',
+                parts: ['ءَ', 'ا', 'رَ', 'وَ']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage-3',
+        stageNum: 3,
+        shortTitle: 'Tahap 3',
+        title: 'Tahap 3: Mad, Sukun & Tasydid',
+        goal: 'Mengatur panjang bacaan 2 harakat (Mad Thabi\'i), berhenti sejenak pada sukun, dan menahan dengung/tekanan tasydid.',
+        lessons: [
+          {
+            id: 's3-l1',
+            title: 'Latihan 1 • Mad Thabi\'i (2 Harakat)',
+            focus: 'Panjang 2 ketukan: ا ، وْ ، يْ',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'قَالَ',
+                latin: 'qaa - la',
+                meaning: 'Qaf fathah bertemu Alif dibaca panjang 2 harakat.',
+                parts: ['لَ', 'ا', 'قَا']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'يَقُولُ',
+                latin: 'ya - quu - lu',
+                meaning: 'Qaf dhammah bertemu Wau sukun dipanjangkan 2 harakat.',
+                parts: ['لُ', 'وْ', 'قُ', 'يَ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'قِيلَ',
+                latin: 'qii - la',
+                meaning: 'Qaf kasrah bertemu Ya sukun dipanjangkan 2 harakat.',
+                parts: ['لَ', 'يْ', 'قِ']
+              }
+            ]
+          },
+          {
+            id: 's3-l2',
+            title: 'Latihan 2 • Sukun & Qalqalah',
+            focus: 'Huruf mati & pantulan qalqalah',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'أَقْبَلَ',
+                latin: 'aq - ba - la',
+                meaning: 'Qaf sukun memantul ringan sebelum Ba dan Lam.',
+                parts: ['لَ', 'بَ', 'أَقْ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'يَدْعُو',
+                latin: 'yad - \'-uu',
+                meaning: 'Dal sukun memantul tipis lalu Ain dhammah panjang 2 harakat.',
+                parts: ['و', '\'ُ', 'دْ', 'يَ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'اِجْعَلْ',
+                latin: 'ij - \'al',
+                meaning: 'Jim sukun memantul jelas di awal kata.',
+                parts: ['لْ', '\'َ', 'جْ', 'اِ']
+              }
+            ]
+          },
+          {
+            id: 's3-l3',
+            title: 'Latihan 3 • Tasydid & Ghunnah',
+            focus: 'Penekanan huruf & dengung 2 harakat',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'إِنَّ',
+                latin: 'in - na',
+                meaning: 'Nun bertasydid ditahan dengungnya selama 2 harakat.',
+                parts: ['نَّ', 'إِ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'ثُمَّ',
+                latin: 'tsum - ma',
+                meaning: 'Mim bertasydid ditahan dengungnya selama 2 harakat.',
+                parts: ['مَّ', 'ثُ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'رَبَّنَا',
+                latin: 'rab - ba - naa',
+                meaning: 'Ba bertasydid ditekan jelas lalu Nun + Alif panjang 2 harakat.',
+                parts: ['نَا', 'بَّ', 'رَ']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage-4',
+        stageNum: 4,
+        shortTitle: 'Tahap 4',
+        title: 'Tahap 4: Rangkai Kata Ayat',
+        goal: 'Menghubungkan beberapa kata pendek dalam satu potongan ayat dengan lancar dan tertib.',
+        lessons: [
+          {
+            id: 's4-l1',
+            title: 'Latihan 1 • Potongan QS. Al-Ikhlas',
+            focus: 'Merangkai kata pendek bertauhid',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'قُلْ هُوَ اللَّهُ أَحَدٌ',
+                latin: 'qul huwallahu ahad',
+                meaning: 'QS. Al-Ikhlas ayat 1: menyambung kata perintah dan nama Allah.',
+                parts: ['أَحَدٌ', 'اللَّهُ', 'هُوَ', 'قُلْ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'اللَّهُ الصَّمَدُ',
+                latin: 'allahush-shamad',
+                meaning: 'QS. Al-Ikhlas ayat 2: perhatikan alif lam syamsiyah pada الصَّمَدُ.',
+                parts: ['الصَّمَدُ', 'اللَّهُ']
+              },
+              {
+                label: 'Contoh 3',
+                arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ',
+                latin: 'lam yalid wa lam yuulad',
+                meaning: 'QS. Al-Ikhlas ayat 3: latihan sukun mim dan pantulan dal.',
+                parts: ['يُولَدْ', 'وَلَمْ', 'يَلِدْ', 'لَمْ']
+              }
+            ]
+          },
+          {
+            id: 's4-l2',
+            title: 'Latihan 2 • Potongan QS. An-Nasr',
+            focus: 'Merangkai frasa ayat pendek',
+            variants: [
+              {
+                label: 'Contoh 1',
+                arabic: 'نَصْرُ اللَّهِ وَالْفَتْحُ',
+                latin: 'nashrullahi wal-fat-hu',
+                meaning: 'QS. An-Nasr: latihan huruf tebal Shad dan sukun Ta.',
+                parts: ['وَالْفَتْحُ', 'اللَّهِ', 'نَصْرُ']
+              },
+              {
+                label: 'Contoh 2',
+                arabic: 'فَسَبِّحْ بِحَمْدِ رَبِّكَ',
+                latin: 'fa sabbih bihamdi rabbika',
+                meaning: 'QS. An-Nasr: latihan tasydid pada Ba dan sukun pada Ha & Mim.',
+                parts: ['رَبِّكَ', 'بِحَمْدِ', 'فَسَبِّحْ']
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'stage-5',
+        stageNum: 5,
+        shortTitle: 'Tahap 5',
+        title: 'Tahap 5: Baca Ayat Utuh',
+        goal: 'Membaca satu ayat penuh secara utuh sebelum mulai berlatih menyusun hafalan surah di Hafidz Play.',
+        lessons: [
+          {
+            id: 's5-l1',
+            title: 'Latihan 1 • Ayat Utuh QS. Al-\'Asr',
+            focus: 'Membaca ayat utuh dengan tenang',
+            variants: [
+              {
+                label: 'Ayat 1',
+                arabic: 'وَالْعَصْرِ',
+                latin: 'wal-\'ashr',
+                meaning: 'QS. Al-\'Asr ayat 1: demi masa.',
+                parts: ['وَالْعَصْرِ']
+              },
+              {
+                label: 'Ayat 2',
+                arabic: 'إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ',
+                latin: 'innal-insaana lafii khusr',
+                meaning: 'QS. Al-\'Asr ayat 2: sesungguhnya manusia benar-benar dalam kerugian.',
+                parts: ['خُسْرٍ', 'فِي', 'لَفِي', 'الْإِنْسَانَ', 'إِنَّ']
+              }
+            ]
+          },
+          {
+            id: 's5-l2',
+            title: 'Latihan 2 • Ayat Utuh QS. Al-Kautsar',
+            focus: 'Membaca ayat utuh berirama',
+            variants: [
+              {
+                label: 'Ayat 1',
+                arabic: 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',
+                latin: 'innaa a\'thaynaakal-kawtsar',
+                meaning: 'QS. Al-Kautsar ayat 1: mad panjang dan huruf lin (أَعْطَيْنَاكَ).',
+                parts: ['الْكَوْثَرَ', 'أَعْطَيْنَاكَ', 'إِنَّا']
+              },
+              {
+                label: 'Ayat 2',
+                arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ',
+                latin: 'fa shalli lirabbika wan-har',
+                meaning: 'QS. Al-Kautsar ayat 2: dirikanlah shalat karena Tuhanmu dan berkorbanlah.',
+                parts: ['وَالنْحَرْ'.replace('ال',''), 'لِرَبِّكَ', 'فَصَلِّ']
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        prompt: 'ث',
+        question: 'Apakah nama huruf hijaiyah di atas?',
+        options: ['Ta', 'Tsa', 'Ba', 'Jim'],
+        answer: 1,
+        explanation: 'Huruf ث adalah Tsa, memiliki 3 titik di atas dan keluar dari ujung lidah.',
+      },
+      {
+        prompt: 'صَ',
+        question: 'Bagaimana pelafalan huruf berharakat di atas?',
+        options: ['Sa', 'Sya', 'Sha', 'Za'],
+        answer: 2,
+        explanation: 'صَ dibaca "Sha" secara tebal, berbeda dengan سَ (Sa) yang tipis.',
+      },
+      {
+        prompt: 'ـعـ',
+        question: 'Ini adalah bentuk tengah dari huruf apa?',
+        options: ['Ghain', 'Ain', 'Fa', 'Qaf'],
+        answer: 1,
+        explanation: 'ـعـ adalah bentuk tengah dari huruf Ain (ع) yang tidak bertitik.',
+      },
+      {
+        prompt: 'مِنْ عِلْمٍ',
+        question: 'Apakah nama hukum bacaan pada lafaz di atas?',
+        options: ['Ikhfa Haqiqi', 'Idgham Bighunnah', 'Izhar Halqi', 'Iqlab'],
+        answer: 2,
+        explanation: 'Nun sukun bertemu ع (salah satu huruf halqi) dibaca jelas (Izhar Halqi).',
+      },
+      {
+        prompt: 'قْ',
+        question: 'Sifat apa yang muncul saat huruf Qaf berharakat sukun?',
+        options: ['Qalqalah (pantulan)', 'Mad panjang 6 harakat', 'Idgham bilaghunnah', 'Iqlab'],
+        answer: 0,
+        explanation: 'Qaf termasuk huruf qalqalah sehingga memiliki pantulan saat sukun.',
+      },
+      {
+        prompt: 'نّ',
+        question: 'Berapa harakat panjang dengung pada huruf di atas?',
+        options: ['1 harakat', '2 harakat', '4 harakat', 'Tanpa dengung'],
+        answer: 1,
+        explanation: 'Nun atau Mim bertasydid (ghunnah musyaddadah) dibaca dengung 2 harakat.',
+      },
+    ];
+
+    function loadIqraVisitedStorage() {
+      try {
+        const raw = localStorage.getItem(IQRA_VISITED_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length > 0) {
+            return new Set(arr.filter(id => HIJAIYAH_LETTERS.some(l => l.id === id)));
+          }
+        }
+      } catch (e) {}
+      return new Set(['alif']);
+    }
+
+    function saveIqraVisitedStorage() {
+      try {
+        localStorage.setItem(IQRA_VISITED_KEY, JSON.stringify(Array.from(iqraState.visitedIds)));
+      } catch (e) {}
+    }
+
+    const iqraState = {
+      activeTab: 'hijaiyah',
+      listDisplayMode: 'card',
+      gridHarakat: 'base',
+      selectedLetterId: 'alif',
+      selectedHarakat: 'fathah',
+      visitedIds: loadIqraVisitedStorage(),
+      activeTajwidCategory: 'nun-sukun',
+      quranStageId: 'stage-1',
+      quranLessonIdx: 0,
+      quranVariantIdx: 0,
+      quranPracticeMode: 'read',
+      quranPickedParts: [],
+      quranReadDoneMap: {},
+      quizIndex: 0,
+      quizSelected: null,
+      quizScore: 0,
+      quizAnswered: 0,
+    };
+
+    function updateIqraHeaderSummary() {}
+
+    function switchIqraTab(tabName) {
+      iqraState.activeTab = tabName;
+      playSfx('pop');
+
+      const sections = {
+        hijaiyah: document.getElementById('iqra-section-hijaiyah'),
+        tajwid: document.getElementById('iqra-section-tajwid'),
+        quran: document.getElementById('iqra-section-quran'),
+        kuis: document.getElementById('iqra-section-kuis'),
+      };
+
+      Object.entries(sections).forEach(([key, el]) => {
+        if (el) el.classList.toggle('hidden', key !== tabName);
+      });
+
+      const tabButtons = {
+        hijaiyah: document.getElementById('iqra-tab-hijaiyah'),
+        tajwid: document.getElementById('iqra-tab-tajwid'),
+        quran: document.getElementById('iqra-tab-quran'),
+        kuis: document.getElementById('iqra-tab-kuis'),
+      };
+
+      Object.entries(tabButtons).forEach(([key, btn]) => {
+        if (!btn) return;
+        if (key === tabName) {
+          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 shadow-xs';
+        } else {
+          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15';
+        }
+      });
+
+      if (tabName === 'hijaiyah') {
+        renderIqraHijaiyahGrid();
+        renderIqraLetterDetail();
+      } else if (tabName === 'tajwid') {
+        renderIqraTajwidSection();
+      } else if (tabName === 'quran') {
+        renderIqraQuranSection();
+      } else if (tabName === 'kuis') {
+        renderIqraQuizArena();
+      }
+    }
+
+    function setIqraListDisplayMode(mode) {
+      iqraState.listDisplayMode = mode;
+      playSfx('pop');
+      const cardBtn = document.getElementById('iqra-mode-card-btn');
+      const compactBtn = document.getElementById('iqra-mode-compact-btn');
+
+      if (cardBtn && compactBtn) {
+        if (mode === 'card') {
+          cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs';
+          compactBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950';
+        } else {
+          compactBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs';
+          cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950';
+        }
+      }
+
+      renderIqraHijaiyahGrid();
+    }
+
+    function setIqraGridHarakat(harakat) {
+      iqraState.gridHarakat = harakat;
+      playSfx('pop');
+      document.querySelectorAll('.iqra-harakat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-harakat') === harakat;
+        btn.className = active
+          ? 'iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-700 text-white shadow-2xs'
+          : 'iqra-harakat-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-stone-700 hover:bg-emerald-100/70';
+      });
+      renderIqraHijaiyahGrid();
+    }
+
+    function getIqraGridDisplayInfo(letter) {
+      if (iqraState.gridHarakat === 'base') {
+        return { glyph: letter.arabic, subLabel: letter.transliteration };
+      }
+      const h = letter.harakat[iqraState.gridHarakat];
+      return {
+        glyph: h ? h.glyph : letter.arabic,
+        subLabel: h ? h.sound : letter.transliteration,
+      };
+    }
+
+    function renderIqraHijaiyahGrid() {
+      const grid = document.getElementById('iqra-hijaiyah-grid');
+      if (!grid) return;
+
+      grid.innerHTML = HIJAIYAH_LETTERS.map((letter) => {
+        const isSelected = letter.id === iqraState.selectedLetterId;
+        const display = getIqraGridDisplayInfo(letter);
+
+        const activeClasses = isSelected
+          ? 'bg-emerald-800 text-white border-emerald-900 ring-2 ring-amber-400 shadow-md'
+          : 'bg-white hover:bg-emerald-50/50 text-emerald-950 border-emerald-100 hover:border-amber-400 shadow-2xs';
+
+        const subTextClasses = isSelected ? 'text-amber-200' : 'text-stone-500';
+        const nameTextClasses = isSelected ? 'text-emerald-100' : 'text-stone-600';
+
+        if (iqraState.listDisplayMode === 'compact') {
+          return `
+            <button
+              type="button"
+              onclick="selectIqraLetter('${letter.id}')"
+              class="rounded-2xl border-2 p-3 text-center transition flex flex-col items-center justify-center min-w-0 overflow-hidden ${activeClasses}"
+            >
+              <span class="iqra-arabic-glyph text-3xl sm:text-4xl font-bold block leading-[1.85] max-w-full">
+                ${display.glyph}
+              </span>
+              <span class="text-[11px] font-extrabold mt-0.5 truncate max-w-full ${subTextClasses}">
+                ${display.subLabel}
+              </span>
+            </button>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectIqraLetter('${letter.id}')"
+            class="rounded-2xl border-2 p-3 sm:p-3.5 text-center transition flex flex-col items-center justify-between min-w-0 overflow-hidden ${activeClasses}"
+          >
+            <span class="iqra-arabic-glyph text-3xl sm:text-4xl font-bold block leading-[1.85] max-w-full">
+              ${display.glyph}
+            </span>
+            <div class="mt-1 w-full min-w-0">
+              <span class="block text-xs sm:text-sm font-black truncate ${isSelected ? 'text-white' : 'text-emerald-950'}">
+                ${letter.name}
+              </span>
+              <span class="block text-[11px] font-semibold truncate ${nameTextClasses}">
+                ${display.subLabel}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectIqraLetter(letterId) {
+      iqraState.selectedLetterId = letterId;
+      iqraState.visitedIds.add(letterId);
+      playSfx('pop');
+      saveIqraVisitedStorage();
+      renderIqraHijaiyahGrid();
+      renderIqraLetterDetail();
+    }
+
+    function selectIqraHarakat(harakatKey) {
+      iqraState.selectedHarakat = harakatKey;
+      playSfx('pop');
+      renderIqraLetterDetail();
+    }
+
+    function renderIqraLetterDetail() {
+      const panel = document.getElementById('iqra-letter-detail-panel');
+      if (!panel) return;
+
+      const letter = HIJAIYAH_LETTERS.find((l) => l.id === iqraState.selectedLetterId) || HIJAIYAH_LETTERS[0];
+      const currentHarakatObj = letter.harakat[iqraState.selectedHarakat] || letter.harakat.fathah;
+
+      const harakatOptions = [
+        { key: 'fathah', label: 'Fathah' },
+        { key: 'kasrah', label: 'Kasrah' },
+        { key: 'dhammah', label: 'Dhammah' },
+        { key: 'sukun', label: 'Sukun' },
+      ];
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-4 pb-4 border-b border-emerald-100">
+          <div class="min-w-0">
+            <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+              Huruf Hijaiyah
+            </span>
+            <h3 class="text-2xl font-black text-emerald-950 mt-1.5 truncate">
+              ${letter.name}
+            </h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5 font-semibold">
+              Simbol bacaan: <strong class="text-emerald-800">${letter.transliteration}</strong>
+            </p>
+          </div>
+
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 flex items-center justify-center shrink-0 overflow-hidden">
+            <span class="iqra-arabic-glyph text-5xl sm:text-6xl font-bold text-emerald-950 leading-[1.8]">
+              ${letter.arabic}
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5">
+          <p class="text-[11px] font-black uppercase tracking-wider text-amber-800">
+            Makhraj • ${letter.makhrajGroup}
+          </p>
+          <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed font-medium">
+            ${letter.makhrajDetail}
+          </p>
+        </div>
+
+        <div class="mt-4">
+          <h4 class="text-xs font-black uppercase tracking-wider text-stone-500 mb-2.5">
+            Bentuk Penulisan Huruf
+          </h4>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 min-w-0 overflow-hidden">
+              <span class="block text-[10px] font-bold text-stone-500">Tunggal</span>
+              <span class="iqra-arabic-glyph text-2xl font-bold text-emerald-950 block mt-0.5 leading-[1.85]">
+                ${letter.forms.isolated}
+              </span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 min-w-0 overflow-hidden">
+              <span class="block text-[10px] font-bold text-stone-500">Awal</span>
+              <span class="iqra-arabic-glyph text-2xl font-bold text-emerald-950 block mt-0.5 leading-[1.85]">
+                ${letter.forms.initial}
+              </span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 min-w-0 overflow-hidden">
+              <span class="block text-[10px] font-bold text-stone-500">Tengah</span>
+              <span class="iqra-arabic-glyph text-2xl font-bold text-emerald-950 block mt-0.5 leading-[1.85]">
+                ${letter.forms.medial}
+              </span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 min-w-0 overflow-hidden">
+              <span class="block text-[10px] font-bold text-stone-500">Akhir</span>
+              <span class="iqra-arabic-glyph text-2xl font-bold text-emerald-950 block mt-0.5 leading-[1.85]">
+                ${letter.forms.final}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <h4 class="text-xs font-black uppercase tracking-wider text-stone-500 mb-2.5">
+            Latihan Harakat
+          </h4>
+
+          <div class="grid grid-cols-4 gap-1.5 mb-3">
+            ${harakatOptions
+              .map((opt) => {
+                const active = opt.key === iqraState.selectedHarakat;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectIqraHarakat('${opt.key}')"
+                    class="py-2 px-1.5 rounded-xl text-xs font-extrabold transition border ${
+                      active
+                        ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
+                        : 'bg-slate-50 text-stone-700 border-slate-200 hover:border-emerald-400'
+                    }"
+                  >
+                    ${opt.label}
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="bg-emerald-50/50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-4 min-w-0">
+            <div class="w-16 h-16 rounded-xl bg-white border border-emerald-200 flex items-center justify-center shrink-0 overflow-hidden">
+              <span class="iqra-arabic-glyph text-4xl font-bold text-emerald-950 leading-[1.85]">
+                ${currentHarakatObj.glyph}
+              </span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-black text-emerald-950">
+                Bacaan: <span class="underline decoration-amber-400 decoration-2">${currentHarakatObj.sound}</span>
+              </p>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed font-medium">
+                ${currentHarakatObj.note}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-xs text-stone-700 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 leading-relaxed">
+          <strong class="text-emerald-950 font-black">Catatan:</strong> ${letter.tip}
+        </div>
+      `;
+    }
+
+    function setIqraTajwidCategory(categoryId) {
+      iqraState.activeTajwidCategory = categoryId;
+      playSfx('pop');
+      renderIqraTajwidSection();
+    }
+
+    function renderIqraTajwidSection() {
+      const tabsEl = document.getElementById('iqra-tajwid-category-tabs');
+      const cardsEl = document.getElementById('iqra-tajwid-cards-container');
+      if (!tabsEl || !cardsEl) return;
+
+      tabsEl.innerHTML = TAJWID_CATEGORIES.map((cat) => {
+        const active = cat.id === iqraState.activeTajwidCategory;
+        return `
+          <button
+            type="button"
+            onclick="setIqraTajwidCategory('${cat.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border ${
+              active
+                ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
+                : 'bg-slate-50 text-stone-700 border-slate-200 hover:border-emerald-400'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      const rules = TAJWID_RULES[iqraState.activeTajwidCategory] || [];
+      cardsEl.innerHTML = rules
+        .map(
+          (rule) => `
+            <article class="bg-white border-2 border-emerald-100 rounded-3xl p-5 shadow-2xs flex flex-col justify-between gap-4 min-w-0">
+              <div>
+                <h4 class="text-base sm:text-lg font-black text-emerald-950">
+                  ${rule.name}
+                </h4>
+                <p class="text-xs text-stone-600 mt-1 font-semibold">
+                  Huruf: <span class="iqra-arabic-glyph text-base font-bold text-emerald-800">${rule.letters}</span>
+                </p>
+                <p class="text-xs sm:text-sm text-stone-700 mt-2.5 leading-relaxed font-medium">
+                  ${rule.explanation}
+                </p>
+              </div>
+
+              <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-black uppercase tracking-wider text-stone-500">Contoh Bacaan</span>
+                  <span class="text-xs sm:text-sm font-bold text-emerald-950 block mt-0.5 truncate">
+                    ${rule.exampleLatin}
+                  </span>
+                </div>
+                <span class="iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-emerald-950 shrink-0 leading-[1.85]">
+                  ${rule.exampleArabic}
+                </span>
+              </div>
+            </article>
+          `
+        )
+        .join('');
+    }
+
+    function getActiveQuranStage() {
+      return QURAN_STAGES.find(s => s.id === iqraState.quranStageId) || QURAN_STAGES[0];
+    }
+
+    function getActiveQuranLesson() {
+      const stage = getActiveQuranStage();
+      const idx = Math.min(stage.lessons.length - 1, Math.max(0, iqraState.quranLessonIdx));
+      return { stage, lesson: stage.lessons[idx], lessonIdx: idx };
+    }
+
+    function getActiveQuranVariant(lesson) {
+      const variants = lesson.variants || [];
+      const vIdx = Math.min(variants.length - 1, Math.max(0, iqraState.quranVariantIdx));
+      return { variant: variants[vIdx] || variants[0], variantIdx: vIdx };
+    }
+
+    function getShuffledQuranLessonWords(variant) {
+      const rawParts = (variant && Array.isArray(variant.parts) && variant.parts.length > 0)
+        ? variant.parts
+        : tokenizeArabicWords(variant ? variant.arabic : '');
+      const indexed = rawParts.map((word, idx) => ({ id: idx, word }));
+      if (indexed.length <= 1) return indexed;
+
+      let shuffled = shuffle(indexed);
+      if (shuffled.every((item, i) => item.id === i)) {
+        shuffled = [...indexed.slice(1), indexed[0]];
+      }
+      return shuffled;
+    }
+
+    function selectIqraQuranStage(stageId) {
+      iqraState.quranStageId = stageId;
+      iqraState.quranLessonIdx = 0;
+      iqraState.quranVariantIdx = 0;
+      iqraState.quranPickedParts = [];
+      playSfx('pop');
+      renderIqraQuranSection();
+    }
+
+    function selectIqraQuranLesson(lessonIdx) {
+      const stage = getActiveQuranStage();
+      iqraState.quranLessonIdx = Math.min(stage.lessons.length - 1, Math.max(0, lessonIdx));
+      iqraState.quranVariantIdx = 0;
+      iqraState.quranPickedParts = [];
+      playSfx('pop');
+      renderIqraQuranSection();
+    }
+
+    function selectIqraQuranVariant(variantIdx) {
+      const { lesson } = getActiveQuranLesson();
+      const totalV = (lesson.variants || []).length;
+      iqraState.quranVariantIdx = Math.min(totalV - 1, Math.max(0, variantIdx));
+      iqraState.quranPickedParts = [];
+      playSfx('pop');
+      renderIqraQuranPracticePanel();
+    }
+
+    function setIqraQuranPracticeMode(mode) {
+      iqraState.quranPracticeMode = mode;
+      iqraState.quranPickedParts = [];
+      playSfx('pop');
+      const readBtn = document.getElementById('iqra-qmode-read-btn');
+      const arrangeBtn = document.getElementById('iqra-qmode-arrange-btn');
+
+      if (readBtn && arrangeBtn) {
+        if (mode === 'read') {
+          readBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs';
+          arrangeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950';
+        } else {
+          arrangeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-emerald-950 shadow-2xs';
+          readBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition text-stone-600 hover:text-emerald-950';
+        }
+      }
+      renderIqraQuranPracticePanel();
+    }
+
+    function renderIqraQuranSection() {
+      const stageTabsEl = document.getElementById('iqra-quran-stage-tabs');
+      const lessonListEl = document.getElementById('iqra-quran-lesson-list');
+      if (!stageTabsEl || !lessonListEl) return;
+
+      const { stage, lesson, lessonIdx } = getActiveQuranLesson();
+
+      stageTabsEl.innerHTML = QURAN_STAGES.map(st => {
+        const active = st.id === stage.id;
+        return `
+          <button
+            type="button"
+            onclick="selectIqraQuranStage('${st.id}')"
+            class="p-2.5 rounded-2xl border-2 text-left transition ${
+              active
+                ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
+                : 'bg-slate-50 text-stone-700 border-slate-200 hover:border-emerald-400'
+            }"
+          >
+            <div class="text-[10px] font-black uppercase tracking-wider ${active ? 'text-amber-300' : 'text-emerald-700'}">
+              ${st.shortTitle}
+            </div>
+            <div class="text-xs font-extrabold truncate mt-0.5">
+              ${st.title.replace(/^Tahap \d+:\s*/, '')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      lessonListEl.innerHTML = `
+        <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5">
+          <div class="text-xs font-black text-amber-950">${stage.title}</div>
+          <p class="text-xs text-stone-600 mt-1 leading-relaxed font-medium">${stage.goal}</p>
+        </div>
+        ${stage.lessons.map((item, idx) => {
+          const active = idx === lessonIdx;
+          const vCount = (item.variants || []).length;
+          const isRead = Boolean(iqraState.quranReadDoneMap[`${item.id}_0`]);
+          return `
+            <button
+              type="button"
+              onclick="selectIqraQuranLesson(${idx})"
+              class="w-full p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2 ${
+                active
+                  ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-2xs'
+                  : 'bg-white border-emerald-100 text-stone-700 hover:border-emerald-300'
+              }"
+            >
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-black truncate">${item.title}</div>
+                <div class="text-[11px] font-semibold text-stone-500 truncate mt-0.5">${item.focus} • ${vCount} contoh</div>
+              </div>
+              ${isRead
+                ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black shrink-0">Dibaca</span>'
+                : '<i class="fa-solid fa-chevron-left text-xs text-emerald-600 shrink-0"></i>'
+              }
+            </button>
+          `;
+        }).join('')}
+      `;
+
+      renderIqraQuranPracticePanel();
+    }
+
+    function renderIqraQuranPracticePanel() {
+      const panel = document.getElementById('iqra-quran-practice-panel');
+      if (!panel) return;
+
+      const { stage, lesson } = getActiveQuranLesson();
+      const variants = lesson.variants || [];
+      const { variant, variantIdx } = getActiveQuranVariant(lesson);
+      if (!variant) return;
+
+      const readKey = `${lesson.id}_${variantIdx}`;
+      const isReadMarked = Boolean(iqraState.quranReadDoneMap[readKey]);
+      const targetParts = variant.parts && variant.parts.length > 0
+        ? variant.parts
+        : tokenizeArabicWords(variant.arabic);
+
+      const variantSwitcherHtml = variants.length > 1
+        ? `
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-2xl p-2">
+            <span class="text-[11px] font-black text-stone-500 px-1.5">Contoh Latihan:</span>
+            ${variants.map((v, idx) => {
+              const active = idx === variantIdx;
+              return `
+                <button
+                  type="button"
+                  onclick="selectIqraQuranVariant(${idx})"
+                  class="px-3 py-1 rounded-xl text-xs font-extrabold transition border ${
+                    active
+                      ? 'bg-amber-400 text-amber-950 border-amber-500 shadow-2xs'
+                      : 'bg-white text-stone-700 border-slate-200 hover:border-emerald-400'
+                  }"
+                >
+                  ${v.label || `Contoh ${idx + 1}`}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `
+        : '';
+
+      if (iqraState.quranPracticeMode === 'read') {
+        const syllables = variant.latin ? variant.latin.split(/\s*-\s*/) : [];
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                  ${stage.shortTitle} • ${lesson.focus}
+                </span>
+                <h4 class="text-base sm:text-lg font-black text-emerald-950 mt-1">${lesson.title}</h4>
+              </div>
+              <span class="text-xs font-bold text-stone-500">${variant.label || `Contoh ${variantIdx + 1}`}</span>
+            </div>
+
+            ${variantSwitcherHtml}
+
+            <div class="bg-emerald-50/50 border-2 border-emerald-200 rounded-3xl p-5 sm:p-6 text-center space-y-2">
+              <div class="iqra-arabic-glyph text-4xl sm:text-5xl font-bold text-emerald-950 leading-[1.9]">
+                ${variant.arabic}
+              </div>
+              <div class="text-sm sm:text-base font-extrabold text-emerald-800">
+                ${variant.latin}
+              </div>
+              <p class="text-xs text-stone-600 font-medium max-w-md mx-auto">
+                ${variant.meaning}
+              </p>
+            </div>
+
+            ${syllables.length > 0 ? `
+              <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-stone-500 mb-2">
+                  Ejaan / Ketukan Bacaan:
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${syllables.map((syl, sIdx) => `
+                    <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-black text-amber-950">
+                      ${sIdx + 1}. ${syl}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5">
+              <button
+                type="button"
+                onclick="markIqraQuranReadChecked('${readKey}')"
+                class="btn-3d-green text-white font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl inline-flex items-center gap-1.5"
+              >
+                <i class="fa-solid ${isReadMarked ? 'fa-check-double' : 'fa-check'}"></i>
+                <span>${isReadMarked ? 'Sudah Dibaca ✓' : 'Tandai Sudah Dibaca'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="nextIqraQuranLesson()"
+                class="btn-3d-gold text-amber-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl inline-flex items-center gap-1.5"
+              >
+                <span>Latihan Berikutnya</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const picked = iqraState.quranPickedParts;
+        const isComplete = picked.length === targetParts.length;
+        const isAllCorrect = isComplete && picked.every((p, i) => p.word === targetParts[i]);
+        const shuffledPool = getShuffledQuranLessonWords(variant);
+
+        panel.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-3">
+              <div>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950">
+                  Mode Susun Urutan • ${stage.shortTitle}
+                </span>
+                <h4 class="text-base sm:text-lg font-black text-emerald-950 mt-1">${lesson.title}</h4>
+              </div>
+              <button
+                type="button"
+                onclick="resetIqraQuranLesson()"
+                class="text-xs font-extrabold text-slate-600 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl"
+              >
+                <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi
+              </button>
+            </div>
+
+            ${variantSwitcherHtml}
+
+            <p class="text-xs text-stone-600 font-semibold">
+              Susun potongan bacaan berikut dari kanan ke kiri sesuai bunyi: <strong class="text-emerald-900">${variant.latin}</strong>
+            </p>
+
+            <div dir="rtl" class="min-h-[84px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-3.5 flex flex-wrap items-center justify-center gap-2">
+              ${picked.length > 0
+                ? picked.map((item, idx) => `
+                    <button
+                      type="button"
+                      onclick="removeIqraQuranPicked(${idx})"
+                      class="picked-word-chip px-3.5 py-1.5 rounded-2xl iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-emerald-950"
+                      title="Ketuk untuk melepas"
+                    >
+                      ${item.word}
+                    </button>
+                  `).join('')
+                : `<span dir="ltr" class="text-xs font-bold text-stone-400">Ketuk potongan di bawah untuk menyusun...</span>`
+              }
+            </div>
+
+            <div dir="rtl" class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              ${shuffledPool.map(tile => {
+                const used = picked.some(p => p.id === tile.id);
+                return `
+                  <button
+                    type="button"
+                    ${used ? 'disabled' : ''}
+                    onclick="pickIqraQuranWord(${tile.id}, '${tile.word.replace(/'/g, "\\'")}')"
+                    class="word-choice-btn px-3.5 py-1.5 rounded-2xl iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-slate-800 ${used ? 'used-word' : ''}"
+                  >
+                    ${tile.word}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${isComplete ? `
+              <div class="rounded-2xl p-4 border-2 ${
+                isAllCorrect
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                  : 'bg-rose-50 border-rose-300 text-rose-900'
+              } flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm font-extrabold">
+                  ${isAllCorrect
+                    ? `MasyaAllah! Susunan tepat (${variant.arabic} — ${variant.latin}).`
+                    : 'Urutan belum tepat. Ketuk potongan di atas untuk melepas atau tekan Ulangi.'
+                  }
+                </div>
+                ${isAllCorrect ? `
+                  <button
+                    type="button"
+                    onclick="nextIqraQuranLesson()"
+                    class="btn-3d-green text-white font-black text-xs px-4 py-2 rounded-xl shrink-0"
+                  >
+                    Latihan Berikutnya <i class="fa-solid fa-arrow-right ml-1"></i>
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function pickIqraQuranWord(id, word) {
+      if (iqraState.quranPickedParts.some(p => p.id === id)) return;
+      playSfx('pop');
+      iqraState.quranPickedParts.push({ id, word });
+      renderIqraQuranPracticePanel();
+    }
+
+    function removeIqraQuranPicked(idx) {
+      playSfx('pop');
+      iqraState.quranPickedParts.splice(idx, 1);
+      renderIqraQuranPracticePanel();
+    }
+
+    function markIqraQuranReadChecked(readKey) {
+      iqraState.quranReadDoneMap[readKey] = true;
+      playSfx('ayahDone');
+      renderIqraQuranSection();
+    }
+
+    function resetIqraQuranLesson() {
+      iqraState.quranPickedParts = [];
+      playSfx('pop');
+      renderIqraQuranPracticePanel();
+    }
+
+    function nextIqraQuranLesson() {
+      const { stage, lesson, lessonIdx } = getActiveQuranLesson();
+      const variants = lesson.variants || [];
+      playSfx('pop');
+
+      if (iqraState.quranVariantIdx + 1 < variants.length) {
+        iqraState.quranVariantIdx += 1;
+        iqraState.quranPickedParts = [];
+        renderIqraQuranPracticePanel();
+        return;
+      }
+
+      iqraState.quranVariantIdx = 0;
+      iqraState.quranPickedParts = [];
+      if (lessonIdx + 1 < stage.lessons.length) {
+        iqraState.quranLessonIdx = lessonIdx + 1;
+        renderIqraQuranSection();
+        return;
+      }
+
+      const stageIdx = QURAN_STAGES.findIndex(s => s.id === stage.id);
+      if (stageIdx + 1 < QURAN_STAGES.length) {
+        iqraState.quranStageId = QURAN_STAGES[stageIdx + 1].id;
+        iqraState.quranLessonIdx = 0;
+        renderIqraQuranSection();
+      } else {
+        switchIqraTab('kuis');
+      }
+    }
+
+    function renderIqraQuizArena() {
+      const arena = document.getElementById('iqra-quiz-arena');
+      if (!arena) return;
+
+      const q = QUIZ_QUESTIONS[iqraState.quizIndex % QUIZ_QUESTIONS.length];
+      const hasAnswered = iqraState.quizSelected !== null;
+
+      arena.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs font-bold text-stone-500 mb-4">
+          <span>Pertanyaan ${(iqraState.quizIndex % QUIZ_QUESTIONS.length) + 1} dari ${QUIZ_QUESTIONS.length}</span>
+          <button
+            type="button"
+            onclick="resetIqraQuiz()"
+            class="text-emerald-700 hover:text-emerald-950 font-extrabold underline"
+          >
+            Ulangi kuis
+          </button>
+        </div>
+
+        <div class="text-center bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-6 mb-6">
+          <div class="iqra-arabic-glyph text-5xl sm:text-6xl font-bold text-emerald-950 leading-[1.85]">
+            ${q.prompt}
+          </div>
+          <h4 class="text-base sm:text-lg font-black text-emerald-950 mt-3">
+            ${q.question}
+          </h4>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.options
+            .map((opt, idx) => {
+              let btnClass =
+                'bg-slate-50 hover:bg-emerald-50/60 text-emerald-950 border-slate-200 hover:border-emerald-400';
+
+              if (hasAnswered) {
+                if (idx === q.answer) {
+                  btnClass = 'bg-emerald-700 text-white border-emerald-700 shadow-2xs';
+                } else if (idx === iqraState.quizSelected) {
+                  btnClass = 'bg-rose-100 text-rose-900 border-rose-300';
+                } else {
+                  btnClass = 'bg-slate-50/70 text-stone-400 border-slate-200';
+                }
+              }
+
+              return `
+                <button
+                  type="button"
+                  ${hasAnswered ? 'disabled' : ''}
+                  onclick="submitIqraQuizAnswer(${idx})"
+                  class="w-full text-left px-4 py-3.5 rounded-2xl border-2 text-xs sm:text-sm font-extrabold transition flex items-center justify-between gap-2 ${
+                    hasAnswered ? 'cursor-default' : ''
+                  } ${btnClass}"
+                >
+                  <span>${opt}</span>
+                  ${
+                    hasAnswered && idx === q.answer
+                      ? '<span class="text-xs font-black">Benar</span>'
+                      : hasAnswered && idx === iqraState.quizSelected && idx !== q.answer
+                      ? '<span class="text-xs font-black">Kurang tepat</span>'
+                      : ''
+                  }
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+
+        ${
+          hasAnswered
+            ? `
+              <div class="mt-5 bg-emerald-50/60 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed font-medium">
+                  <strong class="text-emerald-950 font-black">Pembahasan:</strong> ${q.explanation}
+                </p>
+                <button
+                  type="button"
+                  onclick="nextIqraQuizQuestion()"
+                  class="shrink-0 btn-3d-green text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black"
+                >
+                  Pertanyaan Berikutnya
+                </button>
+              </div>
+            `
+            : ''
+        }
+      `;
+    }
+
+    function submitIqraQuizAnswer(optionIdx) {
+      if (iqraState.quizSelected !== null) return;
+      const q = QUIZ_QUESTIONS[iqraState.quizIndex % QUIZ_QUESTIONS.length];
+      iqraState.quizSelected = optionIdx;
+      iqraState.quizAnswered += 1;
+
+      if (optionIdx === q.answer) {
+        iqraState.quizScore += 10;
+        playSfx('ayahDone');
+      } else {
+        playSfx('wrong');
+      }
+
+      renderIqraQuizArena();
+    }
+
+    function nextIqraQuizQuestion() {
+      iqraState.quizIndex += 1;
+      iqraState.quizSelected = null;
+      playSfx('pop');
+      renderIqraQuizArena();
+    }
+
+    function resetIqraQuiz() {
+      iqraState.quizIndex = 0;
+      iqraState.quizSelected = null;
+      iqraState.quizScore = 0;
+      iqraState.quizAnswered = 0;
+      playSfx('pop');
+      renderIqraQuizArena();
+    }
+
+    // ==================== PWA & DIAGNOSTIK ====================
     const MANIFEST_JSON_TEXT = JSON.stringify({
       name: "Hafidz Play — Susun Urutan Kata Ayat",
       short_name: "Hafidz Play",
@@ -2563,7 +4470,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v18';",
+      "const CACHE_NAME = 'hafidz-play-v31';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -2572,7 +4479,9 @@
       "  './icon-512.png',",
       "  'https://cdn.tailwindcss.com',",
       "  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',",
-      "  'https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Scheherazade+New:wght@500;700&display=swap'",
+      "  'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@500;700&display=swap',",
+      "  'https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff2',",
+      "  'https://cdn.jsdelivr.net/gh/lpmq-kemenag/lpmq-isep-misbah@master/LPMQIsepMisbah.woff'",
       "];",
       "self.addEventListener('install', (event) => {",
       "  self.skipWaiting();",
@@ -2821,7 +4730,6 @@
       }
     }
 
-    // ==================== PENANGANAN GAMBAR QRIS ====================
     function initQrisImageHandler() {
       const qrisImg = document.getElementById('qrisImage');
       const fallback = document.getElementById('qrisFallbackNotice');
@@ -2850,7 +4758,6 @@
       });
     }
 
-    // ==================== INISIALISASI EVENT & SERVICE WORKER ====================
     function initApp() {
       try {
         const favUrl = generateLogoDataUrl(192);
@@ -2889,7 +4796,6 @@
       loadSavedProgress();
       renderSurahGrid();
       loadCachedSurahsFromIdb().then(() => {
-        // Otomatis menyiapkan seluruh 114 surah ke IndexedDB di latar belakang saat online
         syncAll114SurahsOffline();
       });
       initQrisImageHandler();
@@ -2900,7 +4806,6 @@
       });
       window.addEventListener('offline', updateOfflineBadge);
 
-      // Navigasi, Mode, Pencarian, dan Filter Surah
       document.getElementById('brandHomeBtn').addEventListener('click', () => {
         saveCurrentSessionProgressBeforeExit();
         stopActiveAudio();
@@ -2911,6 +4816,16 @@
         stopActiveAudio();
         showView('homeView');
       });
+      document.getElementById('openIqraAppBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('iqraView');
+      });
+      document.getElementById('backFromIqraBtn').addEventListener('click', () => {
+        playSfx('pop');
+        showView('homeView');
+      });
+
       document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
       document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
       document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
@@ -2925,7 +4840,6 @@
         renderSurahGrid();
       });
 
-      // Kapsul Dropdown Menu di Header
       const headerMenuWrap = document.getElementById('headerMenuWrap');
       const capsuleTube = document.getElementById('capsuleTube');
       const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
@@ -2974,7 +4888,6 @@
         }
       });
 
-      // Suara Efek
       document.getElementById('soundBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         state.sound = !state.sound;
@@ -2987,14 +4900,12 @@
         if (state.sound) playSfx('pop');
       });
 
-      // Klik Indikator Offline di Dalam Kapsul
       document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
         e.stopPropagation();
         playSfx('pop');
         syncAll114SurahsOffline();
       });
 
-      // Audio Ayat & Gameplay
       document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
       document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
       document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
@@ -3012,7 +4923,6 @@
         }
       });
 
-      // Result Actions (Lanjut dari Ayat Terakhir jika hati habis, atau Ulangi dari Awal jika sudah tamat)
       document.getElementById('replaySurahBtn').addEventListener('click', () => {
         if (!state.activeSurah) return;
         const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
@@ -3025,7 +4935,6 @@
         showView('homeView');
       });
 
-      // Modal Reset
       const resetModal = document.getElementById('resetModal');
       document.getElementById('openResetBtn').addEventListener('click', () => {
         setCapsuleMenuOpen(false);
@@ -3046,7 +4955,6 @@
         resetModal.classList.add('hidden');
       });
 
-      // Modal Support Developer (QRIS)
       const supportModal = document.getElementById('supportModal');
       const closeSupport = () => supportModal.classList.add('hidden');
       document.getElementById('supportHeaderBtn').addEventListener('click', () => {
@@ -3059,7 +4967,6 @@
         if (e.target === supportModal) closeSupport();
       });
 
-      // Modal Instal PWA
       const installModal = document.getElementById('installModal');
       const directInstallBtn = document.getElementById('directInstallModalBtn');
 
@@ -3141,7 +5048,6 @@
         copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin sw.js`);
       });
 
-      // Registrasi Service Worker
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       }
