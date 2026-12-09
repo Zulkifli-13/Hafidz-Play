@@ -1199,6 +1199,11 @@
             <span id="readerTranslationLabel">Arti: Tampil</span>
           </button>
 
+          <button id="readerToggleFavoriteBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition" title="Tandai Surah sebagai Favorit">
+            <i id="readerFavoriteIcon" class="fa-regular fa-heart"></i>
+            <span id="readerFavoriteLabel">Favorit</span>
+          </button>
+
           <select id="readerSurahSelect" aria-label="Pilih Surah untuk Dibaca" class="h-9 max-w-[190px] sm:max-w-[230px] px-3 rounded-2xl bg-[#09162B]/80 border border-[#D4A359]/50 text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
         </div>
       </div>
@@ -1251,6 +1256,7 @@
           <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
           <select id="readerMenuFilterSelect" aria-label="Filter Surah Bacaan" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer">
             <option value="all" selected>Semua Surah (114)</option>
+            <option value="favorite">Surah Favorit</option>
             <option value="bookmarked">Ada Penanda Ayat</option>
             <option value="short">Surah Pendek (≤ 15 Ayat)</option>
             <option value="makkiyah">Makkiyah</option>
@@ -1542,11 +1548,13 @@
     const IQRA_VISITED_KEY = "hafidz_play_iqra_visited_v1";
     const LAST_READ_SURAH_KEY = "hafidz_play_last_read_surah_v1";
     const QURAN_BOOKMARKS_KEY = "hafidz_play_quran_bookmarks_v1";
+    const QURAN_FAVORITES_KEY = "hafidz_play_quran_favorites_v1";
     const IDB_NAME = "hafidz_play_quran_idb_v1";
     const IDB_STORE = "surahs";
 
     let progressByMode = { step: {}, full: {} };
     let quranBookmarksBySurah = {};
+    let quranFavoritesSet = new Set();
     let quranReaderState = {
       viewMode: 'menu', // 'menu' | 'surah'
       surahNo: 1,
@@ -1554,6 +1562,68 @@
       playingGlobalAyah: null
     };
     const surahCache = {};
+
+    function loadQuranFavorites() {
+      quranFavoritesSet = new Set();
+      try {
+        const raw = localStorage.getItem(QURAN_FAVORITES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(sNo => {
+              const meta = getSurahMeta(sNo);
+              if (meta) quranFavoritesSet.add(meta.no);
+            });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function isQuranSurahFavorite(surahNo) {
+      return quranFavoritesSet.has(Number(surahNo));
+    }
+
+    function updateReaderFavoriteButtonUi(surahNo = quranReaderState.surahNo) {
+      const btn = document.getElementById('readerToggleFavoriteBtn');
+      const icon = document.getElementById('readerFavoriteIcon');
+      const label = document.getElementById('readerFavoriteLabel');
+      const isFav = isQuranSurahFavorite(surahNo);
+
+      if (btn) {
+        btn.className = isFav
+          ? 'px-3 py-2 rounded-2xl text-xs font-extrabold bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/70 text-rose-100 inline-flex items-center gap-1.5 transition'
+          : 'px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition';
+      }
+      if (icon) {
+        icon.className = isFav ? 'fa-solid fa-heart text-rose-300' : 'fa-regular fa-heart';
+      }
+      if (label) {
+        label.textContent = isFav ? 'Favorit ✓' : 'Favorit';
+      }
+    }
+
+    function toggleQuranSurahFavorite(surahNo, evt) {
+      if (evt) evt.stopPropagation();
+      const meta = getSurahMeta(surahNo);
+      if (!meta) return;
+
+      playSfx('pop');
+      if (quranFavoritesSet.has(meta.no)) {
+        quranFavoritesSet.delete(meta.no);
+      } else {
+        quranFavoritesSet.add(meta.no);
+      }
+
+      try {
+        localStorage.setItem(QURAN_FAVORITES_KEY, JSON.stringify(Array.from(quranFavoritesSet)));
+      } catch (e) {}
+
+      updateReaderFavoriteButtonUi(meta.no);
+      if (quranReaderState.viewMode === 'menu') {
+        renderReaderSurahGrid();
+      }
+    }
+    window.toggleQuranSurahFavorite = toggleQuranSurahFavorite;
 
     function loadQuranBookmarks() {
       quranBookmarksBySurah = {};
@@ -1730,6 +1800,8 @@
         }
 
         const markedAyah = getSurahBookmarkAyah(s.no);
+        const isFav = isQuranSurahFavorite(s.no);
+        if (filterVal === 'favorite') return isFav;
         if (filterVal === 'bookmarked') return markedAyah > 0;
         if (filterVal === 'short') return s.ayahs <= 15;
         if (filterVal === 'makkiyah') return s.type === 'Makkiyah';
@@ -1738,10 +1810,11 @@
       });
 
       if (filtered.length === 0) {
+        const isFavFilter = filterVal === 'favorite';
         grid.innerHTML = `
           <div class="col-span-full bg-white rounded-3xl border-2 border-dashed border-[#E5DAC6] p-8 text-center space-y-1.5">
-            <div class="text-sm font-black text-[#0F2342]">Surah tidak ditemukan</div>
-            <p class="text-xs font-semibold text-slate-500">Coba kata kunci atau filter surah yang lain.</p>
+            <div class="text-sm font-black text-[#0F2342]">${isFavFilter ? 'Belum ada surah favorit' : 'Surah tidak ditemukan'}</div>
+            <p class="text-xs font-semibold text-slate-500">${isFavFilter ? 'Ketuk ikon hati pada kartu surah atau di dalam halaman bacaan surah untuk menandainya sebagai favorit.' : 'Coba kata kunci atau filter surah yang lain.'}</p>
           </div>
         `;
         return;
@@ -1750,14 +1823,17 @@
       grid.innerHTML = filtered.map(surah => {
         const markedAyah = getSurahBookmarkAyah(surah.no);
         const hasMark = markedAyah > 0;
+        const isFav = isQuranSurahFavorite(surah.no);
         const pct = hasMark ? Math.min(100, Math.round((markedAyah / surah.ayahs) * 100)) : 0;
         const juzLabel = surah.juz.length > 1 ? `Juz ${surah.juz[0]}–${surah.juz[surah.juz.length - 1]}` : `Juz ${surah.juz[0]}`;
 
         return `
-          <button
-            type="button"
+          <div
+            role="button"
+            tabindex="0"
             onclick="openQuranSurahReader(${surah.no}, ${hasMark ? markedAyah : 0})"
-            class="surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[138px] ${
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openQuranSurahReader(${surah.no}, ${hasMark ? markedAyah : 0});}"
+            class="surah-card rounded-2xl p-3.5 text-left flex flex-col justify-between min-h-[138px] cursor-pointer ${
               hasMark ? 'bg-gradient-to-b from-[#FFFDF8] to-[#FAF3E3] !border-[#D4A359]' : ''
             }"
           >
@@ -1766,12 +1842,27 @@
                 <span class="px-2.5 py-0.5 rounded-lg bg-[#0F2342] text-[#F3D89E] font-black text-xs shrink-0">
                   ${surah.no}
                 </span>
-                ${hasMark
-                  ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4A359]/25 border border-[#D4A359] text-[#0F2342] text-[10px] font-black truncate">
-                      <i class="fa-solid fa-bookmark text-[9px] text-[#9E7232]"></i> Ay. ${markedAyah}/${surah.ayahs}
-                    </span>`
-                  : `<span class="text-[10px] font-bold text-slate-400">${surah.ayahs} Ayat</span>`
-                }
+                <div class="flex items-center gap-1.5 min-w-0">
+                  ${hasMark
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D4A359]/25 border border-[#D4A359] text-[#0F2342] text-[10px] font-black truncate">
+                        <i class="fa-solid fa-bookmark text-[9px] text-[#9E7232]"></i> Ay. ${markedAyah}/${surah.ayahs}
+                      </span>`
+                    : `<span class="text-[10px] font-bold text-slate-400">${surah.ayahs} Ayat</span>`
+                  }
+                  <button
+                    type="button"
+                    onclick="toggleQuranSurahFavorite(${surah.no}, event)"
+                    aria-label="${isFav ? 'Hapus dari favorit' : 'Tambah ke favorit'}"
+                    title="${isFav ? 'Hapus dari favorit' : 'Tambah ke favorit'}"
+                    class="w-7 h-7 rounded-full border flex items-center justify-center transition shrink-0 ${
+                      isFav
+                        ? 'bg-rose-50 border-rose-200 text-rose-500'
+                        : 'bg-[#FAF7F2] hover:bg-[#F3ECE0] border-[#E5DAC6] text-slate-400 hover:text-rose-500'
+                    }"
+                  >
+                    <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart text-xs"></i>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1791,7 +1882,7 @@
                 <span class="text-[#8E6222] font-extrabold">${hasMark ? `Lanjut Ay. ${markedAyah}` : 'Baca'} <i class="fa-solid fa-book-open ml-0.5 text-[10px]"></i></span>
               </div>
             </div>
-          </button>
+          </div>
         `;
       }).join('');
     }
@@ -2708,6 +2799,7 @@
 
       populateReaderSurahSelect();
       updateReaderBookmarkUi();
+      updateReaderFavoriteButtonUi(meta.no);
       document.getElementById('readerSurahMetaBadge').textContent = `QS. ${meta.no} • ${meta.type} • ${meta.ayahs} Ayat`;
       document.getElementById('readerSurahTitle').textContent = meta.name;
       document.getElementById('readerSurahArabicTitle').textContent = `سُورَةُ ${meta.ar}`;
@@ -6438,6 +6530,7 @@
 
       loadSavedProgress();
       loadQuranBookmarks();
+      loadQuranFavorites();
       renderSurahGrid();
       showView('hubView');
       loadCachedSurahsFromIdb().then(() => {
@@ -6507,6 +6600,9 @@
         if (quranReaderState.viewMode === 'surah') {
           renderQuranReaderView(quranReaderState.surahNo, { preserveScroll: true });
         }
+      });
+      document.getElementById('readerToggleFavoriteBtn').addEventListener('click', () => {
+        toggleQuranSurahFavorite(quranReaderState.surahNo);
       });
       document.getElementById('readerSurahSelect').addEventListener('change', (e) => {
         openQuranSurahReader(Number(e.target.value));
