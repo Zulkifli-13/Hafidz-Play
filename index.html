@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#059669" />
+  <meta name="theme-color" content="#0F2342" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -15,6 +15,30 @@
   <title>Hafidz Play — Susun Urutan Kata Ayat</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#09162B',
+              900: '#0F2342',
+              800: '#18335C',
+              700: '#234678',
+            },
+            sand: {
+              50: '#FAF7F2',
+              100: '#F3ECE0',
+              200: '#E5DAC6',
+              400: '#DFB66B',
+              500: '#D4A359',
+              600: '#B8843B',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <!-- Google Fonts: Amiri, Nunito, Plus Jakarta Sans & Scheherazade New -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,16 +58,20 @@
     }
 
     :root {
-      --bg-cream: #FFFDF6;
+      --bg-cream: #FAF7F2;
+      --navy-deep: #0F2342;
+      --gold-warm: #D4A359;
     }
 
     body {
-      font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif;
       background-color: var(--bg-cream);
-      background-image: radial-gradient(#10b98118 1.5px, transparent 1.5px), radial-gradient(#f59e0b18 1.5px, var(--bg-cream) 1.5px);
+      background-image:
+        radial-gradient(rgba(15, 35, 66, 0.045) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(212, 163, 89, 0.07) 1.25px, var(--bg-cream) 1.25px);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
-      color: #1E293B;
+      color: #0F2342;
       overflow-x: hidden;
       user-select: none;
     }
@@ -68,82 +96,90 @@
     }
 
     .btn-3d-green {
-      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
-      box-shadow: 0 4px 0 #047857, 0 8px 14px rgba(16, 185, 129, 0.22);
-      transition: all 0.12s ease;
+      background: linear-gradient(180deg, #1A3A6B 0%, #0F2342 100%);
+      box-shadow: 0 4px 0 #071224, 0 8px 16px rgba(15, 35, 66, 0.22);
+      transition: all 0.14s ease;
+    }
+    .btn-3d-green:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
     .btn-3d-green:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #047857;
+      box-shadow: 0 1px 0 #071224;
     }
 
     .btn-3d-gold {
-      background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%);
-      box-shadow: 0 4px 0 #B45309, 0 8px 14px rgba(245, 158, 11, 0.22);
-      transition: all 0.12s ease;
+      background: linear-gradient(180deg, #E2B96E 0%, #C99648 100%);
+      box-shadow: 0 4px 0 #8E6222, 0 8px 16px rgba(212, 163, 89, 0.25);
+      transition: all 0.14s ease;
+    }
+    .btn-3d-gold:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
     .btn-3d-gold:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #B45309;
+      box-shadow: 0 1px 0 #8E6222;
     }
 
     .btn-3d-white {
       background: #FFFFFF;
-      border: 2px solid #E2E8F0;
-      box-shadow: 0 4px 0 #CBD5E1;
-      transition: all 0.12s ease;
+      border: 1.5px solid #E5DAC6;
+      box-shadow: 0 3px 0 #D8C9B0;
+      transition: all 0.14s ease;
     }
     .btn-3d-white:hover:not(:disabled) {
-      border-color: #10B981;
-      background: #F0FDF4;
+      border-color: #0F2342;
+      background: #FAF7F2;
     }
     .btn-3d-white:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #CBD5E1;
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D8C9B0;
     }
 
     .surah-card {
       background: #FFFFFF;
-      border: 2px solid #D1FAE5;
-      box-shadow: 0 5px 0 #A7F3D0;
-      transition: all 0.15s ease;
+      border: 1.5px solid #E8DEC8;
+      box-shadow: 0 4px 0 #DDD0B8, 0 6px 14px rgba(15, 35, 66, 0.04);
+      transition: all 0.16s ease;
     }
     .surah-card:hover {
       transform: translateY(-2px);
-      border-color: #10B981;
-      box-shadow: 0 7px 0 #6EE7B7;
+      border-color: #D4A359;
+      box-shadow: 0 6px 0 #C99648, 0 10px 18px rgba(15, 35, 66, 0.08);
     }
     .surah-card:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #6EE7B7;
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #C99648;
     }
 
     .word-choice-btn {
       background: #FFFFFF;
-      border: 2px solid #CBD5E1;
-      box-shadow: 0 4px 0 #94A3B8;
-      transition: all 0.12s ease;
+      border: 1.5px solid #DECFA8;
+      box-shadow: 0 3px 0 #C5B28A;
+      transition: all 0.13s ease;
     }
     .word-choice-btn:hover:not(:disabled) {
-      border-color: #F59E0B;
-      background: #FFFBEB;
+      border-color: #0F2342;
+      background: #FAF7F2;
       transform: translateY(-2px);
     }
     .word-choice-btn:active:not(:disabled) {
       transform: translateY(2px);
-      box-shadow: 0 1px 0 #94A3B8;
+      box-shadow: 0 1px 0 #C5B28A;
     }
     .word-choice-btn.used-word {
       opacity: 0.25;
       pointer-events: none;
       transform: scale(0.94);
-      background: #F1F5F9;
+      background: #F3ECE0;
     }
 
     .picked-word-chip {
-      background: #ECFDF5;
-      border: 2px solid #34D399;
-      box-shadow: 0 3px 0 #10B981;
+      background: #F4EFE4;
+      border: 1.5px solid #C99648;
+      box-shadow: 0 3px 0 #9E7232;
       transition: all 0.12s ease;
     }
     .picked-word-chip:hover {
@@ -249,18 +285,18 @@
       height: 44px;
       border-radius: 9999px;
       overflow: hidden;
-      background: #ECFDF5;
-      border: 2px solid #A7F3D0;
+      background: #FAF7F2;
+      border: 1.5px solid #DFB66B;
       transition: height 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
     }
     .capsule-tube[data-open="false"]:hover {
-      background: #D1FAE5;
+      background: #F3ECE0;
     }
     .capsule-tube[data-open="true"] {
       height: 228px;
-      background: #FFF1F2;
-      border-color: #6EE7B7;
-      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.12);
+      background: #FFFDF9;
+      border-color: #C99648;
+      box-shadow: 0 12px 26px -6px rgba(15, 35, 66, 0.18);
     }
     .capsule-tube[data-installed="true"][data-open="true"] {
       height: 182px;
@@ -275,14 +311,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #047857;
+      color: #0F2342;
       background: transparent;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
     .capsule-tube[data-open="true"] .capsule-head {
-      background: #D1FAE5;
-      color: #065F46;
-      border-bottom: 1.5px solid #6EE7B7;
+      background: #0F2342;
+      color: #E2B96E;
+      border-bottom: 1.5px solid #D4A359;
     }
     .capsule-head i {
       transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -305,34 +341,34 @@
     }
     .capsule-step-1 {
       z-index: 40;
-      background: #ECFDF5;
-      color: #059669;
-      border-bottom: 1.5px solid #A7F3D0;
+      background: #FAF7F2;
+      color: #0F2342;
+      border-bottom: 1.5px solid #E5DAC6;
     }
     .capsule-step-1:hover {
-      background: #D1FAE5;
+      background: #F3ECE0;
     }
     .capsule-step-2 {
       z-index: 30;
-      background: #F0FDF4;
-      color: #047857;
-      border-bottom: 1.5px solid #A7F3D0;
+      background: #FFFDF9;
+      color: #0F2342;
+      border-bottom: 1.5px solid #E5DAC6;
     }
     .capsule-step-2:hover {
-      background: #DCFCE7;
+      background: #F3ECE0;
     }
     .capsule-step-3 {
       z-index: 20;
-      background: #ECFDF5;
-      color: #059669;
-      border-bottom: 1.5px solid #FECDD3;
+      background: #FAF7F2;
+      color: #9E7232;
+      border-bottom: 1.5px solid #F3D5D9;
     }
     .capsule-step-3:hover {
-      background: #D1FAE5;
+      background: #F3ECE0;
     }
     .capsule-step-4 {
       z-index: 10;
-      background: #FFF1F2;
+      background: #FFF5F5;
       color: #E11D48;
     }
     .capsule-step-4:hover {
@@ -355,45 +391,48 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-emerald-100 px-3 sm:px-4 py-3">
+  <header class="sticky top-0 z-40 bg-[#0F2342]/95 backdrop-blur border-b border-[#D4A359]/35 px-3 sm:px-4 py-3 text-white shadow-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <button id="brandHomeBtn" type="button" class="flex items-center gap-2 text-left focus:outline-none group min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white border-2 border-emerald-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5 shrink-0">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FAF7F2] border-2 border-[#D4A359] flex items-center justify-center shadow-sm group-hover:scale-105 transition p-1.5 shrink-0">
           <svg viewBox="0 0 120 90" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hafidz Play">
-            <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#065F46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#EAB308" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 55 Q38 56 60 71 M108 55 Q82 56 60 71" stroke="#0F2342" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 23 L14 23 L4 62 Q34 64 54 77 Q60 83 66 77 Q86 64 116 62 L106 23 L102 23" stroke="#0F2342" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 65 L60 27 Q44 15 25 14 L15 48 Q38 50 60 65 Z" fill="#FFFFFF" stroke="#D4A359" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 65 L60 27 Q76 15 95 14 L105 48 Q82 50 60 65 Z" fill="#FFFFFF" stroke="#D4A359" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span class="font-black text-sm sm:text-lg tracking-tight text-emerald-950 truncate">HAFIDZ PLAY</span>
+        <div class="min-w-0">
+          <span class="font-black text-sm sm:text-lg tracking-tight text-white block truncate">HAFIDZ PLAY</span>
+          <span class="hidden sm:block text-[10px] font-semibold tracking-wider uppercase text-[#E2B96E]/90">Your Path • Qur'an &amp; Iqra</span>
+        </div>
       </button>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="supportHeaderBtn" type="button" title="Support Developer" class="h-11 px-3.5 rounded-full bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-          <i class="fa-solid fa-gift text-sky-500 text-sm"></i>
+        <button id="supportHeaderBtn" type="button" title="Support Developer" class="h-11 px-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-[#D4A359]/45 text-[#F3D89E] text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-gift text-[#E2B96E] text-sm"></i>
           <span class="hidden sm:inline">Support</span>
         </button>
 
-        <div class="h-11 flex items-center gap-1.5 bg-amber-50 border-2 border-amber-200 px-3.5 rounded-full" title="Total Bintang">
-          <i class="fa-solid fa-star text-amber-400 text-sm"></i>
-          <span id="headerStars" class="font-black text-amber-800 text-sm">0</span>
+        <div class="h-11 flex items-center gap-1.5 bg-[#18335C] border border-[#D4A359]/50 px-3.5 rounded-full" title="Total Bintang">
+          <i class="fa-solid fa-star text-[#E2B96E] text-sm"></i>
+          <span id="headerStars" class="font-black text-white text-sm">0</span>
         </div>
 
         <div id="headerMenuWrap" class="relative w-11 h-11 shrink-0">
           <div id="capsuleLabels" class="absolute top-[42px] right-[52px] flex flex-col pointer-events-none select-none">
             <div id="installLabelRow" class="h-[46px] flex items-center justify-end">
-              <button type="button" data-capsule-proxy="installAppBtn" style="transition-delay: 25ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-sm text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-50">
+              <button type="button" data-capsule-proxy="installAppBtn" style="transition-delay: 25ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-[#0F2342]/95 backdrop-blur border border-[#D4A359]/50 shadow-sm text-[11px] font-extrabold text-[#F3D89E] hover:bg-[#18335C]">
                 Instal di HP
               </button>
             </div>
             <div class="h-[46px] flex items-center justify-end">
-              <button type="button" id="soundLabelPill" data-capsule-proxy="soundBtn" style="transition-delay: 60ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-sm text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-50">
+              <button type="button" id="soundLabelPill" data-capsule-proxy="soundBtn" style="transition-delay: 60ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-[#0F2342]/95 backdrop-blur border border-[#D4A359]/50 shadow-sm text-[11px] font-extrabold text-[#F3D89E] hover:bg-[#18335C]">
                 Suara: Aktif
               </button>
             </div>
             <div class="h-[46px] flex items-center justify-end">
-              <button type="button" id="offlineLabelPill" data-capsule-proxy="offlineReadyBadge" style="transition-delay: 95ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-white/95 backdrop-blur border border-emerald-200 shadow-sm text-[11px] font-extrabold text-emerald-800 hover:bg-emerald-50">
+              <button type="button" id="offlineLabelPill" data-capsule-proxy="offlineReadyBadge" style="transition-delay: 95ms" class="capsule-label-pill whitespace-nowrap px-3 py-1 rounded-full bg-[#0F2342]/95 backdrop-blur border border-[#D4A359]/50 shadow-sm text-[11px] font-extrabold text-white hover:bg-[#18335C]">
                 Menyiapkan Offline...
               </button>
             </div>
@@ -436,85 +475,92 @@
     <!-- ==================== VIEW 1: BERANDA & DAFTAR 114 SURAH ==================== -->
     <section id="homeView" class="space-y-4 sm:space-y-5 animate-pop">
       <!-- Banner Iqra & Tajwid -->
-      <div class="bg-gradient-to-r from-amber-50 via-white to-emerald-50/70 rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#E5DAC6] shadow-[0_6px_20px_rgba(15,35,66,0.05)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-amber-300 border-2 border-amber-400 shadow-2xs flex items-center justify-center iqra-arabic-glyph text-2xl font-bold shrink-0">
+          <div class="w-12 h-12 rounded-2xl bg-[#0F2342] text-[#E2B96E] border border-[#D4A359] shadow-xs flex items-center justify-center iqra-arabic-glyph text-2xl font-bold shrink-0">
             اقرأ
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-[10px] font-black uppercase tracking-wide">
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#DFB66B]/60 text-[#9E7232] text-[10px] font-black uppercase tracking-wider">
                 Iqra &amp; Tajwid
               </span>
             </div>
-            <h2 class="text-sm sm:text-base font-black text-slate-800 mt-0.5">
+            <h2 class="text-sm sm:text-base font-black text-[#0F2342] mt-1">
               Belum Lancar Baca Al-Qur'an? Belajar Huruf Hijaiyah &amp; Tajwid Dulu!
             </h2>
-            <p class="text-xs font-semibold text-slate-500 mt-0.5">
+            <p class="text-xs font-medium text-slate-600 mt-0.5">
               Pelajari makhraj, bentuk sambung huruf, harakat, kaidah tajwid, tahapan baca Qur'an, serta kuis latihan.
             </p>
           </div>
         </div>
 
-        <button id="openIqraAppBtn" type="button" class="btn-3d-gold text-amber-950 font-black text-xs sm:text-sm px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 shrink-0">
+        <button id="openIqraAppBtn" type="button" class="btn-3d-gold text-[#0F2342] font-black text-xs sm:text-sm px-4 py-3 rounded-2xl inline-flex items-center justify-center gap-2 shrink-0">
           <i class="fa-solid fa-book-quran"></i>
           <span>Buka Iqra &amp; Tajwid</span>
         </button>
       </div>
 
       <!-- Hero Banner -->
-      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 p-5 sm:p-7 text-white shadow-md border-b-4 border-emerald-800">
+      <div class="rounded-3xl bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] p-5 sm:p-7 text-white shadow-md border border-[#D4A359]/40 relative overflow-hidden">
+        <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full border border-[#D4A359]/20"></div>
+        <div class="pointer-events-none absolute -right-4 -top-4 w-28 h-28 rounded-full border border-[#D4A359]/15"></div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#D4A359]/35 text-[10px] font-extrabold uppercase tracking-wider text-[#E2B96E] mb-2">
+          <i class="fa-solid fa-mosque text-[10px]"></i> Hafalan 114 Surah
+        </span>
         <h1 class="text-xl sm:text-2xl md:text-3xl font-black leading-snug">
           Latih Hafalan dengan Memilih Urutan Kata demi Kata!
         </h1>
-        <p class="text-xs sm:text-sm font-semibold text-emerald-50 mt-1.5 leading-relaxed">
+        <p class="text-xs sm:text-sm font-medium text-slate-200 mt-1.5 leading-relaxed max-w-2xl">
           Pilih surah dari 114 Surah Al-Qur'an, susun potongan katanya dengan tepat, dan raih bintang di setiap surah.
         </p>
       </div>
 
       <!-- Pilihan Mode Hafalan -->
-      <div class="bg-white rounded-3xl p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
-        <div class="text-xs font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-          <i class="fa-solid fa-gamepad text-emerald-600"></i> Pilih Mode Hafalan:
+      <div class="bg-white rounded-3xl p-4 border border-[#E5DAC6] shadow-[0_6px_20px_rgba(15,35,66,0.04)] space-y-2.5">
+        <div class="text-xs font-black uppercase tracking-wider text-[#0F2342] flex items-center gap-1.5">
+          <i class="fa-solid fa-compass text-[#C99648]"></i> Pilih Mode Hafalan:
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button id="modeStepBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm">
+          <button id="modeStepBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-[#0F2342] text-white border border-[#D4A359] shadow-sm">
             <div class="flex items-center justify-between gap-2">
               <span>1. Tebak Kata Berikutnya</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/60 font-black">1 Halaman</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4A359]/20 text-[#F3D89E] font-black">1 Halaman</span>
             </div>
-            <p class="text-[11px] font-bold opacity-80 mt-0.5">Langsung tampil 1 lembar mushaf utuh dari awal hingga akhir.</p>
+            <p class="text-[11px] font-medium text-slate-200 mt-0.5">Langsung tampil 1 lembar mushaf utuh dari awal hingga akhir.</p>
           </button>
 
-          <button id="modeFullBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800">
+          <button id="modeFullBtn" type="button" class="px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-[#FAF7F2] text-[#0F2342] border border-[#E5DAC6] hover:border-[#D4A359]">
             <div class="flex items-center justify-between gap-2">
               <span>2. Susun Semua Kata Se-Ayat</span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black">Per Ayat</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#0F2342]/10 text-[#0F2342] font-black">Per Ayat</span>
             </div>
-            <p class="text-[11px] font-bold opacity-80 mt-0.5">Susun seluruh kata acak satu per satu di tiap ayat.</p>
+            <p class="text-[11px] font-medium text-slate-600 mt-0.5">Susun seluruh kata acak satu per satu di tiap ayat.</p>
           </button>
         </div>
       </div>
 
       <!-- Search & Filter -->
-      <div class="bg-white rounded-3xl p-3.5 sm:p-4 border-2 border-emerald-100 shadow-sm space-y-2.5">
+      <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-[0_6px_20px_rgba(15,35,66,0.04)] space-y-2.5">
         <div class="relative w-full">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs sm:text-sm"></i>
-          <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (misal: Al-Fatihah, Yasin, Al-Mulk, 18)..." class="w-full h-10 sm:h-11 pl-10 pr-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-emerald-500 transition" />
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs sm:text-sm"></i>
+          <input id="searchSurahInput" type="text" placeholder="Cari dari 114 surah (misal: Al-Fatihah, Yasin, Al-Mulk, 18)..." class="w-full h-10 sm:h-11 pl-10 pr-4 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342] transition" />
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5">
           <div class="relative w-full sm:flex-1 min-w-0">
-            <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-600 text-xs pointer-events-none"></i>
-            <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm font-extrabold text-emerald-900 focus:outline-none focus:border-emerald-500 cursor-pointer truncate">
-              <optgroup label="Status Hafalan & Kategori">
-                <option id="optAllSurah" value="all">Semua Surah (114)</option>
-                <option id="optInProgress" value="in_progress">Sedang Dihafal (0)</option>
-                <option id="optCompleted" value="completed">Sudah Selesai ★ (0)</option>
-                <option id="optUncompleted" value="uncompleted">Belum Selesai (114)</option>
+            <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
+            <select id="filterSurahSelect" aria-label="Filter Surah" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer truncate">
+              <optgroup label="Kategori Umum">
+                <option value="all" selected>Semua Surah (114 Surah)</option>
                 <option value="short">Surah Pendek (≤ 15 Ayat)</option>
                 <option value="makkiyah">Surah Makkiyah</option>
                 <option value="madaniyah">Surah Madaniyah</option>
+              </optgroup>
+              <optgroup label="Status Hafalan">
+                <option id="optInProgress" value="in_progress">Sedang Dihafal (0)</option>
+                <option id="optCompleted" value="completed">Sudah Selesai ★ (0)</option>
+                <option id="optUncompleted" value="uncompleted">Belum Selesai (114)</option>
               </optgroup>
               <optgroup label="Filter Per Juz (Lengkap Juz 1 – 30)">
                 <option value="juz-1">Juz 1 — Alif Lam Mim</option>
@@ -553,12 +599,12 @@
           </div>
 
           <div class="flex flex-nowrap items-center gap-2 w-full sm:w-auto shrink-0">
-            <span id="completedSurahCounter" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap truncate min-w-0">
-              <i class="fa-solid fa-star text-amber-400 text-xs shrink-0"></i>
+            <span id="completedSurahCounter" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-[#DFB66B]/60 bg-[#FAF7F2] text-[#0F2342] inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap truncate min-w-0">
+              <i class="fa-solid fa-star text-[#C99648] text-xs shrink-0"></i>
               <span class="truncate">0/114 Selesai • Mode 1</span>
             </span>
 
-            <button id="inProgressQuickBtn" type="button" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 transition inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0" title="Tampilkan surah yang sedang dihafal">
+            <button id="inProgressQuickBtn" type="button" class="h-10 flex-1 sm:flex-none px-3 sm:px-3.5 rounded-2xl border border-[#E5DAC6] bg-[#FAF7F2] text-[#0F2342] hover:bg-[#F3ECE0] transition inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-extrabold whitespace-nowrap min-w-0" title="Tampilkan surah yang sedang dihafal">
               <span class="relative flex h-2 w-2 shrink-0">
                 <span id="inProgressPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75 hidden"></span>
                 <span id="inProgressDot" class="relative inline-flex rounded-full h-2 w-2 bg-slate-300"></span>
@@ -589,15 +635,15 @@
 
     <!-- ==================== VIEW 3: GAMEPLAY SUSUN PER KATA ==================== -->
     <section id="gameView" class="hidden max-w-2xl mx-auto space-y-4 animate-pop">
-      <div class="bg-white rounded-3xl p-3 sm:p-3.5 border-2 border-emerald-100 shadow-sm flex items-center justify-between gap-2">
-        <button id="backToMenuBtn" type="button" class="btn-3d-white px-3 py-2 rounded-2xl text-xs font-extrabold text-slate-700 flex items-center gap-1.5 shrink-0">
+      <div class="bg-white rounded-3xl p-3 sm:p-3.5 border border-[#E5DAC6] shadow-sm flex items-center justify-between gap-2">
+        <button id="backToMenuBtn" type="button" class="btn-3d-white px-3 py-2 rounded-2xl text-xs font-extrabold text-[#0F2342] flex items-center gap-1.5 shrink-0">
           <i class="fa-solid fa-arrow-left"></i>
           <span class="hidden sm:inline">Daftar Surah</span>
           <span class="sm:hidden">Surah</span>
         </button>
 
         <div class="text-center min-w-0 flex-1 px-1">
-          <div id="gameSurahTitle" class="font-black text-sm sm:text-base text-emerald-800 truncate">QS. An-Nas</div>
+          <div id="gameSurahTitle" class="font-black text-sm sm:text-base text-[#0F2342] truncate">QS. An-Nas</div>
           <div id="gameProgressLabel" class="text-[11px] font-bold text-slate-500 truncate">Ayat 1 dari 6</div>
         </div>
 
@@ -605,7 +651,7 @@
           <div class="bg-rose-50 border border-rose-200 text-rose-600 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1" title="Kesempatan Hati">
             <i class="fa-solid fa-heart"></i> <span id="mistakesLeft">5</span>
           </div>
-          <div class="bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1.5" title="Progres Ayat pada Surah Ini">
+          <div class="bg-[#FAF7F2] border border-[#DFB66B]/70 text-[#0F2342] px-2.5 py-1 rounded-xl text-xs font-black flex items-center gap-1.5" title="Progres Ayat pada Surah Ini">
             <span id="gameBadgeStarWrap" dir="ltr" class="star-progress-wrap">
               <i class="fa-solid fa-star star-bg"></i>
               <span id="gameBadgeStarMask" class="star-fg-mask" style="width: 0%;">
@@ -617,67 +663,67 @@
         </div>
       </div>
 
-      <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
-        <div id="ayahProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+      <div class="w-full h-3 bg-[#EDE4D3] rounded-full overflow-hidden p-0.5">
+        <div id="ayahProgressBar" class="h-full bg-gradient-to-r from-[#0F2342] to-[#D4A359] rounded-full transition-all duration-300" style="width: 10%"></div>
       </div>
 
-      <div id="mushafBoard" class="bg-white rounded-3xl border-2 border-emerald-200 shadow-md overflow-hidden">
-        <div class="bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-600 px-3.5 sm:px-4 py-3 text-white grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+      <div id="mushafBoard" class="bg-white rounded-3xl border border-[#DFB66B]/70 shadow-[0_8px_24px_rgba(15,35,66,0.06)] overflow-hidden">
+        <div class="bg-gradient-to-r from-[#0F2342] via-[#152E54] to-[#1D3E6E] px-3.5 sm:px-4 py-3 text-white grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-2.5 border-b border-[#D4A359]/35">
           <div class="order-1 justify-self-start min-w-0">
-            <span id="mushafModeBadge" class="inline-flex items-center text-[11px] font-extrabold bg-white/20 border border-white/20 px-2.5 py-1 rounded-xl whitespace-nowrap">
+            <span id="mushafModeBadge" class="inline-flex items-center text-[11px] font-extrabold bg-white/10 text-[#F3D89E] border border-[#D4A359]/35 px-2.5 py-1 rounded-xl whitespace-nowrap">
               Susun Urutan Kata
             </span>
           </div>
 
           <div class="order-3 col-span-2 sm:order-2 sm:col-span-1 w-full sm:w-auto flex justify-center">
-            <div class="w-full sm:w-auto sm:min-w-[190px] max-w-full bg-emerald-900/25 border border-emerald-200/35 rounded-2xl px-4 py-1 text-center shadow-inner">
-              <span id="mushafArabicHeader" dir="rtl" class="font-arabic-title text-xl sm:text-2xl font-bold tracking-wide block break-words">
+            <div class="w-full sm:w-auto sm:min-w-[190px] max-w-full bg-[#09162B]/60 border border-[#D4A359]/45 rounded-2xl px-4 py-1 text-center shadow-inner">
+              <span id="mushafArabicHeader" dir="rtl" class="font-arabic-title text-xl sm:text-2xl font-bold tracking-wide text-[#F3D89E] block break-words">
                 سُورَةُ النَّاسِ
               </span>
             </div>
           </div>
 
           <div class="order-2 justify-self-end sm:order-3">
-            <button id="listenAyahBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs transition shrink-0">
+            <button id="listenAyahBtn" type="button" class="btn-3d-gold text-[#0F2342] text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5 shrink-0">
               <i id="audioPlayIcon" class="fa-solid fa-volume-high"></i>
               <span>Audio</span>
             </button>
           </div>
         </div>
 
-        <div id="mushafPageBar" class="hidden bg-amber-50/90 border-b border-amber-200/80 px-4 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-amber-900">
-          <span id="mushafPageLabel"><i class="fa-solid fa-book-open mr-1 text-amber-600"></i> Halaman Mushaf 1 / 2</span>
-          <span id="mushafPageRange" class="text-amber-700">Ayat 1–15</span>
+        <div id="mushafPageBar" class="hidden bg-[#FAF7F2] border-b border-[#E5DAC6] px-4 py-1.5 flex items-center justify-between text-[11px] font-extrabold text-[#0F2342]">
+          <span id="mushafPageLabel"><i class="fa-solid fa-book-open mr-1 text-[#C99648]"></i> Halaman Mushaf 1 / 2</span>
+          <span id="mushafPageRange" class="text-[#9E7232]">Ayat 1–15</span>
         </div>
 
-        <div id="basmalahBanner" class="bg-emerald-50/70 border-b border-emerald-100 py-2 px-3 text-center font-arabic-title text-xl sm:text-2xl text-emerald-900">
+        <div id="basmalahBanner" class="bg-[#FAF7F2] border-b border-[#E5DAC6] py-2 px-3 text-center font-arabic-title text-xl sm:text-2xl text-[#0F2342]">
           بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
         </div>
 
-        <div id="completedVersesBox" class="hidden max-h-28 sm:max-h-36 overflow-y-auto px-4 sm:px-5 py-2.5 bg-slate-50/70 border-b border-slate-100 text-right font-arabic text-lg sm:text-xl text-slate-600 leading-loose" dir="rtl"></div>
+        <div id="completedVersesBox" class="hidden max-h-28 sm:max-h-36 overflow-y-auto px-4 sm:px-5 py-2.5 bg-[#FAF7F2]/70 border-b border-[#E5DAC6] text-right font-arabic text-lg sm:text-xl text-slate-700 leading-loose" dir="rtl"></div>
 
         <div class="p-3.5 sm:p-6 space-y-3.5">
           <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-500">
-            <span id="wordStepCounter" class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-lg border border-emerald-200 truncate">
+            <span id="wordStepCounter" class="bg-[#FAF7F2] text-[#0F2342] px-2.5 py-1 rounded-lg border border-[#E5DAC6] truncate">
               Kata ke-1 dari 4
             </span>
-            <button id="hintBtn" type="button" class="text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg font-extrabold transition shrink-0">
-              <i class="fa-solid fa-lightbulb mr-1"></i> Bantuan Kata
+            <button id="hintBtn" type="button" class="text-[#8E6222] bg-[#FAF7F2] hover:bg-[#F3ECE0] border border-[#DFB66B]/70 px-2.5 py-1 rounded-lg font-extrabold transition shrink-0">
+              <i class="fa-solid fa-lightbulb mr-1 text-[#C99648]"></i> Bantuan Kata
             </button>
           </div>
 
-          <div id="activeAyahSlots" dir="rtl" class="min-h-[110px] rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"></div>
+          <div id="activeAyahSlots" dir="rtl" class="min-h-[110px] rounded-2xl bg-[#FAF7F2]/75 border-2 border-dashed border-[#D4A359]/75 p-3.5 sm:p-4 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"></div>
 
-          <p id="translationHintBox" class="text-center text-xs sm:text-sm text-slate-500 font-semibold italic line-clamp-3"></p>
+          <p id="translationHintBox" class="text-center text-xs sm:text-sm text-slate-600 font-medium italic line-clamp-3"></p>
         </div>
       </div>
 
-      <div id="wordBankCard" class="sticky bottom-2 sm:bottom-3 z-20 bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-5 border-2 border-amber-200 shadow-lg space-y-2.5">
+      <div id="wordBankCard" class="sticky bottom-2 sm:bottom-3 z-20 bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-5 border border-[#DFB66B]/80 shadow-lg space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <span id="bankInstruction" class="text-xs sm:text-sm font-black text-slate-700 flex items-center gap-1.5">
-            <i class="fa-solid fa-hand-pointer text-amber-500"></i> Pilih urutan kata berikutnya:
+          <span id="bankInstruction" class="text-xs sm:text-sm font-black text-[#0F2342] flex items-center gap-1.5">
+            <i class="fa-solid fa-hand-pointer text-[#C99648]"></i> Pilih urutan kata berikutnya:
           </span>
-          <button id="undoWordBtn" type="button" class="hidden text-xs font-extrabold text-slate-600 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-xl transition shrink-0">
+          <button id="undoWordBtn" type="button" class="hidden text-xs font-extrabold text-[#0F2342] bg-[#FAF7F2] hover:bg-[#F3ECE0] border border-[#E5DAC6] px-2.5 py-1.5 rounded-xl transition shrink-0">
             <i class="fa-solid fa-rotate-left mr-1"></i> Hapus
           </button>
         </div>
@@ -691,21 +737,21 @@
         </div>
       </div>
 
-      <div id="ayahCompleteBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-emerald-50 border-2 border-emerald-400 shadow-md space-y-3.5 animate-pop">
+      <div id="ayahCompleteBanner" class="hidden rounded-3xl p-4 sm:p-5 bg-[#FAF7F2] border-2 border-[#D4A359] shadow-md space-y-3.5 animate-pop">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
+          <div class="w-10 h-10 rounded-2xl bg-[#0F2342] text-[#E2B96E] flex items-center justify-center text-lg shrink-0">
             <i class="fa-solid fa-check"></i>
           </div>
           <div>
-            <div class="font-black text-sm sm:text-base text-emerald-950">MasyaAllah, Urutan Kata Tepat!</div>
-            <div id="ayahCompleteSub" class="text-xs font-bold text-emerald-700">Siap lanjut ke ayat berikutnya.</div>
+            <div class="font-black text-sm sm:text-base text-[#0F2342]">MasyaAllah, Urutan Kata Tepat!</div>
+            <div id="ayahCompleteSub" class="text-xs font-semibold text-[#8E6222]">Siap lanjut ke ayat berikutnya.</div>
           </div>
         </div>
 
-        <div id="ayahCompleteArabicText" dir="rtl" class="bg-white/90 rounded-2xl px-4 py-3 border border-emerald-200 font-arabic text-2xl sm:text-3xl text-emerald-950 text-center leading-relaxed"></div>
+        <div id="ayahCompleteArabicText" dir="rtl" class="bg-white rounded-2xl px-4 py-3 border border-[#E5DAC6] font-arabic text-2xl sm:text-3xl text-[#0F2342] text-center leading-relaxed"></div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
-          <button id="listenCompleteAyahBtn" type="button" class="btn-3d-gold text-amber-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2">
+          <button id="listenCompleteAyahBtn" type="button" class="btn-3d-gold text-[#0F2342] font-black text-xs sm:text-sm px-4 py-2.5 rounded-2xl flex items-center justify-center gap-2">
             <i id="completeAudioIcon" class="fa-solid fa-volume-high"></i>
             <span id="completeAudioLabel">Putar Bacaan</span>
           </button>
@@ -718,25 +764,25 @@
 
     <!-- ==================== VIEW 4: HASIL SELESAI SURAH ==================== -->
     <section id="resultView" class="hidden max-w-lg mx-auto py-6 animate-pop">
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-200 shadow-xl text-center space-y-5">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#DFB66B]/80 shadow-xl text-center space-y-5">
         <div id="resultStarsBox" class="flex justify-center gap-3 text-5xl py-1"></div>
 
         <div class="space-y-1">
-          <span id="resultSurahBadge" class="inline-block bg-emerald-100 text-emerald-800 text-xs font-black px-3 py-1 rounded-full">QS. An-Nas</span>
-          <h2 id="resultTitle" class="text-2xl font-black text-slate-800">Alhamdulillah, Selesai!</h2>
-          <p id="resultDesc" class="text-xs sm:text-sm font-semibold text-slate-500">Kamu berhasil menyusun kata demi kata pada surah ini.</p>
+          <span id="resultSurahBadge" class="inline-block bg-[#FAF7F2] border border-[#DFB66B]/70 text-[#0F2342] text-xs font-black px-3 py-1 rounded-full">QS. An-Nas</span>
+          <h2 id="resultTitle" class="text-2xl font-black text-[#0F2342]">Alhamdulillah, Selesai!</h2>
+          <p id="resultDesc" class="text-xs sm:text-sm font-medium text-slate-600">Kamu berhasil menyusun kata demi kata pada surah ini.</p>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
-          <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-emerald-700">Target Surah</div>
-            <div id="finalScoreText" class="text-xl font-black text-emerald-600">0/114</div>
+          <div class="bg-[#FAF7F2] border border-[#E5DAC6] rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-slate-600">Target Surah</div>
+            <div id="finalScoreText" class="text-xl font-black text-[#0F2342]">0/114</div>
           </div>
-          <div class="bg-amber-50 border border-amber-100 rounded-2xl p-3">
-            <div class="text-[11px] font-bold text-amber-800">Progres Ayat</div>
-            <div id="finalAyahCountText" class="text-xl font-black text-amber-600">0/0</div>
+          <div class="bg-[#FAF7F2] border border-[#DFB66B]/70 rounded-2xl p-3">
+            <div class="text-[11px] font-bold text-[#8E6222]">Progres Ayat</div>
+            <div id="finalAyahCountText" class="text-xl font-black text-[#B8843B]">0/0</div>
           </div>
-          <div class="bg-rose-50 border border-rose-100 rounded-2xl p-3">
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3">
             <div class="text-[11px] font-bold text-rose-700">Sisa Hati</div>
             <div id="finalHeartsText" class="text-xl font-black text-rose-600">5</div>
           </div>
@@ -746,7 +792,7 @@
           <button id="replaySurahBtn" type="button" class="flex-1 btn-3d-green text-white font-black py-3 rounded-2xl text-sm">
             <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Surah
           </button>
-          <button id="resultHomeBtn" type="button" class="flex-1 btn-3d-gold text-amber-950 font-black py-3 rounded-2xl text-sm">
+          <button id="resultHomeBtn" type="button" class="flex-1 btn-3d-gold text-[#0F2342] font-black py-3 rounded-2xl text-sm">
             <i class="fa-solid fa-list mr-1"></i> Pilih Surah Lain
           </button>
         </div>
@@ -755,39 +801,39 @@
 
     <!-- ==================== VIEW 5: IQRA — HURUF HIJAIYAH & TAJWID ==================== -->
     <section id="iqraView" class="hidden space-y-5 animate-pop">
-      <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white rounded-3xl p-4 sm:p-6 border-2 border-amber-400/40 shadow-md space-y-4">
+      <div class="bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] text-white rounded-3xl p-4 sm:p-6 border border-[#D4A359]/45 shadow-md space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button id="backFromIqraBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-slate-800 inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-arrow-left text-emerald-700"></i>
+          <button id="backFromIqraBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-[#0F2342]"></i>
             <span>Kembali ke Hafidz Surah</span>
           </button>
         </div>
 
         <div class="flex items-center gap-3.5">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-950/80 border border-amber-300/50 flex items-center justify-center shrink-0">
-            <span class="iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-amber-300 leading-none">اقرأ</span>
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#09162B]/70 border border-[#D4A359]/60 flex items-center justify-center shrink-0">
+            <span class="iqra-arabic-glyph text-2xl sm:text-3xl font-bold text-[#E2B96E] leading-none">اقرأ</span>
           </div>
           <div>
             <h2 class="text-lg sm:text-2xl font-black tracking-tight text-white">
               Iqra — Huruf Hijaiyah &amp; Tajwid
             </h2>
-            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
               Belajar huruf hijaiyah, makhraj, harakat, kaidah tajwid, tahapan baca Qur'an, serta kuis latihan.
             </p>
           </div>
         </div>
 
         <nav aria-label="Navigasi Iqra dan Tajwid" class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button type="button" id="iqra-tab-hijaiyah" onclick="switchIqraTab('hijaiyah')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 shadow-xs">
+          <button type="button" id="iqra-tab-hijaiyah" onclick="switchIqraTab('hijaiyah')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#E2B96E] text-[#0F2342] shadow-xs">
             Huruf Hijaiyah
           </button>
-          <button type="button" id="iqra-tab-tajwid" onclick="switchIqraTab('tajwid')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+          <button type="button" id="iqra-tab-tajwid" onclick="switchIqraTab('tajwid')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/10 text-slate-100 hover:bg-white/15 border border-white/15">
             Belajar Tajwid
           </button>
-          <button type="button" id="iqra-tab-quran" onclick="switchIqraTab('quran')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+          <button type="button" id="iqra-tab-quran" onclick="switchIqraTab('quran')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/10 text-slate-100 hover:bg-white/15 border border-white/15">
             Belajar Baca Qur'an
           </button>
-          <button type="button" id="iqra-tab-kuis" onclick="switchIqraTab('kuis')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15">
+          <button type="button" id="iqra-tab-kuis" onclick="switchIqraTab('kuis')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/10 text-slate-100 hover:bg-white/15 border border-white/15">
             Kuis Latihan
           </button>
         </nav>
@@ -1781,8 +1827,8 @@
       state.playMode = mode;
       const stepBtn = document.getElementById('modeStepBtn');
       const fullBtn = document.getElementById('modeFullBtn');
-      const activeClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 border-2 border-amber-500 shadow-sm";
-      const inactiveClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-slate-50 text-slate-600 border-2 border-slate-200 hover:border-emerald-400 hover:text-emerald-800";
+      const activeClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-[#0F2342] text-white border border-[#D4A359] shadow-sm";
+      const inactiveClass = "px-4 py-3 rounded-2xl text-left text-xs sm:text-sm font-extrabold transition bg-[#FAF7F2] text-[#0F2342] border border-[#E5DAC6] hover:border-[#D4A359]";
 
       if (mode === 'step') {
         stepBtn.className = activeClass;
@@ -4387,9 +4433,9 @@
       Object.entries(tabButtons).forEach(([key, btn]) => {
         if (!btn) return;
         if (key === tabName) {
-          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-amber-400 text-amber-950 shadow-xs';
+          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#E2B96E] text-[#0F2342] shadow-xs';
         } else {
-          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-emerald-950/50 text-emerald-100 hover:bg-emerald-950/80 border border-white/15';
+          btn.className = 'shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/10 text-slate-100 hover:bg-white/15 border border-white/15';
         }
       });
 
