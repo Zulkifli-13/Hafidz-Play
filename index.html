@@ -1048,7 +1048,7 @@
     <div id="tajwidDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
       <div id="tajwidDetailModalCard" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto max-h-[88vh] overflow-y-auto"></div>
     </div>
-  </div>
+  </main>
 
   <!-- MODAL KONFIRMASI RESET -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1556,7 +1556,7 @@
     let quranBookmarksBySurah = {};
     let quranFavoritesSet = new Set();
     let quranReaderState = {
-      viewMode: 'menu', // 'menu' | 'surah'
+      viewMode: 'menu',
       surahNo: 1,
       showTranslation: true,
       playingGlobalAyah: null
@@ -3268,7 +3268,10 @@
         : `Lengkap ${total} Kata`;
 
       document.getElementById('undoWordBtn').classList.toggle('hidden', pickedCount === 0);
-      document.getElementById('checkFullAyahBtn').disabled = pickedCount !== total;
+      const checkBtn = document.getElementById('checkFullAyahBtn');
+      const fullActionsBox = document.getElementById('fullModeActions');
+      if (checkBtn) checkBtn.disabled = pickedCount !== total;
+      if (fullActionsBox) fullActionsBox.classList.toggle('hidden', total === 0);
 
       const slotsBox = document.getElementById('activeAyahSlots');
       slotsBox.className = "min-h-[110px] max-h-[42vh] overflow-y-auto rounded-2xl bg-emerald-50/40 border-2 border-dashed border-emerald-300 p-4 flex flex-wrap items-center justify-center gap-2.5";
@@ -3317,6 +3320,18 @@
         btn.addEventListener('click', () => pickTileInFullMode(tile.id));
         choicesBox.appendChild(btn);
       });
+
+      if (total > 0 && pickedCount === total) {
+        setTimeout(() => {
+          if (
+            state.playMode === 'full' &&
+            state.pickedWords.length === state.targetWords.length &&
+            document.getElementById('ayahCompleteBanner')?.classList.contains('hidden')
+          ) {
+            checkFullModeAnswer();
+          }
+        }, 120);
+      }
     }
 
     function pickTileInFullMode(tileId) {
