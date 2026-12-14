@@ -490,7 +490,7 @@
       </div>
 
       <!-- 3 Kartu Modul Utama: Iqra, Baca Qur'an Utuh & Hafidz -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <!-- Kartu 1: Iqra & Tajwid -->
         <button id="hubOpenIqraBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border-2 border-[#E5DAC6] hover:border-[#D4A359] shadow-[0_6px_0_#DDD0B8,0_10px_22px_rgba(15,35,66,0.06)] hover:shadow-[0_7px_0_#C99648,0_14px_26px_rgba(15,35,66,0.10)] transition-all flex flex-col justify-between gap-5">
           <div class="space-y-4">
@@ -567,6 +567,35 @@
           <div class="pt-3 border-t border-[#F0E7D6] flex items-center justify-between gap-2">
             <span id="hubHafidzStatus" class="text-xs font-extrabold text-[#0F2342] truncate">
               0/114 selesai
+            </span>
+            <i class="fa-solid fa-chevron-right text-xs text-[#9E7232] group-hover:translate-x-0.5 transition shrink-0"></i>
+          </div>
+        </button>
+
+        <!-- Kartu 4: Doa Pilihan -->
+        <button id="hubOpenDoaBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border-2 border-[#E5DAC6] hover:border-[#D4A359] shadow-[0_6px_0_#DDD0B8,0_10px_22px_rgba(15,35,66,0.06)] hover:shadow-[0_7px_0_#C99648,0_14px_26px_rgba(15,35,66,0.10)] transition-all flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-[#FAF7F2] text-[#8E6222] border-2 border-[#D4A359] flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition">
+                <i class="fa-solid fa-hands-praying"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#0F2342] text-[#F3D89E] text-[11px] font-black">
+                12 Doa
+              </span>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-[#9E7232]">Modul 4 • Munajat Qur'ani</div>
+              <h2 class="text-xl sm:text-2xl font-black text-[#0F2342] mt-0.5">Doa Pilihan</h2>
+              <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1.5 leading-relaxed">
+                Kumpulan doa sehari-hari dan munajat para nabi dalam Al-Qur'an lengkap dengan rujukan ayat, audio bacaan, dan intisari makna.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#F0E7D6] flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-[#0F2342] truncate">
+              Harian &amp; Para Nabi
             </span>
             <i class="fa-solid fa-chevron-right text-xs text-[#9E7232] group-hover:translate-x-0.5 transition shrink-0"></i>
           </div>
@@ -1048,6 +1077,58 @@
     <div id="tajwidDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
       <div id="tajwidDetailModalCard" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto max-h-[88vh] overflow-y-auto"></div>
     </div>
+
+    <!-- ==================== VIEW 7: DOA PILIHAN & MUNAJAT PARA NABI ==================== -->
+    <section id="doaView" class="hidden space-y-4 sm:space-y-5 animate-pop">
+      <div class="bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] text-white rounded-3xl p-4 sm:p-6 border border-[#D4A359]/45 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button id="backFromDoaBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-[#0F2342]"></i>
+            <span>Halaman Utama</span>
+          </button>
+
+          <button id="doaToggleTranslationBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition">
+            <i id="doaTranslationIcon" class="fa-solid fa-language"></i>
+            <span id="doaTranslationLabel">Arti: Tampil</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D4A359]/35 text-[10px] font-black uppercase tracking-wider text-[#E2B96E]">
+              MUNAJAT HARIAN &amp; PARA NABI • AL-QUR'AN
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">
+              Doa Pilihan dalam Al-Qur'an
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1">
+              Baca, dengarkan audio ayat, dan buka langsung pada mushaf bacaan.
+            </p>
+          </div>
+          <div dir="rtl" class="font-arabic-title text-2xl sm:text-3xl font-bold text-[#F3D89E]">
+            رَبَّنَا آتِنَا
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs"></i>
+          <input id="doaSearchInput" type="text" placeholder="Cari tema doa, nama nabi, atau surah (misal: sapu jagat, Ibrahim, Yunus, orang tua)..." class="w-full h-10 pl-9 pr-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342]" />
+        </div>
+        <div class="relative sm:w-52">
+          <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
+          <select id="doaCategorySelect" aria-label="Filter Kategori Doa" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer">
+            <option value="all" selected>Semua Doa (12)</option>
+            <option value="harian">Doa Sehari-hari</option>
+            <option value="nabi">Doa Para Nabi</option>
+          </select>
+          <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px] pointer-events-none"></i>
+        </div>
+      </div>
+
+      <div id="doaListContainer" class="space-y-3.5"></div>
+    </section>
   </main>
 
   <!-- MODAL KONFIRMASI RESET -->
@@ -1563,6 +1644,10 @@
     };
     const surahCache = {};
 
+    function getSurahMeta(surahNo) {
+      return ALL_SURAHS.find(s => s.no === Number(surahNo)) || null;
+    }
+
     function loadQuranFavorites() {
       quranFavoritesSet = new Set();
       try {
@@ -1933,7 +2018,7 @@
     };
 
     function showView(viewId) {
-      ['hubView', 'homeView', 'loadingView', 'gameView', 'resultView', 'iqraView', 'quranReaderView'].forEach(id => {
+      ['hubView', 'homeView', 'loadingView', 'gameView', 'resultView', 'iqraView', 'quranReaderView', 'doaView'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('hidden', id !== viewId);
       });
@@ -1947,6 +2032,8 @@
         } else {
           renderQuranReaderMenu();
         }
+      } else if (viewId === 'doaView') {
+        renderDoaList();
       }
     }
 
@@ -2083,10 +2170,6 @@
         [arr[i], arr[j]] = [arr[j], arr[i]];
       }
       return arr;
-    }
-
-    function getSurahMeta(surahNo) {
-      return ALL_SURAHS.find(s => s.no === Number(surahNo)) || null;
     }
 
     function getCompletedAyahs(surahNo, mode = state.playMode) {
@@ -2254,6 +2337,19 @@
         }
       }
 
+      const counterEl = document.getElementById('completedSurahCounter');
+      if (counterEl) {
+        const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
+        counterEl.innerHTML = `<i class="fa-solid fa-star text-[#C99648] text-xs shrink-0"></i><span class="truncate">${modeFullCompleted}/114 Selesai • ${modeLabel}</span>`;
+      }
+
+      const optInProgress = document.getElementById('optInProgress');
+      const optCompleted = document.getElementById('optCompleted');
+      const optUncompleted = document.getElementById('optUncompleted');
+      if (optInProgress) optInProgress.textContent = `Sedang Dihafal (${modeInProgress})`;
+      if (optCompleted) optCompleted.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
+      if (optUncompleted) optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
+
       const quickBtn = document.getElementById('inProgressQuickBtn');
       const quickLabel = document.getElementById('inProgressQuickLabel');
       const pingEl = document.getElementById('inProgressPing');
@@ -2286,10 +2382,14 @@
     }
 
     function renderSurahGrid() {
-      const queryRaw = document.getElementById('searchSurahInput').value.trim().toLowerCase();
-      const queryNorm = queryRaw.replace(/['’`\-\s]/g, '');
-      const filterVal = document.getElementById('filterSurahSelect').value || 'all';
+      const searchEl = document.getElementById('searchSurahInput');
+      const filterEl = document.getElementById('filterSurahSelect');
       const grid = document.getElementById('surahGrid');
+      if (!grid) return;
+
+      const queryRaw = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const queryNorm = queryRaw.replace(/['’`\-\s]/g, '');
+      const filterVal = (filterEl ? filterEl.value : 'all') || 'all';
       grid.innerHTML = '';
 
       refreshHeaderStats();
@@ -4520,559 +4620,6 @@
         explanation: 'Huruf qalqalah yang bersukun di tengah kata memiliki pantulan ringan yang disebut Qalqalah Sughra.',
       },
       {
-        prompt: 'ا',
-        question: 'Apakah nama huruf hijaiyah pertama di atas?',
-        options: ['Alif', 'Lam', 'Hamzah', 'Ba'],
-        answer: 0,
-        explanation: 'Huruf ا adalah Alif, huruf pertama dalam urutan hijaiyah.',
-      },
-      {
-        prompt: 'ب',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ta', 'Ba', 'Tsa', 'Nun'],
-        answer: 1,
-        explanation: 'Huruf ب adalah Ba, memiliki satu titik di bawah badan huruf.',
-      },
-      {
-        prompt: 'ت',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Tsa', 'Ta', 'Jim', 'Ya'],
-        answer: 1,
-        explanation: 'Huruf ت adalah Ta, memiliki dua titik di atas.',
-      },
-      {
-        prompt: 'ج',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ha', 'Kha', 'Jim', 'Dal'],
-        answer: 2,
-        explanation: 'Huruf ج adalah Jim, memiliki satu titik di tengah perut huruf.',
-      },
-      {
-        prompt: 'ح',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Jim', 'Ha', 'Kha', 'Ain'],
-        answer: 1,
-        explanation: 'Huruf ح adalah Ha tanpa titik yang keluar dari tenggorokan tengah.',
-      },
-      {
-        prompt: 'خ',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ha', 'Kha', 'Ghain', 'Dal'],
-        answer: 1,
-        explanation: 'Huruf خ adalah Kha, memiliki satu titik di atas dan berbunyi tebal.',
-      },
-      {
-        prompt: 'د',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Dzal', 'Dal', 'Ra', 'Zai'],
-        answer: 1,
-        explanation: 'Huruf د adalah Dal tanpa titik dan tidak menyambung ke kiri.',
-      },
-      {
-        prompt: 'ذ',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Dal', 'Dzal', 'Zai', 'Ra'],
-        answer: 1,
-        explanation: 'Huruf ذ adalah Dzal, memiliki satu titik di atas dan tidak menyambung ke kiri.',
-      },
-      {
-        prompt: 'ر',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Zai', 'Ra', 'Wau', 'Dal'],
-        answer: 1,
-        explanation: 'Huruf ر adalah Ra tanpa titik dan tidak menyambung ke kiri.',
-      },
-      {
-        prompt: 'ز',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ra', 'Zai', 'Dzal', 'Sin'],
-        answer: 1,
-        explanation: 'Huruf ز adalah Zai, memiliki satu titik di atas dan berdesis lembut.',
-      },
-      {
-        prompt: 'س',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Syin', 'Sin', 'Shad', 'Dhad'],
-        answer: 1,
-        explanation: 'Huruf س adalah Sin tanpa titik dan dibaca tipis.',
-      },
-      {
-        prompt: 'ش',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Sin', 'Syin', 'Shad', 'Kaf'],
-        answer: 1,
-        explanation: 'Huruf ش adalah Syin, memiliki tiga titik di atas dengan angin menyebar.',
-      },
-      {
-        prompt: 'ص',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Sin', 'Dhad', 'Shad', 'Tha'],
-        answer: 2,
-        explanation: 'Huruf ص adalah Shad, berbunyi tebal tanpa titik.',
-      },
-      {
-        prompt: 'ض',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Shad', 'Dhad', 'Zha', 'Ghain'],
-        answer: 1,
-        explanation: 'Huruf ض adalah Dhad, memiliki satu titik di atas dan keluar dari sisi lidah.',
-      },
-      {
-        prompt: 'ط',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Zha', 'Tha', 'Kaf', 'Lam'],
-        answer: 1,
-        explanation: 'Huruf ط adalah Tha, tebal tanpa titik dan termasuk huruf qalqalah.',
-      },
-      {
-        prompt: 'ع',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ghain', 'Ain', 'Fa', 'Qaf'],
-        answer: 1,
-        explanation: 'Huruf ع adalah Ain tanpa titik yang keluar dari tenggorokan tengah.',
-      },
-      {
-        prompt: 'ف',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Qaf', 'Fa', 'Kaf', 'Wau'],
-        answer: 1,
-        explanation: 'Huruf ف adalah Fa, memiliki satu titik di atas dengan kepala bulat lonjong.',
-      },
-      {
-        prompt: 'ق',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Fa', 'Qaf', 'Kaf', 'Lam'],
-        answer: 1,
-        explanation: 'Huruf ق adalah Qaf, memiliki dua titik di atas dan berbunyi tebal.',
-      },
-      {
-        prompt: 'ك',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Qaf', 'Kaf', 'Lam', 'Mim'],
-        answer: 1,
-        explanation: 'Huruf ك adalah Kaf tanpa titik dan dibaca tipis.',
-      },
-      {
-        prompt: 'ل',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Kaf', 'Lam', 'Alif', 'Nun'],
-        answer: 1,
-        explanation: 'Huruf ل adalah Lam dengan tangkai menjulang ke atas.',
-      },
-      {
-        prompt: 'م',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Nun', 'Mim', 'Ha', 'Wau'],
-        answer: 1,
-        explanation: 'Huruf م adalah Mim yang keluar dari dua bibir.',
-      },
-      {
-        prompt: 'ن',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ba', 'Nun', 'Ya', 'Lam'],
-        answer: 1,
-        explanation: 'Huruf ن adalah Nun, memiliki satu titik di atas.',
-      },
-      {
-        prompt: 'و',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ra', 'Zai', 'Wau', 'Ya'],
-        answer: 2,
-        explanation: 'Huruf و adalah Wau, tidak menyambung ke kiri dan membulatkan bibir.',
-      },
-      {
-        prompt: 'هـ',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ha (tenggorokan tengah)', 'Ha (pangkal tenggorokan)', 'Hamzah', 'Mim'],
-        answer: 1,
-        explanation: 'Huruf هـ adalah Ha yang keluar dari pangkal tenggorokan.',
-      },
-      {
-        prompt: 'لا',
-        question: 'Apakah nama gabungan huruf di atas?',
-        options: ['Lam Alif', 'Alif Lam', 'Lam Hamzah', 'Nun Alif'],
-        answer: 0,
-        explanation: 'لا adalah gabungan huruf Lam dan Alif (Lam Alif).',
-      },
-      {
-        prompt: 'ء',
-        question: 'Apakah nama huruf di atas?',
-        options: ['Alif', 'Hamzah', 'Ain', 'Ghain'],
-        answer: 1,
-        explanation: 'ء adalah Hamzah yang keluar tegas dari pangkal tenggorokan.',
-      },
-      {
-        prompt: 'ي',
-        question: 'Apakah nama huruf hijaiyah terakhir pada urutan standar di atas?',
-        options: ['Nun', 'Ta', 'Ya', 'Jim'],
-        answer: 2,
-        explanation: 'Huruf ي adalah Ya, memiliki dua titik di bawah.',
-      },
-      {
-        prompt: 'بَ',
-        question: 'Bagaimana bunyi huruf berharakat fathah di atas?',
-        options: ['Ba', 'Bi', 'Bu', 'Ab'],
-        answer: 0,
-        explanation: 'Ba berharakat fathah (بَ) dibaca "Ba".',
-      },
-      {
-        prompt: 'بِ',
-        question: 'Bagaimana bunyi huruf berharakat kasrah di atas?',
-        options: ['Ba', 'Bi', 'Bu', 'Ib'],
-        answer: 1,
-        explanation: 'Ba berharakat kasrah (بِ) dibaca "Bi".',
-      },
-      {
-        prompt: 'بُ',
-        question: 'Bagaimana bunyi huruf berharakat dhammah di atas?',
-        options: ['Ba', 'Bi', 'Bu', 'Ub'],
-        answer: 2,
-        explanation: 'Ba berharakat dhammah (بُ) dibaca "Bu".',
-      },
-      {
-        prompt: 'تَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ta', 'Ti', 'Tu', 'Tsa'],
-        answer: 0,
-        explanation: 'تَ dibaca "Ta".',
-      },
-      {
-        prompt: 'تِ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ta', 'Ti', 'Tu', 'Tsi'],
-        answer: 1,
-        explanation: 'تِ dibaca "Ti".',
-      },
-      {
-        prompt: 'تُ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ta', 'Ti', 'Tu', 'Tsu'],
-        answer: 2,
-        explanation: 'تُ dibaca "Tu".',
-      },
-      {
-        prompt: 'ثَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ta', 'Tsa', 'Tsi', 'Tsu'],
-        answer: 1,
-        explanation: 'ثَ dibaca "Tsa" dengan ujung lidah menyentuh ujung gigi seri atas.',
-      },
-      {
-        prompt: 'جَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ja', 'Ji', 'Ju', 'Ha'],
-        answer: 0,
-        explanation: 'جَ dibaca "Ja".',
-      },
-      {
-        prompt: 'جِ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ja', 'Ji', 'Ju', 'Hi'],
-        answer: 1,
-        explanation: 'جِ dibaca "Ji".',
-      },
-      {
-        prompt: 'جُ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ja', 'Ji', 'Ju', 'Hu'],
-        answer: 2,
-        explanation: 'جُ dibaca "Ju".',
-      },
-      {
-        prompt: 'خَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ha', 'Kha', 'Khi', 'Khu'],
-        answer: 1,
-        explanation: 'خَ dibaca "Kha" secara tebal.',
-      },
-      {
-        prompt: 'دَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Da', 'Di', 'Du', 'Dza'],
-        answer: 0,
-        explanation: 'دَ dibaca "Da".',
-      },
-      {
-        prompt: 'ذَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Da', 'Dza', 'Za', 'Ra'],
-        answer: 1,
-        explanation: 'ذَ dibaca "Dza".',
-      },
-      {
-        prompt: 'رَ',
-        question: 'Bagaimana bacaan Ra berharakat fathah di atas?',
-        options: ['Ra (tebal)', 'Ri (tipis)', 'Ru (tebal)', 'Za'],
-        answer: 0,
-        explanation: 'Ra berharakat fathah (رَ) dibaca tebal (tafkhim).',
-      },
-      {
-        prompt: 'رُ',
-        question: 'Bagaimana bacaan Ra berharakat dhammah di atas?',
-        options: ['Ra', 'Ri', 'Ru (tebal)', 'Zu'],
-        answer: 2,
-        explanation: 'Ra berharakat dhammah (رُ) dibaca tebal (tafkhim).',
-      },
-      {
-        prompt: 'زَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ra', 'Za', 'Sa', 'Sya'],
-        answer: 1,
-        explanation: 'زَ dibaca "Za".',
-      },
-      {
-        prompt: 'سَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Sa (tipis)', 'Sya', 'Sha (tebal)', 'Za'],
-        answer: 0,
-        explanation: 'سَ dibaca "Sa" tipis.',
-      },
-      {
-        prompt: 'شَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Sa', 'Sya', 'Sha', 'Ja'],
-        answer: 1,
-        explanation: 'شَ dibaca "Sya".',
-      },
-      {
-        prompt: 'ضَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Sha', 'Dha', 'Zha', 'Da'],
-        answer: 1,
-        explanation: 'ضَ dibaca "Dha" secara tebal.',
-      },
-      {
-        prompt: 'طَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ta', 'Tha', 'Zha', 'Ka'],
-        answer: 1,
-        explanation: 'طَ dibaca "Tha" secara tebal.',
-      },
-      {
-        prompt: 'ظَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Tha', 'Zha', 'Dza', 'Dha'],
-        answer: 1,
-        explanation: 'ظَ dibaca "Zha" secara tebal.',
-      },
-      {
-        prompt: 'عَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ["'A (tenggorokan tengah)", 'Gha', 'A', 'Ha'],
-        answer: 0,
-        explanation: "عَ dibaca 'A dari tenggorokan tengah.",
-      },
-      {
-        prompt: 'غَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ["'A", 'Gha', 'Qa', 'Ka'],
-        answer: 1,
-        explanation: 'غَ dibaca "Gha" secara tebal.',
-      },
-      {
-        prompt: 'فَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Fa', 'Qa', 'Ka', 'Wa'],
-        answer: 0,
-        explanation: 'فَ dibaca "Fa".',
-      },
-      {
-        prompt: 'قَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ka', 'Qa', 'Fa', 'Gha'],
-        answer: 1,
-        explanation: 'قَ dibaca "Qa" dari pangkal lidah belakang.',
-      },
-      {
-        prompt: 'كَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Qa', 'Ka', 'La', 'Ma'],
-        answer: 1,
-        explanation: 'كَ dibaca "Ka" secara tipis.',
-      },
-      {
-        prompt: 'لَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ka', 'La', 'Na', 'Ra'],
-        answer: 1,
-        explanation: 'لَ dibaca "La".',
-      },
-      {
-        prompt: 'مَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Na', 'Ma', 'Ba', 'Wa'],
-        answer: 1,
-        explanation: 'مَ dibaca "Ma".',
-      },
-      {
-        prompt: 'نَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Ma', 'Na', 'Ba', 'Ya'],
-        answer: 1,
-        explanation: 'نَ dibaca "Na".',
-      },
-      {
-        prompt: 'وَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Wa', 'Wu', 'Wi', 'Ya'],
-        answer: 0,
-        explanation: 'وَ dibaca "Wa".',
-      },
-      {
-        prompt: 'يَ',
-        question: 'Bagaimana bunyi huruf berharakat di atas?',
-        options: ['Wa', 'Ya', 'Yi', 'Yu'],
-        answer: 1,
-        explanation: 'يَ dibaca "Ya".',
-      },
-      {
-        prompt: 'بـ',
-        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
-        options: ['Awal kata', 'Tengah kata', 'Akhir kata', 'Tunggal'],
-        answer: 0,
-        explanation: 'بـ adalah bentuk awal huruf Ba yang menyambung ke huruf berikutnya.',
-      },
-      {
-        prompt: 'ـب',
-        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
-        options: ['Awal kata', 'Tengah kata', 'Akhir kata', 'Harakat sukun'],
-        answer: 2,
-        explanation: 'ـب adalah bentuk akhir huruf Ba yang tersambung dari huruf sebelumnya.',
-      },
-      {
-        prompt: 'ـسـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Syin', 'Sin', 'Shad', 'Ta'],
-        answer: 1,
-        explanation: 'ـسـ adalah bentuk tengah huruf Sin.',
-      },
-      {
-        prompt: 'ـمـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Nun', 'Mim', 'Fa', 'Qaf'],
-        answer: 1,
-        explanation: 'ـمـ adalah bentuk tengah huruf Mim.',
-      },
-      {
-        prompt: 'ـنـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Ba', 'Ta', 'Nun', 'Ya'],
-        answer: 2,
-        explanation: 'ـنـ adalah bentuk tengah huruf Nun (bertitik satu di atas).',
-      },
-      {
-        prompt: 'ـيـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Nun', 'Ba', 'Ya', 'Tsa'],
-        answer: 2,
-        explanation: 'ـيـ adalah bentuk tengah huruf Ya (bertitik dua di bawah).',
-      },
-      {
-        prompt: 'ـهـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Ha (pangkal tenggorokan)', 'Ta', 'Mim', 'Ain'],
-        answer: 0,
-        explanation: 'ـهـ adalah bentuk tengah huruf Ha.',
-      },
-      {
-        prompt: 'قُو',
-        question: 'Berapa harakat panjang bacaan Mad Thabi\'i pada contoh di atas?',
-        options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'],
-        answer: 1,
-        explanation: 'Qaf dhammah diikuti Wau sukun dibaca panjang 2 harakat.',
-      },
-      {
-        prompt: 'قِي',
-        question: 'Berapa harakat panjang bacaan Mad Thabi\'i pada contoh di atas?',
-        options: ['1 harakat', '2 harakat', '5 harakat', 'Tanpa panjang'],
-        answer: 1,
-        explanation: 'Qaf kasrah diikuti Ya sukun dibaca panjang 2 harakat.',
-      },
-      {
-        prompt: 'مّ',
-        question: 'Berapa harakat dengung yang ditahan pada huruf Mim bertasydid di atas?',
-        options: ['1 harakat', '2 harakat', '3 harakat', 'Tidak dengung'],
-        answer: 1,
-        explanation: 'Mim bertasydid (ghunnah musyaddadah) ditahan dengungnya selama 2 harakat.',
-      },
-      {
-        prompt: 'طْ',
-        question: 'Sifat apa yang muncul saat huruf Tha berharakat sukun?',
-        options: ['Qalqalah (pantulan)', 'Izhar', 'Iqlab', 'Mad'],
-        answer: 0,
-        explanation: 'Tha (ط) termasuk huruf qalqalah sehingga memantul saat sukun.',
-      },
-      {
-        prompt: 'دْ',
-        question: 'Sifat apa yang muncul saat huruf Dal berharakat sukun?',
-        options: ['Qalqalah (pantulan)', 'Ghunnah', 'Ikhfa', 'Idgham'],
-        answer: 0,
-        explanation: 'Dal (د) termasuk huruf qalqalah sehingga memantul saat sukun.',
-      },
-      {
-        prompt: 'جْ',
-        question: 'Sifat apa yang muncul saat huruf Jim berharakat sukun?',
-        options: ['Qalqalah (pantulan)', 'Iqlab', 'Mad Thabi\'i', 'Tarqiq'],
-        answer: 0,
-        explanation: 'Jim (ج) termasuk huruf qalqalah sehingga memantul saat sukun.',
-      },
-      {
-        prompt: 'مِنْ هَادٍ',
-        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ha (هـ)?',
-        options: ['Izhar Halqi', 'Idgham Bighunnah', 'Iqlab', 'Ikhfa Haqiqi'],
-        answer: 0,
-        explanation: 'Ha termasuk huruf halqi (tenggorokan) sehingga dibaca jelas (Izhar Halqi).',
-      },
-      {
-        prompt: 'مَنْ يَعْمَلْ',
-        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ya (ي)?',
-        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Ikhfa Syafawi'],
-        answer: 0,
-        explanation: 'Nun sukun bertemu Ya dibaca melebur disertai dengung 2 harakat (Idgham Bighunnah).',
-      },
-      {
-        prompt: 'مِنْ لَدُنْهُ',
-        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Lam (ل)?',
-        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Iqlab'],
-        answer: 1,
-        explanation: 'Nun sukun bertemu Lam termasuk Idgham Bilaghunnah (melebur tanpa dengung).',
-      },
-      {
-        prompt: 'مِنْ بَعْدِهِ',
-        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ba (ب)?',
-        options: ['Iqlab', 'Izhar Halqi', 'Idgham Bilaghunnah', 'Izhar Syafawi'],
-        answer: 0,
-        explanation: 'Nun sukun bertemu Ba dibaca dengan mengubah bunyi menjadi Mim mendengung (Iqlab).',
-      },
-      {
-        prompt: 'مِنْ تَحْتِهَا',
-        question: 'Hukum bacaan apakah yang terjadi saat nun sukun bertemu Ta (ت)?',
-        options: ['Ikhfa Haqiqi', 'Izhar Halqi', 'Idgham Bighunnah', 'Iqlab'],
-        answer: 0,
-        explanation: 'Ta termasuk huruf Ikhfa Haqiqi sehingga dibaca samar dengan dengung 2 harakat.',
-      },
-      {
-        prompt: 'تَرْمِيهِمْ بِحِجَارَةٍ',
-        question: 'Hukum bacaan apakah yang terjadi saat mim sukun bertemu Ba (ب)?',
-        options: ['Ikhfa Syafawi', 'Idgham Mitslain', 'Izhar Syafawi', 'Izhar Halqi'],
-        answer: 0,
-        explanation: 'Mim sukun bertemu Ba disebut Ikhfa Syafawi dan dibaca samar dengan dengung.',
-      },
-      {
-        prompt: 'لَهُمْ مَا يَشَاءُونَ',
-        question: 'Hukum bacaan apakah yang terjadi saat mim sukun bertemu Mim (م)?',
-        options: ['Idgham Mitslain / Mimi', 'Ikhfa Syafawi', 'Izhar Syafawi', 'Qalqalah'],
-        answer: 0,
-        explanation: 'Mim sukun bertemu Mim berharakat disebut Idgham Mitslain/Mimi dengan dengung 2 harakat.',
-      },
-      {
-        prompt: 'إِنَّ',
-        question: 'Hukum bacaan apakah pada huruf Nun bertasydid di atas?',
-        options: ['Ghunnah Musyaddadah (dengung 2 harakat)', 'Izhar Halqi', 'Iqlab', 'Qalqalah'],
-        answer: 0,
-        explanation: 'Nun bertasydid dibaca dengan menahan dengung selama 2 harakat.',
-      },
-      {
         prompt: 'الْحَمْدُ',
         question: 'Apakah jenis bacaan Alif Lam pada kata di atas?',
         options: ['Alif Lam Qamariyah (dibaca jelas)', 'Alif Lam Syamsiyah (melebur)', 'Iqlab', 'Idgham Bilaghunnah'],
@@ -5087,20 +4634,6 @@
         explanation: 'Syin termasuk huruf syamsiyah sehingga bunyi Lam melebur ke huruf Syin bertasydid (asy-syamsu).',
       },
       {
-        prompt: 'رَبُّنَا',
-        question: 'Bagaimana cara membaca huruf Ra pada awal kata di atas?',
-        options: ['Tebal (Tafkhim)', 'Tipis (Tarqiq)', 'Mendengung 2 harakat', 'Dipantulkan sukun'],
-        answer: 0,
-        explanation: 'Ra berharakat fathah (رَ) dibaca tebal (tafkhim).',
-      },
-      {
-        prompt: 'رِزْقًا',
-        question: 'Bagaimana cara membaca huruf Ra pada awal kata di atas?',
-        options: ['Tebal (Tafkhim)', 'Tipis (Tarqiq)', 'Ghunnah', 'Iqlab'],
-        answer: 1,
-        explanation: 'Ra berharakat kasrah (رِ) dibaca tipis (tarqiq).',
-      },
-      {
         prompt: 'بِسْمِ اللَّهِ',
         question: 'Bagaimana bunyi huruf Lam pada lafaz Allah setelah harakat kasrah (بِسْمِ)?',
         options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Didengungkan panjang', 'Dipantulkan'],
@@ -5113,20 +4646,6 @@
         options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Disamarkan', 'Dilebur tanpa dengung'],
         answer: 1,
         explanation: 'Lafaz Allah yang didahului harakat fathah atau dhammah dibaca tebal (huwallahu).',
-      },
-      {
-        prompt: 'مـ (Tanda Waqaf)',
-        question: 'Apa arti tanda waqaf (مـ) pada bacaan Al-Qur\'an?',
-        options: ['Waqaf lazim (lebih baik berhenti)', 'Dilarang berhenti di situ', 'Wajib terus tanpa nafas', 'Bacaan panjang 6 harakat'],
-        answer: 0,
-        explanation: 'Tanda مـ menunjukkan waqaf lazim agar makna kalimat tetap terjaga.',
-      },
-      {
-        prompt: 'لا (Tanda Waqaf)',
-        question: 'Apa maksud tanda waqaf (لا) bila muncul di tengah susunan bacaan?',
-        options: ['Tidak berhenti pada tanda tersebut', 'Wajib berhenti lama', 'Dibaca dengung 2 harakat', 'Huruf bertasydid'],
-        answer: 0,
-        explanation: 'Tanda لا menandakan tidak berhenti pada tanda tersebut (terutama bila melanjutkan kalimat).',
       },
     ];
 
@@ -5192,8 +4711,6 @@
       }
     }
 
-    function updateIqraHeaderSummary() {}
-
     function switchIqraTab(tabName) {
       iqraState.activeTab = tabName;
       playSfx('pop');
@@ -5236,6 +4753,7 @@
         renderIqraQuizArena();
       }
     }
+    window.switchIqraTab = switchIqraTab;
 
     function setIqraListDisplayMode(mode) {
       iqraState.listDisplayMode = mode;
@@ -5255,6 +4773,7 @@
 
       renderIqraHijaiyahGrid();
     }
+    window.setIqraListDisplayMode = setIqraListDisplayMode;
 
     function setIqraGridHarakat(harakat) {
       iqraState.gridHarakat = harakat;
@@ -5267,6 +4786,7 @@
       });
       renderIqraHijaiyahGrid();
     }
+    window.setIqraGridHarakat = setIqraGridHarakat;
 
     function getIqraGridDisplayInfo(letter) {
       if (iqraState.gridHarakat === 'base') {
@@ -5341,12 +4861,14 @@
       renderIqraHijaiyahGrid();
       renderIqraLetterDetail();
     }
+    window.selectIqraLetter = selectIqraLetter;
 
     function selectIqraHarakat(harakatKey) {
       iqraState.selectedHarakat = harakatKey;
       playSfx('pop');
       renderIqraLetterDetail();
     }
+    window.selectIqraHarakat = selectIqraHarakat;
 
     function renderIqraLetterDetail() {
       const panel = document.getElementById('iqra-letter-detail-panel');
@@ -5478,6 +5000,7 @@
       playSfx('pop');
       renderIqraTajwidSection();
     }
+    window.setIqraTajwidCategory = setIqraTajwidCategory;
 
     function escapeHtmlAttr(str) {
       return String(str || '')
@@ -5732,6 +5255,7 @@
       playSfx('pop');
       renderIqraQuranSection();
     }
+    window.selectIqraQuranStage = selectIqraQuranStage;
 
     function selectIqraQuranLesson(lessonIdx) {
       const stage = getActiveQuranStage();
@@ -5741,6 +5265,7 @@
       playSfx('pop');
       renderIqraQuranSection();
     }
+    window.selectIqraQuranLesson = selectIqraQuranLesson;
 
     function selectIqraQuranVariant(variantIdx) {
       const { lesson } = getActiveQuranLesson();
@@ -5750,6 +5275,7 @@
       playSfx('pop');
       renderIqraQuranPracticePanel();
     }
+    window.selectIqraQuranVariant = selectIqraQuranVariant;
 
     function setIqraQuranPracticeMode(mode) {
       iqraState.quranPracticeMode = mode;
@@ -5769,6 +5295,7 @@
       }
       renderIqraQuranPracticePanel();
     }
+    window.setIqraQuranPracticeMode = setIqraQuranPracticeMode;
 
     function renderIqraQuranSection() {
       const stageTabsEl = document.getElementById('iqra-quran-stage-tabs');
@@ -6036,24 +5563,28 @@
       iqraState.quranPickedParts.push({ id, word });
       renderIqraQuranPracticePanel();
     }
+    window.pickIqraQuranWord = pickIqraQuranWord;
 
     function removeIqraQuranPicked(idx) {
       playSfx('pop');
       iqraState.quranPickedParts.splice(idx, 1);
       renderIqraQuranPracticePanel();
     }
+    window.removeIqraQuranPicked = removeIqraQuranPicked;
 
     function markIqraQuranReadChecked(readKey) {
       iqraState.quranReadDoneMap[readKey] = true;
       playSfx('ayahDone');
       renderIqraQuranSection();
     }
+    window.markIqraQuranReadChecked = markIqraQuranReadChecked;
 
     function resetIqraQuranLesson() {
       iqraState.quranPickedParts = [];
       playSfx('pop');
       renderIqraQuranPracticePanel();
     }
+    window.resetIqraQuranLesson = resetIqraQuranLesson;
 
     function nextIqraQuranLesson() {
       const { stage, lesson, lessonIdx } = getActiveQuranLesson();
@@ -6084,6 +5615,7 @@
         switchIqraTab('kuis');
       }
     }
+    window.nextIqraQuranLesson = nextIqraQuranLesson;
 
     function renderIqraQuizArena() {
       const arena = document.getElementById('iqra-quiz-arena');
@@ -6179,6 +5711,7 @@
 
       renderIqraQuizArena();
     }
+    window.submitIqraQuizAnswer = submitIqraQuizAnswer;
 
     function nextIqraQuizQuestion() {
       ensureIqraQuizOrder();
@@ -6192,15 +5725,7 @@
       playSfx('pop');
       renderIqraQuizArena();
     }
-
-    function resetIqraQuiz() {
-      buildShuffledQuizOrder();
-      iqraState.quizSelected = null;
-      iqraState.quizScore = 0;
-      iqraState.quizAnswered = 0;
-      playSfx('pop');
-      renderIqraQuizArena();
-    }
+    window.nextIqraQuizQuestion = nextIqraQuizQuestion;
 
     // ==================== PWA & DIAGNOSTIK ====================
     const MANIFEST_JSON_TEXT = JSON.stringify({
@@ -6220,7 +5745,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v36';",
+      "const CACHE_NAME = 'hafidz-play-v80';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -6508,381 +6033,628 @@
       });
     }
 
+    const DOA_COLLECTION = [
+      {
+        id: 'doa-sapu-jagat',
+        category: 'harian',
+        badge: 'Doa Sehari-hari',
+        title: 'Doa Kebaikan Dunia & Akhirat (Sapu Jagat)',
+        surahNo: 2,
+        ayahNo: 201,
+        summary: 'Memohon kebaikan hidup di dunia, kebaikan di akhirat, serta perlindungan dari siksa neraka.'
+      },
+      {
+        id: 'doa-orang-tua',
+        category: 'harian',
+        badge: 'Doa Sehari-hari',
+        title: 'Doa Kasih Sayang untuk Kedua Orang Tua',
+        surahNo: 17,
+        ayahNo: 24,
+        summary: 'Memohonkan curahan rahmat bagi ayah dan ibu sebagaimana keduanya merawat sejak kecil.'
+      },
+      {
+        id: 'doa-ilmu',
+        category: 'nabi',
+        badge: 'Doa Nabi Muhammad SAW',
+        title: 'Doa Memohon Tambahan Ilmu yang Bermanfaat',
+        surahNo: 20,
+        ayahNo: 114,
+        summary: 'Munajat singkat agar senantiasa ditambahkan ilmu pengetahuan dan pemahaman yang berkah.'
+      },
+      {
+        id: 'doa-keteguhan-hati',
+        category: 'harian',
+        badge: 'Doa Sehari-hari',
+        title: 'Doa Keteguhan Hati di Atas Hidayah',
+        surahNo: 3,
+        ayahNo: 8,
+        summary: 'Memohon agar hati tidak dipalingkan setelah memperoleh petunjuk dan dianugerahi rahmat.'
+      },
+      {
+        id: 'doa-adam',
+        category: 'nabi',
+        badge: 'Doa Nabi Adam AS',
+        title: 'Doa Taubat & Memohon Ampunan',
+        surahNo: 7,
+        ayahNo: 23,
+        summary: 'Pengakuan kekeliruan dan permohonan ampunan serta rahmat agar tidak termasuk golongan merugi.'
+      },
+      {
+        id: 'doa-ibrahim-keluarga',
+        category: 'nabi',
+        badge: 'Doa Nabi Ibrahim AS',
+        title: 'Doa Menjaga Salat untuk Diri & Keturunan',
+        surahNo: 14,
+        ayahNo: 40,
+        summary: 'Harapan agar diri sendiri beserta anak cucu dijadikan hamba yang istikamah mendirikan salat.'
+      },
+      {
+        id: 'doa-ibrahim-pasangan',
+        category: 'harian',
+        badge: 'Doa Keluarga',
+        title: 'Doa Keluarga Penyejuk Hati (Qurrata A\'yun)',
+        surahNo: 25,
+        ayahNo: 74,
+        summary: 'Memohon pasangan dan keturunan yang menenangkan hati serta menjadi teladan kebaikan.'
+      },
+      {
+        id: 'doa-musa',
+        category: 'nabi',
+        badge: 'Doa Nabi Musa AS',
+        title: 'Doa Kelapangan Dada & Kemudahan Urusan',
+        surahNo: 20,
+        ayahNo: 25,
+        summary: 'Munajat memohon kelapangan hati dan kelancaran tugas ketika menghadapi amanah besar.'
+      },
+      {
+        id: 'doa-yunus',
+        category: 'nabi',
+        badge: 'Doa Nabi Yunus AS',
+        title: 'Doa Tasbih Saat Menghadapi Kesulitan',
+        surahNo: 21,
+        ayahNo: 87,
+        summary: 'Pengakuan keesaan Allah, penyucian diri-Nya, dan penyesalan hamba saat dilanda kesempitan.'
+      },
+      {
+        id: 'doa-zakariya',
+        category: 'nabi',
+        badge: 'Doa Nabi Zakariya AS',
+        title: 'Doa Memohon Keturunan yang Baik',
+        surahNo: 3,
+        ayahNo: 38,
+        summary: 'Permohonan tulus agar dianugerahi keturunan saleh dari sisi Allah Yang Maha Mendengar doa.'
+      },
+      {
+        id: 'doa-nuh',
+        category: 'nabi',
+        badge: 'Doa Nabi Nuh AS',
+        title: 'Doa Berlindung dari Permintaan Tanpa Ilmu',
+        surahNo: 11,
+        ayahNo: 47,
+        summary: 'Memohon perlindungan dari meminta sesuatu yang tidak diketahui hakikatnya serta memohon ampunan.'
+      },
+      {
+        id: 'doa-kelapangan-beban',
+        category: 'harian',
+        badge: 'Doa Sehari-hari',
+        title: 'Doa Keringanan Beban & Pertolongan',
+        surahNo: 2,
+        ayahNo: 286,
+        summary: 'Memohon agar tidak dibebani ujian di luar kesanggupan, dimaafkan kesalahan, dan diberi pertolongan.'
+      }
+    ];
+
+    let doaShowTranslation = true;
+
+    async function renderDoaList() {
+      const container = document.getElementById('doaListContainer');
+      if (!container) return;
+
+      const query = (document.getElementById('doaSearchInput')?.value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('doaCategorySelect')?.value || 'all';
+
+      const filtered = DOA_COLLECTION.filter(item => {
+        if (catFilter !== 'all' && item.category !== catFilter) return false;
+        if (!query) return true;
+        const meta = getSurahMeta(item.surahNo);
+        const surahName = meta ? meta.name.toLowerCase() : '';
+        return (
+          item.title.toLowerCase().includes(query) ||
+          item.badge.toLowerCase().includes(query) ||
+          item.summary.toLowerCase().includes(query) ||
+          surahName.includes(query) ||
+          `${item.surahNo}:${item.ayahNo}`.includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 border-dashed border-[#E5DAC6] p-8 text-center space-y-1.5">
+            <div class="text-sm font-black text-[#0F2342]">Doa tidak ditemukan</div>
+            <p class="text-xs font-semibold text-slate-500">Coba kata kunci atau pilih kategori doa yang lain.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const meta = getSurahMeta(item.surahNo);
+        const surahLabel = meta ? `QS. ${meta.name} (${item.surahNo}): ${item.ayahNo}` : `QS. ${item.surahNo}:${item.ayahNo}`;
+        return `
+          <article id="doa-card-${item.id}" class="bg-white rounded-3xl border border-[#E5DAC6] p-4 sm:p-6 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F3ECE0]">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-1 rounded-xl bg-[#0F2342] text-[#F3D89E] text-[11px] font-black">
+                  ${item.badge}
+                </span>
+                <span class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] border border-[#E5DAC6] text-[#8E6222] text-[11px] font-extrabold">
+                  ${surahLabel}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openQuranSurahReader(${item.surahNo}, ${item.ayahNo}); showView('quranReaderView');"
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FAF7F2] hover:bg-[#F3ECE0] text-[#0F2342] border border-[#E5DAC6] inline-flex items-center gap-1.5 transition"
+                >
+                  <i class="fa-solid fa-book-open text-[11px] text-[#9E7232]"></i>
+                  <span>Mushaf</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="doa-audio-btn-${item.id}"
+                  data-reader-audio-btn=""
+                  class="btn-3d-gold text-[#0F2342] text-xs font-black px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>Audio</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-[#0F2342]">${item.title}</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">${item.summary}</p>
+            </div>
+
+            <div id="doa-arabic-${item.id}" dir="rtl" class="font-arabic text-2xl sm:text-3xl text-[#0F2342] text-right leading-[2.2] bg-[#FAF7F2]/70 rounded-2xl px-4 py-3 border border-[#F0E7D6]">
+              <span class="text-xs font-sans text-slate-400">Memuat teks ayat...</span>
+            </div>
+
+            <p id="doa-trans-${item.id}" class="${doaShowTranslation ? '' : 'hidden'} text-xs sm:text-sm text-slate-600 font-medium leading-relaxed"></p>
+          </article>
+        `;
+      }).join('');
+
+      filtered.forEach(async (item) => {
+        const verses = await fetchSurahVerses(item.surahNo);
+        const verse = Array.isArray(verses) ? verses.find(v => Number(v.no) === Number(item.ayahNo)) : null;
+        const arEl = document.getElementById(`doa-arabic-${item.id}`);
+        const trEl = document.getElementById(`doa-trans-${item.id}`);
+        const audioBtn = document.getElementById(`doa-audio-btn-${item.id}`);
+
+        if (verse) {
+          if (arEl) {
+            arEl.innerHTML = `${verse.ar} <span class="text-[#C99648] font-bold text-xl">﴿${toArabicNumber(verse.no)}﴾</span>`;
+          }
+          if (trEl) {
+            trEl.textContent = verse.id || item.summary;
+          }
+          if (audioBtn && verse.global) {
+            audioBtn.setAttribute('data-reader-audio-btn', String(verse.global));
+            audioBtn.onclick = () => playSingleReaderAyahAudio(Number(verse.global), audioBtn);
+          }
+        } else if (arEl) {
+          arEl.innerHTML = `<span class="text-xs font-sans text-rose-600">Ayat belum tersedia offline. Buka menu Mushaf atau unduh paket 114 surah.</span>`;
+        }
+      });
+    }
+
     function initApp() {
       try {
-        const favUrl = generateLogoDataUrl(192);
-        const favLink = document.querySelector('link[rel="icon"]');
-        if (favLink && window.location.protocol !== 'https:') {
-          favLink.href = favUrl;
-        }
-      } catch (e) {}
-
-      if (isRunningStandalone()) {
-        try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-        hideInstallOptionFromCapsule();
-      } else {
         try {
-          if (localStorage.getItem(INSTALLED_FLAG_KEY) === '1') {
-            hideInstallOptionFromCapsule();
+          const favUrl = generateLogoDataUrl(192);
+          const favLink = document.querySelector('link[rel="icon"]');
+          if (favLink && window.location.protocol !== 'https:') {
+            favLink.href = favUrl;
           }
         } catch (e) {}
-        if ('getInstalledRelatedApps' in navigator) {
-          navigator.getInstalledRelatedApps().then((apps) => {
-            if (Array.isArray(apps) && apps.length > 0) {
-              try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-              hideInstallOptionFromCapsule();
-            }
-          }).catch(() => {});
-        }
-      }
 
-      window.matchMedia('(display-mode: standalone)').addEventListener('change', (evt) => {
-        if (evt.matches) {
+        if (isRunningStandalone()) {
           try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
           hideInstallOptionFromCapsule();
-        }
-      });
-
-      loadSavedProgress();
-      loadQuranBookmarks();
-      loadQuranFavorites();
-      renderSurahGrid();
-      showView('hubView');
-      loadCachedSurahsFromIdb().then(() => {
-        syncAll114SurahsOffline();
-      });
-      initQrisImageHandler();
-
-      window.addEventListener('online', () => {
-        updateOfflineBadge();
-        syncAll114SurahsOffline();
-      });
-      window.addEventListener('offline', updateOfflineBadge);
-
-      document.getElementById('hubOpenHafidzBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        playSfx('pop');
-        showView('homeView');
-      });
-      document.getElementById('hubOpenQuranReaderBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        playSfx('pop');
-        showView('quranReaderView');
-      });
-      document.getElementById('hubOpenIqraBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        playSfx('pop');
-        showView('iqraView');
-      });
-      document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        playSfx('pop');
-        showView('hubView');
-      });
-      document.getElementById('backFromQuranReaderBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        playSfx('pop');
-        if (quranReaderState.viewMode === 'surah') {
-          renderQuranReaderMenu();
         } else {
-          showView('hubView');
-        }
-      });
-
-      document.getElementById('readerBackToSurahMenuBtn').addEventListener('click', openQuranSurahMenu);
-      document.getElementById('readerContinueBookmarkBtn').addEventListener('click', () => {
-        const latest = getLatestQuranBookmark();
-        if (latest) {
-          openQuranSurahReader(latest.surahNo, latest.ayahNo);
-        }
-      });
-      document.getElementById('readerJumpBookmarkBtn').addEventListener('click', () => {
-        const mark = getSurahBookmarkAyah(quranReaderState.surahNo);
-        if (mark > 0) {
-          playSfx('pop');
-          scrollToReaderAyah(mark);
-        }
-      });
-      document.getElementById('readerMenuSearchInput').addEventListener('input', renderReaderSurahGrid);
-      document.getElementById('readerMenuFilterSelect').addEventListener('change', () => {
-        playSfx('pop');
-        renderReaderSurahGrid();
-      });
-
-      document.getElementById('readerToggleTranslationBtn').addEventListener('click', () => {
-        playSfx('pop');
-        quranReaderState.showTranslation = !quranReaderState.showTranslation;
-        if (quranReaderState.viewMode === 'surah') {
-          renderQuranReaderView(quranReaderState.surahNo, { preserveScroll: true });
-        }
-      });
-      document.getElementById('readerToggleFavoriteBtn').addEventListener('click', () => {
-        toggleQuranSurahFavorite(quranReaderState.surahNo);
-      });
-      document.getElementById('readerSurahSelect').addEventListener('change', (e) => {
-        openQuranSurahReader(Number(e.target.value));
-      });
-      const stepReaderSurah = (delta) => {
-        const nextNo = Math.min(114, Math.max(1, quranReaderState.surahNo + delta));
-        openQuranSurahReader(nextNo);
-      };
-      document.getElementById('prevReaderSurahBtn').addEventListener('click', () => stepReaderSurah(-1));
-      document.getElementById('nextReaderSurahBtn').addEventListener('click', () => stepReaderSurah(1));
-      document.getElementById('prevReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(-1));
-      document.getElementById('nextReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(1));
-
-      document.getElementById('brandHomeBtn').addEventListener('click', () => {
-        saveCurrentSessionProgressBeforeExit();
-        stopActiveAudio();
-        showView('hubView');
-      });
-      document.getElementById('backToMenuBtn').addEventListener('click', () => {
-        saveCurrentSessionProgressBeforeExit();
-        stopActiveAudio();
-        showView('homeView');
-      });
-      document.getElementById('backFromIqraBtn').addEventListener('click', () => {
-        playSfx('pop');
-        showView('hubView');
-      });
-
-      document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
-      document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
-      document.getElementById('mushafModeBadge').addEventListener('click', switchModeInsideActiveSurah);
-      document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
-      document.getElementById('filterSurahSelect').addEventListener('change', () => {
-        playSfx('pop');
-        renderSurahGrid();
-      });
-      document.getElementById('inProgressQuickBtn').addEventListener('click', () => {
-        playSfx('pop');
-        const filterSelect = document.getElementById('filterSurahSelect');
-        filterSelect.value = filterSelect.value === 'in_progress' ? 'all' : 'in_progress';
-        renderSurahGrid();
-      });
-
-      const headerMenuWrap = document.getElementById('headerMenuWrap');
-      const capsuleTube = document.getElementById('capsuleTube');
-      const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
-      const capsuleToggleIcon = document.getElementById('capsuleToggleIcon');
-      const soundLabelPill = document.getElementById('soundLabelPill');
-
-      function setCapsuleMenuOpen(isOpen) {
-        if (!capsuleTube || !headerMenuWrap) return;
-        capsuleTube.setAttribute('data-open', isOpen ? 'true' : 'false');
-        capsuleToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        headerMenuWrap.classList.toggle('capsule-open', isOpen);
-        if (capsuleToggleIcon) {
-          capsuleToggleIcon.className = isOpen
-            ? 'fa-solid fa-xmark text-lg'
-            : 'fa-solid fa-sliders text-base';
-        }
-      }
-
-      capsuleToggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const currentlyOpen = capsuleTube.getAttribute('data-open') === 'true';
-        playSfx('pop');
-        setCapsuleMenuOpen(!currentlyOpen);
-      });
-
-      document.querySelectorAll('[data-capsule-proxy]').forEach((proxyBtn) => {
-        proxyBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const targetId = proxyBtn.getAttribute('data-capsule-proxy');
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) targetEl.click();
-        });
-      });
-
-      document.addEventListener('click', (e) => {
-        if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
-          if (!headerMenuWrap.contains(e.target)) {
-            setCapsuleMenuOpen(false);
+          try {
+            if (localStorage.getItem(INSTALLED_FLAG_KEY) === '1') {
+              hideInstallOptionFromCapsule();
+            }
+          } catch (e) {}
+          if ('getInstalledRelatedApps' in navigator) {
+            navigator.getInstalledRelatedApps().then((apps) => {
+              if (Array.isArray(apps) && apps.length > 0) {
+                try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+                hideInstallOptionFromCapsule();
+              }
+            }).catch(() => {});
           }
         }
-      });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeTajwidDetailModal();
-          if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
-            setCapsuleMenuOpen(false);
-          }
-        }
-      });
-
-      const tajwidDetailModal = document.getElementById('tajwidDetailModal');
-      if (tajwidDetailModal) {
-        tajwidDetailModal.addEventListener('click', (e) => {
-          if (e.target === tajwidDetailModal) {
-            closeTajwidDetailModal();
-          }
-        });
-      }
-
-      document.getElementById('soundBtn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        state.sound = !state.sound;
-        document.getElementById('soundIcon').className = state.sound
-          ? "fa-solid fa-volume-high text-base"
-          : "fa-solid fa-volume-xmark text-base opacity-60";
-        if (soundLabelPill) {
-          soundLabelPill.textContent = state.sound ? 'Suara: Aktif' : 'Suara: Mati';
-        }
-        if (state.sound) playSfx('pop');
-      });
-
-      document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
-        e.stopPropagation();
-        playSfx('pop');
-        syncAll114SurahsOffline();
-      });
-
-      document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
-      document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
-      document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
-      document.getElementById('undoWordBtn').addEventListener('click', () => {
-        if (state.pickedWords.length > 0) {
-          removePickedWordAt(state.pickedWords.length - 1);
-        }
-      });
-      document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeAnswer);
-      document.getElementById('nextAyahBtn').addEventListener('click', () => {
-        if (state.ayahIndex + 1 >= state.verses.length) {
-          finishSurahSession();
-        } else {
-          loadSingleAyahFullMode(state.ayahIndex + 1);
-        }
-      });
-
-      document.getElementById('replaySurahBtn').addEventListener('click', () => {
-        if (!state.activeSurah) return;
-        const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
-          ? state.sessionCompletedAyahs
-          : 0;
-        startSurahGame(state.activeSurah.no, resumeIdx);
-      });
-      document.getElementById('resultHomeBtn').addEventListener('click', () => {
-        stopActiveAudio();
-        showView('homeView');
-      });
-
-      const resetModal = document.getElementById('resetModal');
-      document.getElementById('openResetBtn').addEventListener('click', () => {
-        setCapsuleMenuOpen(false);
-        resetModal.classList.remove('hidden');
-      });
-      document.getElementById('cancelResetBtn').addEventListener('click', () => {
-        resetModal.classList.add('hidden');
-      });
-      document.getElementById('confirmResetBtn').addEventListener('click', () => {
-        progressByMode = { step: {}, full: {} };
-        try {
-          localStorage.removeItem(PROGRESS_STORAGE_KEY);
-          localStorage.removeItem(STORAGE_KEY);
-          localStorage.removeItem(LEGACY_STORAGE_KEY);
-        } catch (e) {}
-        refreshHeaderStats();
-        renderSurahGrid();
-        resetModal.classList.add('hidden');
-      });
-
-      const supportModal = document.getElementById('supportModal');
-      const closeSupport = () => supportModal.classList.add('hidden');
-      document.getElementById('supportHeaderBtn').addEventListener('click', () => {
-        playSfx('pop');
-        supportModal.classList.remove('hidden');
-      });
-      document.getElementById('closeSupportTopBtn').addEventListener('click', closeSupport);
-      document.getElementById('closeSupportModalBtn').addEventListener('click', closeSupport);
-      supportModal.addEventListener('click', (e) => {
-        if (e.target === supportModal) closeSupport();
-      });
-
-      const installModal = document.getElementById('installModal');
-      const directInstallBtn = document.getElementById('directInstallModalBtn');
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        try { localStorage.removeItem(INSTALLED_FLAG_KEY); } catch (err) {}
-        showInstallOptionInCapsule();
-        directInstallBtn.classList.remove('hidden');
-      });
-
-      window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
-        try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-        directInstallBtn.classList.add('hidden');
-        hideInstallOptionFromCapsule();
-      });
-
-      document.getElementById('installAppBtn').addEventListener('click', async () => {
-        setCapsuleMenuOpen(false);
-        if (isRunningStandalone()) {
-          hideInstallOptionFromCapsule();
-          return;
-        }
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            deferredInstallPrompt = null;
+        window.matchMedia('(display-mode: standalone)').addEventListener('change', (evt) => {
+          if (evt.matches) {
             try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+            hideInstallOptionFromCapsule();
+          }
+        });
+
+        loadSavedProgress();
+        loadQuranBookmarks();
+        loadQuranFavorites();
+        renderSurahGrid();
+        showView('hubView');
+        loadCachedSurahsFromIdb().then(() => {
+          syncAll114SurahsOffline();
+        });
+        initQrisImageHandler();
+
+        window.addEventListener('online', () => {
+          updateOfflineBadge();
+          syncAll114SurahsOffline();
+        });
+        window.addEventListener('offline', updateOfflineBadge);
+
+        document.getElementById('hubOpenHafidzBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('homeView');
+        });
+        document.getElementById('hubOpenQuranReaderBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('quranReaderView');
+        });
+        document.getElementById('hubOpenIqraBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('iqraView');
+        });
+        document.getElementById('hubOpenDoaBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('doaView');
+        });
+        document.getElementById('backFromDoaBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('hubView');
+        });
+        document.getElementById('doaToggleTranslationBtn').addEventListener('click', () => {
+          playSfx('pop');
+          doaShowTranslation = !doaShowTranslation;
+          const ic = document.getElementById('doaTranslationIcon');
+          const lbl = document.getElementById('doaTranslationLabel');
+          if (ic) ic.className = doaShowTranslation ? 'fa-solid fa-language' : 'fa-solid fa-eye-slash';
+          if (lbl) lbl.textContent = doaShowTranslation ? 'Arti: Tampil' : 'Arti: Sembunyi';
+          renderDoaList();
+        });
+        document.getElementById('doaSearchInput').addEventListener('input', renderDoaList);
+        document.getElementById('doaCategorySelect').addEventListener('change', () => {
+          playSfx('pop');
+          renderDoaList();
+        });
+        document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          showView('hubView');
+        });
+        document.getElementById('backFromQuranReaderBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          playSfx('pop');
+          if (quranReaderState.viewMode === 'surah') {
+            renderQuranReaderMenu();
+          } else {
+            showView('hubView');
+          }
+        });
+
+        document.getElementById('readerBackToSurahMenuBtn').addEventListener('click', openQuranSurahMenu);
+        document.getElementById('readerContinueBookmarkBtn').addEventListener('click', () => {
+          const latest = getLatestQuranBookmark();
+          if (latest) {
+            openQuranSurahReader(latest.surahNo, latest.ayahNo);
+          }
+        });
+        document.getElementById('readerJumpBookmarkBtn').addEventListener('click', () => {
+          const mark = getSurahBookmarkAyah(quranReaderState.surahNo);
+          if (mark > 0) {
+            playSfx('pop');
+            scrollToReaderAyah(mark);
+          }
+        });
+        document.getElementById('readerMenuSearchInput').addEventListener('input', renderReaderSurahGrid);
+        document.getElementById('readerMenuFilterSelect').addEventListener('change', () => {
+          playSfx('pop');
+          renderReaderSurahGrid();
+        });
+
+        document.getElementById('readerToggleTranslationBtn').addEventListener('click', () => {
+          playSfx('pop');
+          quranReaderState.showTranslation = !quranReaderState.showTranslation;
+          if (quranReaderState.viewMode === 'surah') {
+            renderQuranReaderView(quranReaderState.surahNo, { preserveScroll: true });
+          }
+        });
+        document.getElementById('readerToggleFavoriteBtn').addEventListener('click', () => {
+          toggleQuranSurahFavorite(quranReaderState.surahNo);
+        });
+        document.getElementById('readerSurahSelect').addEventListener('change', (e) => {
+          openQuranSurahReader(Number(e.target.value));
+        });
+        const stepReaderSurah = (delta) => {
+          const nextNo = Math.min(114, Math.max(1, quranReaderState.surahNo + delta));
+          openQuranSurahReader(nextNo);
+        };
+        document.getElementById('prevReaderSurahBtn').addEventListener('click', () => stepReaderSurah(-1));
+        document.getElementById('nextReaderSurahBtn').addEventListener('click', () => stepReaderSurah(1));
+        document.getElementById('prevReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(-1));
+        document.getElementById('nextReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(1));
+
+        document.getElementById('brandHomeBtn').addEventListener('click', () => {
+          saveCurrentSessionProgressBeforeExit();
+          stopActiveAudio();
+          showView('hubView');
+        });
+        document.getElementById('backToMenuBtn').addEventListener('click', () => {
+          saveCurrentSessionProgressBeforeExit();
+          stopActiveAudio();
+          showView('homeView');
+        });
+        document.getElementById('backFromIqraBtn').addEventListener('click', () => {
+          playSfx('pop');
+          showView('hubView');
+        });
+
+        document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
+        document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
+        document.getElementById('mushafModeBadge').addEventListener('click', switchModeInsideActiveSurah);
+        document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
+        document.getElementById('filterSurahSelect').addEventListener('change', () => {
+          playSfx('pop');
+          renderSurahGrid();
+        });
+        document.getElementById('inProgressQuickBtn').addEventListener('click', () => {
+          playSfx('pop');
+          const filterSelect = document.getElementById('filterSurahSelect');
+          filterSelect.value = filterSelect.value === 'in_progress' ? 'all' : 'in_progress';
+          renderSurahGrid();
+        });
+
+        const headerMenuWrap = document.getElementById('headerMenuWrap');
+        const capsuleTube = document.getElementById('capsuleTube');
+        const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
+        const capsuleToggleIcon = document.getElementById('capsuleToggleIcon');
+        const soundLabelPill = document.getElementById('soundLabelPill');
+
+        function setCapsuleMenuOpen(isOpen) {
+          if (!capsuleTube || !headerMenuWrap) return;
+          capsuleTube.setAttribute('data-open', isOpen ? 'true' : 'false');
+          capsuleToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          headerMenuWrap.classList.toggle('capsule-open', isOpen);
+          if (capsuleToggleIcon) {
+            capsuleToggleIcon.className = isOpen
+              ? 'fa-solid fa-xmark text-lg'
+              : 'fa-solid fa-sliders text-base';
+          }
+        }
+
+        capsuleToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const currentlyOpen = capsuleTube.getAttribute('data-open') === 'true';
+          playSfx('pop');
+          setCapsuleMenuOpen(!currentlyOpen);
+        });
+
+        document.querySelectorAll('[data-capsule-proxy]').forEach((proxyBtn) => {
+          proxyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targetId = proxyBtn.getAttribute('data-capsule-proxy');
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.click();
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+            if (!headerMenuWrap.contains(e.target)) {
+              setCapsuleMenuOpen(false);
+            }
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeTajwidDetailModal();
+            if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+              setCapsuleMenuOpen(false);
+            }
+          }
+        });
+
+        const tajwidDetailModal = document.getElementById('tajwidDetailModal');
+        if (tajwidDetailModal) {
+          tajwidDetailModal.addEventListener('click', (e) => {
+            if (e.target === tajwidDetailModal) {
+              closeTajwidDetailModal();
+            }
+          });
+        }
+
+        document.getElementById('soundBtn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.sound = !state.sound;
+          document.getElementById('soundIcon').className = state.sound
+            ? "fa-solid fa-volume-high text-base"
+            : "fa-solid fa-volume-xmark text-base opacity-60";
+          if (soundLabelPill) {
+            soundLabelPill.textContent = state.sound ? 'Suara: Aktif' : 'Suara: Mati';
+          }
+          if (state.sound) playSfx('pop');
+        });
+
+        document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('pop');
+          syncAll114SurahsOffline();
+        });
+
+        document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
+        document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
+        document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
+        document.getElementById('undoWordBtn').addEventListener('click', () => {
+          if (state.pickedWords.length > 0) {
+            removePickedWordAt(state.pickedWords.length - 1);
+          }
+        });
+        document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeAnswer);
+        document.getElementById('nextAyahBtn').addEventListener('click', () => {
+          if (state.ayahIndex + 1 >= state.verses.length) {
+            finishSurahSession();
+          } else {
+            loadSingleAyahFullMode(state.ayahIndex + 1);
+          }
+        });
+
+        document.getElementById('replaySurahBtn').addEventListener('click', () => {
+          if (!state.activeSurah) return;
+          const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
+            ? state.sessionCompletedAyahs
+            : 0;
+          startSurahGame(state.activeSurah.no, resumeIdx);
+        });
+        document.getElementById('resultHomeBtn').addEventListener('click', () => {
+          stopActiveAudio();
+          showView('homeView');
+        });
+
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('openResetBtn').addEventListener('click', () => {
+          setCapsuleMenuOpen(false);
+          resetModal.classList.remove('hidden');
+        });
+        document.getElementById('cancelResetBtn').addEventListener('click', () => {
+          resetModal.classList.add('hidden');
+        });
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          progressByMode = { step: {}, full: {} };
+          try {
+            localStorage.removeItem(PROGRESS_STORAGE_KEY);
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(LEGACY_STORAGE_KEY);
+          } catch (e) {}
+          refreshHeaderStats();
+          renderSurahGrid();
+          resetModal.classList.add('hidden');
+        });
+
+        const supportModal = document.getElementById('supportModal');
+        const closeSupport = () => supportModal.classList.add('hidden');
+        document.getElementById('supportHeaderBtn').addEventListener('click', () => {
+          playSfx('pop');
+          supportModal.classList.remove('hidden');
+        });
+        document.getElementById('closeSupportTopBtn').addEventListener('click', closeSupport);
+        document.getElementById('closeSupportModalBtn').addEventListener('click', closeSupport);
+        supportModal.addEventListener('click', (e) => {
+          if (e.target === supportModal) closeSupport();
+        });
+
+        const installModal = document.getElementById('installModal');
+        const directInstallBtn = document.getElementById('directInstallModalBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          try { localStorage.removeItem(INSTALLED_FLAG_KEY); } catch (err) {}
+          showInstallOptionInCapsule();
+          directInstallBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+          directInstallBtn.classList.add('hidden');
+          hideInstallOptionFromCapsule();
+        });
+
+        document.getElementById('installAppBtn').addEventListener('click', async () => {
+          setCapsuleMenuOpen(false);
+          if (isRunningStandalone()) {
             hideInstallOptionFromCapsule();
             return;
           }
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              deferredInstallPrompt = null;
+              try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+              hideInstallOptionFromCapsule();
+              return;
+            }
+          }
+          installModal.classList.remove('hidden');
+          runPwaDiagnostics();
+        });
+
+        directInstallBtn.addEventListener('click', async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          directInstallBtn.classList.add('hidden');
+          installModal.classList.add('hidden');
+          if (choice && choice.outcome === 'accepted') {
+            try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+            hideInstallOptionFromCapsule();
+          }
+        });
+
+        document.getElementById('recheckPwaBtn').addEventListener('click', runPwaDiagnostics);
+        document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+          installModal.classList.add('hidden');
+        });
+        installModal.addEventListener('click', (e) => {
+          if (e.target === installModal) installModal.classList.add('hidden');
+        });
+
+        document.getElementById('dlManifestBtn').addEventListener('click', () => {
+          downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
+        });
+        document.getElementById('dlSwBtn').addEventListener('click', () => {
+          downloadTextFile('sw.js', SW_JS_TEXT, 'application/javascript');
+        });
+        document.getElementById('dlIcon192Btn').addEventListener('click', () => {
+          downloadLogoPng(192, 'icon-192.png');
+        });
+        document.getElementById('dlIcon512Btn').addEventListener('click', () => {
+          downloadLogoPng(512, 'icon-512.png');
+        });
+
+        const copyManifestBtn = document.getElementById('copyManifestBtn');
+        copyManifestBtn.addEventListener('click', () => {
+          copyHelperText(MANIFEST_JSON_TEXT, copyManifestBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin manifest`);
+        });
+        const copySwBtn = document.getElementById('copySwBtn');
+        copySwBtn.addEventListener('click', () => {
+          copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin sw.js`);
+        });
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
         }
-        installModal.classList.remove('hidden');
-        runPwaDiagnostics();
-      });
-
-      directInstallBtn.addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        directInstallBtn.classList.add('hidden');
-        installModal.classList.add('hidden');
-        if (choice && choice.outcome === 'accepted') {
-          try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-          hideInstallOptionFromCapsule();
-        }
-      });
-
-      document.getElementById('recheckPwaBtn').addEventListener('click', runPwaDiagnostics);
-      document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
-        installModal.classList.add('hidden');
-      });
-      installModal.addEventListener('click', (e) => {
-        if (e.target === installModal) installModal.classList.add('hidden');
-      });
-
-      document.getElementById('dlManifestBtn').addEventListener('click', () => {
-        downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
-      });
-      document.getElementById('dlSwBtn').addEventListener('click', () => {
-        downloadTextFile('sw.js', SW_JS_TEXT, 'application/javascript');
-      });
-      document.getElementById('dlIcon192Btn').addEventListener('click', () => {
-        downloadLogoPng(192, 'icon-192.png');
-      });
-      document.getElementById('dlIcon512Btn').addEventListener('click', () => {
-        downloadLogoPng(512, 'icon-512.png');
-      });
-
-      const copyManifestBtn = document.getElementById('copyManifestBtn');
-      copyManifestBtn.addEventListener('click', () => {
-        copyHelperText(MANIFEST_JSON_TEXT, copyManifestBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin manifest`);
-      });
-      const copySwBtn = document.getElementById('copySwBtn');
-      copySwBtn.addEventListener('click', () => {
-        copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin sw.js`);
-      });
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      } catch (err) {
+        console.error('Hafidz Play init error:', err);
       }
     }
 
