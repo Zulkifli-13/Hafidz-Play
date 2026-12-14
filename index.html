@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Hafidz Play — Susun Urutan Kata Ayat</title>
+  <title>Hafidz Play — Iqra, Baca Qur'an, Hafalan & Doa</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -404,7 +404,7 @@
         </div>
         <div class="min-w-0">
           <span class="font-black text-sm sm:text-lg tracking-tight text-white block truncate">HAFIDZ PLAY</span>
-          <span class="hidden sm:block text-[10px] font-semibold tracking-wider uppercase text-[#E2B96E]/90">Your Path • Qur'an &amp; Iqra</span>
+          <span class="hidden sm:block text-[10px] font-semibold tracking-wider uppercase text-[#E2B96E]/90">Your Path • Qur'an, Iqra &amp; Doa</span>
         </div>
       </button>
 
@@ -472,9 +472,8 @@
   <!-- MAIN CONTENT -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
 
-    <!-- ==================== VIEW 0: HALAMAN UTAMA (HUB HAFIDZ & IQRA) ==================== -->
+    <!-- ==================== VIEW 0: HALAMAN UTAMA (HUB) ==================== -->
     <section id="hubView" class="space-y-5 animate-pop">
-      <!-- Salam & Ringkasan Halaman Utama -->
       <div class="rounded-3xl bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] p-5 sm:p-7 text-white shadow-md border border-[#D4A359]/40 relative overflow-hidden">
         <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full border border-[#D4A359]/20"></div>
         <div class="pointer-events-none absolute -right-4 -top-4 w-28 h-28 rounded-full border border-[#D4A359]/15"></div>
@@ -485,11 +484,11 @@
           Ahlan wa Sahlan! Pilih Jalur Belajarmu
         </h1>
         <p class="text-xs sm:text-sm font-medium text-slate-200 mt-1.5 leading-relaxed max-w-2xl">
-          Mulai dari dasar huruf hijaiyah &amp; tajwid di <strong class="text-[#F3D89E]">Iqra</strong>, baca mushaf per surah di <strong class="text-[#F3D89E]">Baca Qur'an</strong>, atau latih hafalan kata demi kata di <strong class="text-[#F3D89E]">Hafidz</strong>.
+          Mulai dari dasar huruf hijaiyah &amp; tajwid di <strong class="text-[#F3D89E]">Iqra</strong>, baca mushaf per surah di <strong class="text-[#F3D89E]">Baca Qur'an</strong>, latih hafalan kata demi kata di <strong class="text-[#F3D89E]">Hafidz</strong>, atau amalkan <strong class="text-[#F3D89E]">Doa Pilihan</strong> dari Al-Qur'an.
         </p>
       </div>
 
-      <!-- 3 Kartu Modul Utama: Iqra, Baca Qur'an Utuh & Hafidz -->
+      <!-- 4 Kartu Modul Utama -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <!-- Kartu 1: Iqra & Tajwid -->
         <button id="hubOpenIqraBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border-2 border-[#E5DAC6] hover:border-[#D4A359] shadow-[0_6px_0_#DDD0B8,0_10px_22px_rgba(15,35,66,0.06)] hover:shadow-[0_7px_0_#C99648,0_14px_26px_rgba(15,35,66,0.10)] transition-all flex flex-col justify-between gap-5">
@@ -572,23 +571,20 @@
           </div>
         </button>
 
-        <!-- Kartu 4: Doa Pilihan -->
+        <!-- Kartu 4: Doa Pilihan Al-Qur'an -->
         <button id="hubOpenDoaBtn" type="button" class="group text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border-2 border-[#E5DAC6] hover:border-[#D4A359] shadow-[0_6px_0_#DDD0B8,0_10px_22px_rgba(15,35,66,0.06)] hover:shadow-[0_7px_0_#C99648,0_14px_26px_rgba(15,35,66,0.10)] transition-all flex flex-col justify-between gap-5">
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3">
-              <div class="w-14 h-14 rounded-2xl bg-[#FAF7F2] text-[#8E6222] border-2 border-[#D4A359] flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition">
-                <i class="fa-solid fa-hands-praying"></i>
+              <div class="w-14 h-14 rounded-2xl bg-[#FAF7F2] text-[#0F2342] border-2 border-[#D4A359] flex items-center justify-center text-2xl shadow-sm group-hover:scale-105 transition">
+                <i class="fa-solid fa-hands-praying text-[#8E6222]"></i>
               </div>
-              <span class="px-3 py-1 rounded-full bg-[#0F2342] text-[#F3D89E] text-[11px] font-black">
-                12 Doa
-              </span>
             </div>
 
             <div>
               <div class="text-[11px] font-black uppercase tracking-wider text-[#9E7232]">Modul 4 • Munajat Qur'ani</div>
               <h2 class="text-xl sm:text-2xl font-black text-[#0F2342] mt-0.5">Doa Pilihan</h2>
               <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1.5 leading-relaxed">
-                Kumpulan doa sehari-hari dan munajat para nabi dalam Al-Qur'an lengkap dengan rujukan ayat, audio bacaan, dan intisari makna.
+                Kumpulan doa sehari-hari &amp; munajat para nabi dalam Al-Qur'an lengkap dengan arti, rujukan ayat, dan audio bacaan.
               </p>
             </div>
           </div>
@@ -615,7 +611,6 @@
         </span>
       </div>
 
-      <!-- Hero Banner -->
       <div class="rounded-3xl bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] p-5 sm:p-7 text-white shadow-md border border-[#D4A359]/40 relative overflow-hidden">
         <div class="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full border border-[#D4A359]/20"></div>
         <div class="pointer-events-none absolute -right-4 -top-4 w-28 h-28 rounded-full border border-[#D4A359]/15"></div>
@@ -630,7 +625,6 @@
         </p>
       </div>
 
-      <!-- Pilihan Mode Hafalan -->
       <div class="bg-white rounded-3xl p-4 border border-[#E5DAC6] shadow-[0_6px_20px_rgba(15,35,66,0.04)] space-y-2.5">
         <div class="text-xs font-black uppercase tracking-wider text-[#0F2342] flex items-center gap-1.5">
           <i class="fa-solid fa-compass text-[#C99648]"></i> Pilih Mode Hafalan:
@@ -654,7 +648,6 @@
         </div>
       </div>
 
-      <!-- Search & Filter -->
       <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-[0_6px_20px_rgba(15,35,66,0.04)] space-y-2.5">
         <div class="relative w-full">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs sm:text-sm"></i>
@@ -729,7 +722,6 @@
         </div>
       </div>
 
-      <!-- 114 Surah Grid -->
       <div id="surahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"></div>
     </section>
 
@@ -1078,7 +1070,136 @@
       <div id="tajwidDetailModalCard" class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-emerald-200 shadow-2xl space-y-4 animate-pop my-auto max-h-[88vh] overflow-y-auto"></div>
     </div>
 
-    <!-- ==================== VIEW 7: DOA PILIHAN & MUNAJAT PARA NABI ==================== -->
+    <!-- ==================== VIEW 6: BACA AL-QUR'AN UTUH (114 SURAH) ==================== -->
+    <section id="quranReaderView" class="hidden space-y-4 sm:space-y-5 animate-pop">
+      <div class="bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] text-white rounded-3xl p-4 sm:p-6 border border-[#D4A359]/45 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <button id="backFromQuranReaderBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left text-[#0F2342]"></i>
+            <span id="quranReaderBackLabel">Halaman Utama</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="readerJumpBookmarkBtn" type="button" class="hidden px-3 py-2 rounded-2xl text-xs font-extrabold bg-[#E2B96E] hover:bg-[#DFB66B] text-[#0F2342] inline-flex items-center gap-1.5 transition shadow-2xs">
+              <i class="fa-solid fa-bookmark"></i>
+              <span id="readerJumpBookmarkLabel">Ke Ayat Terakhir</span>
+            </button>
+
+            <button id="readerToggleTranslationBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition">
+              <i id="readerTranslationIcon" class="fa-solid fa-language"></i>
+              <span id="readerTranslationLabel">Arti: Tampil</span>
+            </button>
+
+            <button id="readerToggleFavoriteBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition" title="Tandai Surah sebagai Favorit">
+              <i id="readerFavoriteIcon" class="fa-regular fa-heart"></i>
+              <span id="readerFavoriteLabel">Favorit</span>
+            </button>
+
+            <select id="readerSurahSelect" aria-label="Pilih Surah untuk Dibaca" class="h-9 max-w-[190px] sm:max-w-[230px] px-3 rounded-2xl bg-[#09162B]/80 border border-[#D4A359]/50 text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <div>
+            <span id="readerSurahMetaBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D4A359]/35 text-[10px] font-black uppercase tracking-wider text-[#E2B96E]">
+              QS. 1 • Makkiyah • 7 Ayat
+            </span>
+            <h2 id="readerSurahTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
+              Al-Fatihah
+            </h2>
+            <p id="readerBookmarkInfoBar" class="hidden text-xs font-bold text-[#F3D89E] mt-1">
+              <i class="fa-solid fa-bookmark mr-1"></i> Penanda terakhir: Ayat ke-1
+            </p>
+          </div>
+
+          <div id="readerSurahArabicTitle" dir="rtl" class="font-arabic-title text-2xl sm:text-3xl font-bold text-[#F3D89E]">
+            سُورَةُ الفاتحة
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU PILIH SURAH BACA QUR'AN -->
+      <div id="readerSurahMenuPanel" class="space-y-4">
+        <div id="readerLastBookmarkBanner" class="hidden bg-white rounded-3xl p-4 border-2 border-[#D4A359] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-[#0F2342] text-[#E2B96E] flex items-center justify-center text-base shrink-0">
+              <i class="fa-solid fa-bookmark"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-black uppercase tracking-wider text-[#9E7232]">Penanda Bacaan Terakhir</div>
+              <div id="readerLastBookmarkText" class="text-xs sm:text-sm font-black text-[#0F2342] truncate">
+                QS. Al-Fatihah • Ayat ke-1
+              </div>
+            </div>
+          </div>
+          <button id="readerContinueBookmarkBtn" type="button" class="btn-3d-gold text-[#0F2342] text-xs font-black px-4 py-2.5 rounded-2xl inline-flex items-center justify-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-play text-[11px]"></i>
+            <span>Lanjut Baca</span>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs"></i>
+            <input id="readerMenuSearchInput" type="text" placeholder="Cari surah untuk dibaca (misal: Al-Baqarah, Yasin, Al-Mulk, 67)..." class="w-full h-10 pl-9 pr-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342]" />
+          </div>
+          <div class="relative sm:w-48">
+            <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
+            <select id="readerMenuFilterSelect" aria-label="Filter Surah Bacaan" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer">
+              <option value="all" selected>Semua Surah (114)</option>
+              <option value="favorite">Surah Favorit</option>
+              <option value="bookmarked">Ada Penanda Ayat</option>
+              <option value="short">Surah Pendek (≤ 15 Ayat)</option>
+              <option value="makkiyah">Makkiyah</option>
+              <option value="madaniyah">Madaniyah</option>
+            </select>
+            <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px] pointer-events-none"></i>
+          </div>
+        </div>
+
+        <div id="readerSurahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-3.5"></div>
+      </div>
+
+      <!-- PANEL ISI BACAAN SURAH -->
+      <div id="readerActiveSurahPanel" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl p-3.5 border border-[#E5DAC6] shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
+          <button id="readerBackToSurahMenuBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-list text-[#C99648]"></i>
+            <span>Pilih Surah Lain</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button id="prevReaderSurahBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-chevron-left text-[11px]"></i>
+              <span>Prev</span>
+            </button>
+            <button id="nextReaderSurahBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+              <span>Next</span>
+              <i class="fa-solid fa-chevron-right text-[11px]"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="readerBasmalahCard" class="bg-white rounded-3xl border border-[#E5DAC6] py-3 px-4 text-center font-arabic-title text-2xl sm:text-3xl text-[#0F2342] shadow-2xs">
+          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+        </div>
+
+        <div id="readerVersesContainer" class="space-y-3"></div>
+
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <button id="prevReaderSurahBottomBtn" type="button" class="btn-3d-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Surah Sebelumnya</span>
+          </button>
+          <button id="nextReaderSurahBottomBtn" type="button" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-[#0F2342] inline-flex items-center gap-1.5">
+            <span>Surah Berikutnya</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: DOA PILIHAN AL-QUR'AN ==================== -->
     <section id="doaView" class="hidden space-y-4 sm:space-y-5 animate-pop">
       <div class="bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] text-white rounded-3xl p-4 sm:p-6 border border-[#D4A359]/45 shadow-md space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -1096,16 +1217,16 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <div>
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D4A359]/35 text-[10px] font-black uppercase tracking-wider text-[#E2B96E]">
-              MUNAJAT HARIAN &amp; PARA NABI • AL-QUR'AN
+              MUNAJAT QUR'ANI • HARIAN &amp; PARA NABI
             </span>
             <h2 class="text-xl sm:text-2xl font-black text-white mt-1">
-              Doa Pilihan dalam Al-Qur'an
+              Doa-Doa Pilihan dalam Al-Qur'an
             </h2>
             <p class="text-xs sm:text-sm text-slate-200 mt-1">
-              Baca, dengarkan audio ayat, dan buka langsung pada mushaf bacaan.
+              Baca, dengarkan murottal ayat, atau buka langsung pada mushaf surahnya.
             </p>
           </div>
-          <div dir="rtl" class="font-arabic-title text-2xl sm:text-3xl font-bold text-[#F3D89E]">
+          <div dir="rtl" class="font-arabic-title text-2xl sm:text-3xl font-bold text-[#F3D89E] shrink-0">
             رَبَّنَا آتِنَا
           </div>
         </div>
@@ -1114,21 +1235,22 @@
       <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div class="relative flex-1">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs"></i>
-          <input id="doaSearchInput" type="text" placeholder="Cari tema doa, nama nabi, atau surah (misal: sapu jagat, Ibrahim, Yunus, orang tua)..." class="w-full h-10 pl-9 pr-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342]" />
+          <input id="doaSearchInput" type="text" placeholder="Cari doa (misal: sapu jagat, orang tua, Ibrahim, Yunus, ilmu)..." class="w-full h-10 pl-9 pr-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342]" />
         </div>
-        <div class="relative sm:w-52">
+        <div class="relative sm:w-56">
           <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
           <select id="doaCategorySelect" aria-label="Filter Kategori Doa" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer">
-            <option value="all" selected>Semua Doa (12)</option>
-            <option value="harian">Doa Sehari-hari</option>
-            <option value="nabi">Doa Para Nabi</option>
+            <option value="all" selected>Semua Doa</option>
+            <option value="harian">Doa Sehari-hari &amp; Rabbana</option>
+            <option value="nabi">Doa Para Nabi &amp; Rasul</option>
           </select>
           <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px] pointer-events-none"></i>
         </div>
       </div>
 
-      <div id="doaListContainer" class="space-y-3.5"></div>
+      <div id="doaListContainer" class="space-y-3"></div>
     </section>
+
   </main>
 
   <!-- MODAL KONFIRMASI RESET -->
@@ -1260,138 +1382,6 @@
     </div>
   </div>
 
-  <!-- ==================== VIEW 6: BACA AL-QUR'AN UTUH (114 SURAH) ==================== -->
-  <section id="quranReaderView" class="hidden space-y-4 sm:space-y-5 animate-pop">
-    <div class="bg-gradient-to-br from-[#0F2342] via-[#152E54] to-[#1D3E6E] text-white rounded-3xl p-4 sm:p-6 border border-[#D4A359]/45 shadow-md space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <button id="backFromQuranReaderBtn" type="button" class="btn-3d-white px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left text-[#0F2342]"></i>
-          <span id="quranReaderBackLabel">Halaman Utama</span>
-        </button>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="readerJumpBookmarkBtn" type="button" class="hidden px-3 py-2 rounded-2xl text-xs font-extrabold bg-[#E2B96E] hover:bg-[#DFB66B] text-[#0F2342] inline-flex items-center gap-1.5 transition shadow-2xs">
-            <i class="fa-solid fa-bookmark"></i>
-            <span id="readerJumpBookmarkLabel">Ke Ayat Terakhir</span>
-          </button>
-
-          <button id="readerToggleTranslationBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition">
-            <i id="readerTranslationIcon" class="fa-solid fa-language"></i>
-            <span id="readerTranslationLabel">Arti: Tampil</span>
-          </button>
-
-          <button id="readerToggleFavoriteBtn" type="button" class="px-3 py-2 rounded-2xl text-xs font-extrabold bg-white/10 hover:bg-white/15 border border-[#D4A359]/40 text-[#F3D89E] inline-flex items-center gap-1.5 transition" title="Tandai Surah sebagai Favorit">
-            <i id="readerFavoriteIcon" class="fa-regular fa-heart"></i>
-            <span id="readerFavoriteLabel">Favorit</span>
-          </button>
-
-          <select id="readerSurahSelect" aria-label="Pilih Surah untuk Dibaca" class="h-9 max-w-[190px] sm:max-w-[230px] px-3 rounded-2xl bg-[#09162B]/80 border border-[#D4A359]/50 text-xs font-extrabold text-white focus:outline-none cursor-pointer truncate"></select>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <div>
-          <span id="readerSurahMetaBadge" class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-[#D4A359]/35 text-[10px] font-black uppercase tracking-wider text-[#E2B96E]">
-            QS. 1 • Makkiyah • 7 Ayat
-          </span>
-          <h2 id="readerSurahTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
-            Al-Fatihah
-          </h2>
-          <p id="readerBookmarkInfoBar" class="hidden text-xs font-bold text-[#F3D89E] mt-1">
-            <i class="fa-solid fa-bookmark mr-1"></i> Penanda terakhir: Ayat ke-1
-          </p>
-        </div>
-
-        <div id="readerSurahArabicTitle" dir="rtl" class="font-arabic-title text-2xl sm:text-3xl font-bold text-[#F3D89E]">
-          سُورَةُ الفاتحة
-        </div>
-      </div>
-    </div>
-
-    <!-- MENU PILIH SURAH BACA QUR'AN (TAMPIL DULU SEPERTI HAFIDZ) -->
-    <div id="readerSurahMenuPanel" class="space-y-4">
-      <div id="readerLastBookmarkBanner" class="hidden bg-white rounded-3xl p-4 border-2 border-[#D4A359] shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-11 h-11 rounded-2xl bg-[#0F2342] text-[#E2B96E] flex items-center justify-center text-base shrink-0">
-            <i class="fa-solid fa-bookmark"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="text-[10px] font-black uppercase tracking-wider text-[#9E7232]">Penanda Bacaan Terakhir</div>
-            <div id="readerLastBookmarkText" class="text-xs sm:text-sm font-black text-[#0F2342] truncate">
-              QS. Al-Fatihah • Ayat ke-1
-            </div>
-          </div>
-        </div>
-        <button id="readerContinueBookmarkBtn" type="button" class="btn-3d-gold text-[#0F2342] text-xs font-black px-4 py-2.5 rounded-2xl inline-flex items-center justify-center gap-1.5 shrink-0">
-          <i class="fa-solid fa-play text-[11px]"></i>
-          <span>Lanjut Baca</span>
-        </button>
-      </div>
-
-      <div class="bg-white rounded-3xl p-3.5 sm:p-4 border border-[#E5DAC6] shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9E7232] text-xs"></i>
-          <input id="readerMenuSearchInput" type="text" placeholder="Cari surah untuk dibaca (misal: Al-Baqarah, Yasin, Al-Mulk, 67)..." class="w-full h-10 pl-9 pr-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-bold text-[#0F2342] placeholder:text-slate-400 focus:outline-none focus:border-[#0F2342]" />
-        </div>
-        <div class="relative sm:w-48">
-          <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F2342] text-xs pointer-events-none"></i>
-          <select id="readerMenuFilterSelect" aria-label="Filter Surah Bacaan" class="w-full h-10 appearance-none pl-9 pr-8 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC6] text-xs sm:text-sm font-extrabold text-[#0F2342] focus:outline-none focus:border-[#0F2342] cursor-pointer">
-            <option value="all" selected>Semua Surah (114)</option>
-            <option value="favorite">Surah Favorit</option>
-            <option value="bookmarked">Ada Penanda Ayat</option>
-            <option value="short">Surah Pendek (≤ 15 Ayat)</option>
-            <option value="makkiyah">Makkiyah</option>
-            <option value="madaniyah">Madaniyah</option>
-          </select>
-          <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-[11px] pointer-events-none"></i>
-        </div>
-      </div>
-
-      <div id="readerSurahGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-3.5"></div>
-    </div>
-
-    <!-- PANEL ISI BACAAN SURAH (MUNCUL SETELAH SURAH DIPILIH) -->
-    <div id="readerActiveSurahPanel" class="hidden space-y-4">
-      <div class="bg-white rounded-3xl p-3.5 border border-[#E5DAC6] shadow-2xs flex flex-wrap items-center justify-between gap-2.5">
-        <button id="readerBackToSurahMenuBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-list text-[#C99648]"></i>
-          <span>Pilih Surah Lain</span>
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button id="prevReaderSurahBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
-            <i class="fa-solid fa-chevron-left text-[11px]"></i>
-            <span>Prev</span>
-          </button>
-          <button id="nextReaderSurahBtn" type="button" class="btn-3d-white h-10 px-3.5 rounded-2xl text-xs font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
-            <span>Next</span>
-            <i class="fa-solid fa-chevron-right text-[11px]"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Basmalah Surah -->
-      <div id="readerBasmalahCard" class="bg-white rounded-3xl border border-[#E5DAC6] py-3 px-4 text-center font-arabic-title text-2xl sm:text-3xl text-[#0F2342] shadow-2xs">
-        بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-      </div>
-
-      <!-- Daftar Ayat Surah -->
-      <div id="readerVersesContainer" class="space-y-3"></div>
-
-      <!-- Navigasi bawah surah -->
-      <div class="flex items-center justify-between gap-3 pt-1">
-        <button id="prevReaderSurahBottomBtn" type="button" class="btn-3d-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-[#0F2342] inline-flex items-center gap-1.5">
-          <i class="fa-solid fa-arrow-left"></i>
-          <span>Surah Sebelumnya</span>
-        </button>
-        <button id="nextReaderSurahBottomBtn" type="button" class="btn-3d-gold px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black text-[#0F2342] inline-flex items-center gap-1.5">
-          <span>Surah Berikutnya</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </div>
-    </div>
-  </section>
-
   <!-- MODAL SUPPORT DEVELOPER -->
   <div id="supportModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative bg-white rounded-3xl shadow-2xl border-2 border-emerald-200 max-w-sm w-full overflow-hidden animate-pop my-auto">
@@ -1465,7 +1455,7 @@
   <!-- FOOTER -->
   <footer class="py-5 px-4 text-center">
     <div class="text-xs font-bold text-slate-400">
-      Hafidz Play • Iqra, Baca Qur'an &amp; Hafalan 114 Surah
+      Hafidz Play • Iqra, Baca Qur'an, Hafalan 114 Surah &amp; Doa Pilihan
     </div>
   </footer>
 
@@ -2326,6 +2316,19 @@
         hubHafidzStatus.textContent = `${modeFullCompleted}/114 selesai`;
       }
 
+      const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
+      const counterEl = document.getElementById('completedSurahCounter');
+      if (counterEl) {
+        counterEl.innerHTML = `<i class="fa-solid fa-star text-[#C99648] text-xs shrink-0"></i><span class="truncate">${modeFullCompleted}/114 Selesai • ${modeLabel}</span>`;
+      }
+
+      const optInProg = document.getElementById('optInProgress');
+      const optComp = document.getElementById('optCompleted');
+      const optUncomp = document.getElementById('optUncompleted');
+      if (optInProg) optInProg.textContent = `Sedang Dihafal (${modeInProgress})`;
+      if (optComp) optComp.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
+      if (optUncomp) optUncomp.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
+
       const lastReadMeta = getSurahMeta(quranReaderState.surahNo) || ALL_SURAHS[0];
       const hubLastReadStatus = document.getElementById('hubLastReadStatus');
       const latestBookmark = getLatestQuranBookmark();
@@ -2336,19 +2339,6 @@
           hubLastReadStatus.textContent = `Terakhir QS. ${lastReadMeta.name} \u2022 Ayat 1`;
         }
       }
-
-      const counterEl = document.getElementById('completedSurahCounter');
-      if (counterEl) {
-        const modeLabel = state.playMode === 'step' ? 'Mode 1' : 'Mode 2';
-        counterEl.innerHTML = `<i class="fa-solid fa-star text-[#C99648] text-xs shrink-0"></i><span class="truncate">${modeFullCompleted}/114 Selesai • ${modeLabel}</span>`;
-      }
-
-      const optInProgress = document.getElementById('optInProgress');
-      const optCompleted = document.getElementById('optCompleted');
-      const optUncompleted = document.getElementById('optUncompleted');
-      if (optInProgress) optInProgress.textContent = `Sedang Dihafal (${modeInProgress})`;
-      if (optCompleted) optCompleted.textContent = `Sudah Selesai ★ (${modeFullCompleted})`;
-      if (optUncompleted) optUncompleted.textContent = `Belum Selesai (${114 - modeFullCompleted})`;
 
       const quickBtn = document.getElementById('inProgressQuickBtn');
       const quickLabel = document.getElementById('inProgressQuickLabel');
@@ -2382,14 +2372,10 @@
     }
 
     function renderSurahGrid() {
-      const searchEl = document.getElementById('searchSurahInput');
-      const filterEl = document.getElementById('filterSurahSelect');
-      const grid = document.getElementById('surahGrid');
-      if (!grid) return;
-
-      const queryRaw = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const queryRaw = document.getElementById('searchSurahInput').value.trim().toLowerCase();
       const queryNorm = queryRaw.replace(/['’`\-\s]/g, '');
-      const filterVal = (filterEl ? filterEl.value : 'all') || 'all';
+      const filterVal = document.getElementById('filterSurahSelect').value || 'all';
+      const grid = document.getElementById('surahGrid');
       grid.innerHTML = '';
 
       refreshHeaderStats();
@@ -3593,6 +3579,217 @@
       showView('resultView');
     }
 
+    // ==================== MODUL DOA PILIHAN AL-QUR'AN (60 DOA) ====================
+    const DOA_COLLECTION = [
+      // 30 DOA SEHARI-HARI & RABBANA
+      { id: 'd1', category: 'harian', title: 'Doa Sapu Jagat (Kebaikan Dunia & Akhirat)', ref: 'QS. Al-Baqarah (2): 201', surahNo: 2, ayahNo: 201, context: 'Memohon kebaikan di dunia, kebaikan di akhirat, serta perlindungan dari siksa neraka.' },
+      { id: 'd2', category: 'harian', title: 'Doa Memohon Kesabaran & Keteguhan Langkah', ref: 'QS. Al-Baqarah (2): 250', surahNo: 2, ayahNo: 250, context: 'Memohon curahan kesabaran, keteguhan pendirian, dan pertolongan menghadapi ujian.' },
+      { id: 'd3', category: 'harian', title: 'Doa Kelapangan Beban & Ampunan', ref: 'QS. Al-Baqarah (2): 286', surahNo: 2, ayahNo: 286, context: 'Memohon agar tidak dibebani di luar kesanggupan serta diberi ampunan dan rahmat.' },
+      { id: 'd4', category: 'harian', title: 'Doa Ketetapan Hati di Atas Hidayah', ref: 'QS. Ali \'Imran (3): 8', surahNo: 3, ayahNo: 8, context: 'Memohon agar hati tidak condong kepada kesesatan setelah mendapat petunjuk.' },
+      { id: 'd5', category: 'harian', title: 'Doa Ampunan Dosa & Perlindungan Neraka', ref: 'QS. Ali \'Imran (3): 16', surahNo: 3, ayahNo: 16, context: 'Munajat orang-orang bertakwa memohon ampunan dosa dan penjagaan dari api neraka.' },
+      { id: 'd6', category: 'harian', title: 'Doa Meneguhkan Iman & Mengikuti Rasul', ref: 'QS. Ali \'Imran (3): 53', surahNo: 3, ayahNo: 53, context: 'Memohon dicatat bersama golongan orang-orang yang menjadi saksi kebenaran.' },
+      { id: 'd7', category: 'harian', title: 'Doa Mohon Ampunan atas Kelalaian & Keteguhan', ref: 'QS. Ali \'Imran (3): 147', surahNo: 3, ayahNo: 147, context: 'Memohon ampunan atas sikap melampaui batas dan diteguhkan pendirian.' },
+      { id: 'd8', category: 'harian', title: 'Doa Perenungan Ciptaan Langit & Bumi', ref: 'QS. Ali \'Imran (3): 191', surahNo: 3, ayahNo: 191, context: 'Doa ulul albab saat bertafakur mengingat Allah dalam setiap keadaan.' },
+      { id: 'd9', category: 'harian', title: 'Doa Dijauhkan dari Kehinaan Hari Kiamat', ref: 'QS. Ali \'Imran (3): 194', surahNo: 3, ayahNo: 194, context: 'Memohon karunia janji Allah dan tidak dihinakan pada hari kebangkitan.' },
+      { id: 'd10', category: 'harian', title: 'Doa Memohon Jalan Keluar & Penolong', ref: 'QS. An-Nisa\' (4): 75', surahNo: 4, ayahNo: 75, context: 'Memohon perlindungan serta dihadirkannya penolong dari sisi Allah.' },
+      { id: 'd11', category: 'harian', title: 'Doa Memohon Rahmat & Petunjuk Jalan Lurus', ref: 'QS. Al-Kahf (18): 10', surahNo: 18, ayahNo: 10, context: 'Doa Ashabul Kahfi memohon curahan rahmat dan petunjuk lurus dalam urusan.' },
+      { id: 'd12', category: 'harian', title: 'Doa Kedua Orang Tua', ref: 'QS. Al-Isra\' (17): 24', surahNo: 17, ayahNo: 24, context: 'Mendoakan kasih sayang bagi ayah dan ibu sebagaimana mereka merawat di waktu kecil.' },
+      { id: 'd13', category: 'harian', title: 'Doa Masuk & Keluar dengan Kebenaran', ref: 'QS. Al-Isra\' (17): 80', surahNo: 17, ayahNo: 80, context: 'Memohon jalan masuk dan jalan keluar yang baik serta pertolongan yang menguatkan.' },
+      { id: 'd14', category: 'harian', title: 'Doa Berlindung dari Bisikan & Kehadiran Setan', ref: 'QS. Al-Mu\'minun (23): 97–98', surahNo: 23, ayahNo: 97, context: 'Memohon perlindungan dari bisikan setan dan agar setan tidak mendekat.' },
+      { id: 'd15', category: 'harian', title: 'Doa Ampunan & Rahmat Sebaik-baik Penyayang', ref: 'QS. Al-Mu\'minun (23): 109', surahNo: 23, ayahNo: 109, context: 'Ungkapan keimanan disertai permohonan ampunan dan kasih sayang Allah.' },
+      { id: 'd16', category: 'harian', title: 'Doa Dijauhkan dari Azab Jahannam', ref: 'QS. Al-Furqan (25): 65', surahNo: 25, ayahNo: 65, context: 'Doa hamba-hamba Ar-Rahman agar dipalingkan dari siksa neraka Jahannam.' },
+      { id: 'd17', category: 'harian', title: 'Doa Keluarga Penyejuk Hati (Qurrata A\'yun)', ref: 'QS. Al-Furqan (25): 74', surahNo: 25, ayahNo: 74, context: 'Memohon pasangan dan keturunan yang menenangkan hati serta teladan bagi orang bertakwa.' },
+      { id: 'd18', category: 'harian', title: 'Doa Berserah Diri & Tawakal Sepenuhnya', ref: 'QS. Al-Mumtahanah (60): 4', surahNo: 60, ayahNo: 4, context: 'Memohon agar hanya kepada Allah bertawakal, kembali, dan berpulang.' },
+      { id: 'd19', category: 'harian', title: 'Doa Perlindungan dari Fitnah Orang Zalim', ref: 'QS. Al-Mumtahanah (60): 5', surahNo: 60, ayahNo: 5, context: 'Memohon agar tidak dijadikan sasaran fitnah serta memohon ampunan Yang Mahaperkasa.' },
+      { id: 'd20', category: 'harian', title: 'Doa Penyempurnaan Cahaya Keimanan', ref: 'QS. At-Tahrim (66): 8', surahNo: 66, ayahNo: 8, context: 'Memohon agar cahaya keimanan disempurnakan dan segala dosa diampuni.' },
+      { id: 'd21', category: 'harian', title: 'Doa Kebersihan Hati dari Dengki terhadap Sesama', ref: 'QS. Al-Hasyr (59): 10', surahNo: 59, ayahNo: 10, context: 'Mendoakan saudara seiman terdahulu dan memohon hati yang bersih dari rasa dengki.' },
+      { id: 'd22', category: 'harian', title: 'Doa Memohon Tambahan Ilmu', ref: 'QS. Taha (20): 114', surahNo: 20, ayahNo: 114, context: 'Memohon kepada Allah tambahan ilmu yang bermanfaat dan pemahaman yang lurus.' },
+      { id: 'd23', category: 'harian', title: 'Doa Memohon Keputusan yang Adil & Kebenaran', ref: 'QS. Al-A\'raf (7): 89', surahNo: 7, ayahNo: 89, context: 'Memohon keputusan yang hak antara kaum yang beriman dan yang menentang.' },
+      { id: 'd24', category: 'harian', title: 'Doa Memohon Kesabaran & Wafat dalam Islam', ref: 'QS. Al-A\'raf (7): 126', surahNo: 7, ayahNo: 126, context: 'Memohon limpahan kesabaran dan diwafatkan dalam keadaan berserah diri (muslim).' },
+      { id: 'd25', category: 'harian', title: 'Doa Berlindung dari Kezaliman Kaum', ref: 'QS. Yunus (10): 85–86', surahNo: 10, ayahNo: 85, context: 'Bertawakal kepada Allah dan memohon diselamatkan dari fitnah kaum yang zalim.' },
+      { id: 'd26', category: 'harian', title: 'Doa Ketaatan Mendengar & Taat kepada Allah', ref: 'QS. Al-Baqarah (2): 285', surahNo: 2, ayahNo: 285, context: 'Ikrar ketaatan "Sami\'na wa atha\'na" dan permohonan ampunan kepada Allah.' },
+      { id: 'd27', category: 'harian', title: 'Doa Mohon Ampunan untuk Diri & Kedua Orang Tua', ref: 'QS. Nuh (71): 28', surahNo: 71, ayahNo: 28, context: 'Memohon ampunan bagi diri sendiri, kedua orang tua, serta seluruh kaum mukminin.' },
+      { id: 'd28', category: 'harian', title: 'Doa Berlindung dari Keburukan Makhluk (Al-Falaq)', ref: 'QS. Al-Falaq (113): 1–2', surahNo: 113, ayahNo: 1, context: 'Memohon perlindungan kepada Tuhan penguasa waktu subuh dari segala keburukan.' },
+      { id: 'd29', category: 'harian', title: 'Doa Berlindung dari Bisikan Kejahatan (An-Nas)', ref: 'QS. An-Nas (114): 1–3', surahNo: 114, ayahNo: 1, context: 'Memohon perlindungan kepada Raja dan Sembahan manusia dari bisikan jahat.' },
+      { id: 'd30', category: 'harian', title: 'Doa Memohon Petunjuk Jalan yang Lurus (Al-Fatihah)', ref: 'QS. Al-Fatihah (1): 6', surahNo: 1, ayahNo: 6, context: 'Inti permohonan seorang hamba di setiap salat agar ditunjuki jalan yang lurus.' },
+
+      // 30 DOA PARA NABI & RASUL
+      { id: 'n1', category: 'nabi', title: 'Doa Taubat Nabi Adam AS', ref: 'QS. Al-A\'raf (7): 23', surahNo: 7, ayahNo: 23, context: 'Munajat Nabi Adam AS dan Hawa memohon ampunan dan rahmat atas kekeliruan mereka.' },
+      { id: 'n2', category: 'nabi', title: 'Doa Nabi Nuh AS Berlindung dari Meminta yang Tidak Diketahui', ref: 'QS. Hud (11): 47', surahNo: 11, ayahNo: 47, context: 'Doa Nabi Nuh AS memohon perlindungan, ampunan, dan rahmat dari Allah.' },
+      { id: 'n3', category: 'nabi', title: 'Doa Nabi Nuh AS Memohon Kemenangan', ref: 'QS. Al-Mu\'minun (23): 26', surahNo: 23, ayahNo: 26, context: 'Doa singkat Nabi Nuh AS memohon pertolongan saat dakwahnya didustakan.' },
+      { id: 'n4', category: 'nabi', title: 'Doa Nabi Nuh AS Saat Naik Bahtera & Berlabuh', ref: 'QS. Al-Mu\'minun (23): 29', surahNo: 23, ayahNo: 29, context: 'Memohon ditempatkan pada tempat yang penuh keberkahan karena Allah sebaik-baik pemberi tempat.' },
+      { id: 'n5', category: 'nabi', title: 'Doa Nabi Nuh AS Memohon Pertolongan Ketika Terkalahkan', ref: 'QS. Al-Qamar (54): 10', surahNo: 54, ayahNo: 10, context: 'Munajat ringkas Nabi Nuh AS: "Sesungguhnya aku telah dikalahkan, maka tolonglah (aku)."' },
+      { id: 'n6', category: 'nabi', title: 'Doa Nabi Ibrahim & Ismail AS Saat Membangun Ka\'bah', ref: 'QS. Al-Baqarah (2): 127', surahNo: 2, ayahNo: 127, context: 'Memohon agar amal ibadah diterima oleh Allah Yang Maha Mendengar lagi Maha Mengetahui.' },
+      { id: 'n7', category: 'nabi', title: 'Doa Nabi Ibrahim & Ismail AS Memohon Keturunan Muslim', ref: 'QS. Al-Baqarah (2): 128', surahNo: 2, ayahNo: 128, context: 'Memohon dijadikan pribadi yang berserah diri dan dianugerahi keturunan yang taat.' },
+      { id: 'n8', category: 'nabi', title: 'Doa Nabi Ibrahim AS untuk Keamanan & Rezeki Negeri', ref: 'QS. Al-Baqarah (2): 126', surahNo: 2, ayahNo: 126, context: 'Doa Nabi Ibrahim AS memohon negeri yang aman dan rezeki buah-buahan bagi penduduknya.' },
+      { id: 'n9', category: 'nabi', title: 'Doa Nabi Ibrahim AS Dijauhkan dari Penyembahan Berhala', ref: 'QS. Ibrahim (14): 35', surahNo: 14, ayahNo: 35, context: 'Memohon negeri yang aman dan agar anak keturunan dijauhkan dari kesyirikan.' },
+      { id: 'n10', category: 'nabi', title: 'Doa Nabi Ibrahim AS Agar Menjadi Penegak Salat', ref: 'QS. Ibrahim (14): 40', surahNo: 14, ayahNo: 40, context: 'Memohon agar diri dan anak cucu senantiasa mendirikan salat dan dikabulkan doanya.' },
+      { id: 'n11', category: 'nabi', title: 'Doa Nabi Ibrahim AS untuk Orang Tua & Kaum Mukminin', ref: 'QS. Ibrahim (14): 41', surahNo: 14, ayahNo: 41, context: 'Memohon ampunan pada hari hisab bagi diri, kedua orang tua, dan orang-orang beriman.' },
+      { id: 'n12', category: 'nabi', title: 'Doa Nabi Ibrahim AS Memohon Hikmah & Nama Baik', ref: 'QS. Asy-Syu\'ara\' (26): 83–84', surahNo: 26, ayahNo: 83, context: 'Memohon ilmu/hikmah, dikumpulkan bersama orang saleh, dan buah tutur yang baik.' },
+      { id: 'n13', category: 'nabi', title: 'Doa Nabi Ibrahim AS Tidak Dihinakan pada Hari Kebangkitan', ref: 'QS. Asy-Syu\'ara\' (26): 87', surahNo: 26, ayahNo: 87, context: 'Memohon penjagaan dari kehinaan pada hari ketika harta dan anak-anak tidak berguna.' },
+      { id: 'n14', category: 'nabi', title: 'Doa Nabi Ibrahim AS Memohon Keturunan yang Saleh', ref: 'QS. As-Saffat (37): 100', surahNo: 37, ayahNo: 100, context: 'Doa ringkas Nabi Ibrahim AS memohon anugerah anak yang termasuk orang-orang saleh.' },
+      { id: 'n15', category: 'nabi', title: 'Doa Nabi Luth AS Diselamatkan dari Perbuatan Kaumnya', ref: 'QS. Asy-Syu\'ara\' (26): 169', surahNo: 26, ayahNo: 169, context: 'Memohon agar diri dan keluarganya diselamatkan dari akibat perbuatan buruk kaumnya.' },
+      { id: 'n16', category: 'nabi', title: 'Doa Nabi Luth AS Memohon Pertolongan atas Kaum Perusak', ref: 'QS. Al-\'Ankabut (29): 30', surahNo: 29, ayahNo: 30, context: 'Doa Nabi Luth AS memohon pertolongan Allah menghadapi kaum yang berbuat kerusakan.' },
+      { id: 'n17', category: 'nabi', title: 'Doa Nabi Ya\'qub AS Mengadukan Kesedihan Hanya kepada Allah', ref: 'QS. Yusuf (12): 86', surahNo: 12, ayahNo: 86, context: 'Keteladanan Nabi Ya\'qub AS menyerahkan segala duka dan kesedihan hanya kepada Allah.' },
+      { id: 'n18', category: 'nabi', title: 'Doa Nabi Yusuf AS Berlindung dari Tipu Daya Keburukan', ref: 'QS. Yusuf (12): 33', surahNo: 12, ayahNo: 33, context: 'Memohon agar dipalingkan dari tipu daya keburukan agar tidak terjerumus dalam kemaksiatan.' },
+      { id: 'n19', category: 'nabi', title: 'Doa Nabi Yusuf AS Wafat dalam Keadaan Muslim', ref: 'QS. Yusuf (12): 101', surahNo: 12, ayahNo: 101, context: 'Memohon husnul khatimah dalam Islam dan dipertemukan dengan golongan orang saleh.' },
+      { id: 'n20', category: 'nabi', title: 'Doa Nabi Ayyub AS Saat Diuji Penyakit', ref: 'QS. Al-Anbiya\' (21): 83', surahNo: 21, ayahNo: 83, context: 'Munajat penuh adab Nabi Ayyub AS mengakui musibah dan memohon kasih sayang Allah.' },
+      { id: 'n21', category: 'nabi', title: 'Doa Nabi Syu\'aib AS Memohon Keputusan Kebenaran', ref: 'QS. Al-A\'raf (7): 89', surahNo: 7, ayahNo: 89, context: 'Memohon keputusan yang hak dari Allah sebaik-baik pemberi keputusan.' },
+      { id: 'n22', category: 'nabi', title: 'Doa Nabi Musa AS Kelapangan Dada & Kemudahan Urusan', ref: 'QS. Taha (20): 25–28', surahNo: 20, ayahNo: 25, context: 'Doa Nabi Musa AS memohon kelapangan hati, kemudahan urusan, dan kelancaran lisan.' },
+      { id: 'n23', category: 'nabi', title: 'Doa Nabi Musa AS Memohon Ampunan Setelah Kekhilafan', ref: 'QS. Al-Qasas (28): 16', surahNo: 28, ayahNo: 16, context: 'Pengakuan menzalimi diri sendiri dan permohonan ampunan kepada Yang Maha Pengampun.' },
+      { id: 'n24', category: 'nabi', title: 'Doa Nabi Musa AS Diselamatkan dari Kaum Zalim', ref: 'QS. Al-Qasas (28): 21', surahNo: 28, ayahNo: 21, context: 'Doa Nabi Musa AS saat keluar dari kota memohon keselamatan dari kaum yang zalim.' },
+      { id: 'n25', category: 'nabi', title: 'Doa Nabi Musa AS Memohon Kebaikan & Rezeki di Madyan', ref: 'QS. Al-Qasas (28): 24', surahNo: 28, ayahNo: 24, context: 'Munajat Nabi Musa AS dalam keadaan sangat membutuhkan kebaikan yang Allah turunkan.' },
+      { id: 'n26', category: 'nabi', title: 'Doa Nabi Sulaiman AS Agar Pandai Bersyukur & Beramal Saleh', ref: 'QS. An-Naml (27): 19', surahNo: 27, ayahNo: 19, context: 'Memohon ilham untuk mensyukuri nikmat bagi diri dan orang tua serta beramal saleh.' },
+      { id: 'n27', category: 'nabi', title: 'Doa Nabi Sulaiman AS Memohon Ampunan & Anugerah Kerajaan', ref: 'QS. Sad (38): 35', surahNo: 38, ayahNo: 35, context: 'Memohon ampunan dan karunia kekuasaan yang mendekatkan kepada Allah.' },
+      { id: 'n28', category: 'nabi', title: 'Doa Nabi Yunus AS dalam Kegelapan (Dzun Nun)', ref: 'QS. Al-Anbiya\' (21): 87', surahNo: 21, ayahNo: 87, context: 'Tasbih dan pengakuan kezaliman diri Nabi Yunus AS di dalam perut ikan.' },
+      { id: 'n29', category: 'nabi', title: 'Doa Nabi Zakariya AS Memohon Keturunan yang Baik', ref: 'QS. Ali \'Imran (3): 38', surahNo: 3, ayahNo: 38, context: 'Memohon karunia keturunan yang baik dari sisi Allah Yang Maha Mendengar doa.' },
+      { id: 'n30', category: 'nabi', title: 'Doa Nabi Zakariya AS Agar Tidak Dibiarkan Hidup Sebatang Kara', ref: 'QS. Al-Anbiya\' (21): 89', surahNo: 21, ayahNo: 89, context: 'Munajat lembut Nabi Zakariya AS memohon pewaris penerus dakwah kebaikan.' }
+    ];
+
+    const doaState = {
+      category: 'all',
+      query: '',
+      showTranslation: true,
+      loadedTexts: {}
+    };
+
+    function openDoaView() {
+      stopActiveAudio();
+      playSfx('pop');
+      showView('doaView');
+    }
+
+    async function ensureDoaAyahText(doaItem) {
+      const cacheKey = `${doaItem.surahNo}:${doaItem.ayahNo}`;
+      if (doaState.loadedTexts[cacheKey]) {
+        return doaState.loadedTexts[cacheKey];
+      }
+      const verses = await fetchSurahVerses(doaItem.surahNo);
+      if (Array.isArray(verses)) {
+        const found = verses.find(v => Number(v.no) === Number(doaItem.ayahNo));
+        if (found) {
+          doaState.loadedTexts[cacheKey] = found;
+          return found;
+        }
+      }
+      return null;
+    }
+
+    function renderDoaList() {
+      const container = document.getElementById('doaListContainer');
+      if (!container) return;
+
+      const q = (doaState.query || '').trim().toLowerCase();
+      const cat = doaState.category || 'all';
+
+      const filtered = DOA_COLLECTION.filter(item => {
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.ref.toLowerCase().includes(q) ||
+          item.context.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 border-dashed border-[#E5DAC6] p-8 text-center space-y-1.5">
+            <div class="text-sm font-black text-[#0F2342]">Doa tidak ditemukan</div>
+            <p class="text-xs font-semibold text-slate-500">Coba ubah kata kunci pencarian atau kategori doa di atas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const badgeLabel = item.category === 'nabi' ? 'Doa Para Nabi' : 'Doa Sehari-hari';
+        const badgeClass = item.category === 'nabi'
+          ? 'bg-amber-100 text-amber-950 border-amber-300'
+          : 'bg-[#0F2342] text-[#F3D89E] border-[#0F2342]';
+
+        return `
+          <article id="doa-card-${item.id}" class="bg-white rounded-3xl border border-[#E5DAC6] p-4 sm:p-6 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F3ECE0]">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#FAF7F2] border border-[#E5DAC6] text-[#0F2342] text-xs font-black">
+                  #${idx + 1}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase tracking-wider ${badgeClass}">
+                  ${badgeLabel}
+                </span>
+                <span class="text-xs font-extrabold text-[#8E6222]">
+                  ${item.ref}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openQuranSurahReader(${item.surahNo}, ${item.ayahNo}); showView('quranReaderView');"
+                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FAF7F2] hover:bg-[#F3ECE0] text-[#0F2342] border border-[#E5DAC6] inline-flex items-center gap-1.5 transition"
+                  title="Buka ayat ini di Mushaf Baca Qur'an"
+                >
+                  <i class="fa-solid fa-book-open text-[11px] text-[#9E7232]"></i>
+                  <span>Mushaf</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="doa-audio-btn-${item.id}"
+                  data-reader-audio-btn="doa-${item.id}"
+                  onclick="playDoaAyahAudio('${item.id}', ${item.surahNo}, ${item.ayahNo}, this)"
+                  class="btn-3d-gold text-[#0F2342] text-xs font-black px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5"
+                >
+                  <i class="fa-solid fa-volume-high"></i>
+                  <span>Audio</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-[#0F2342]">
+                ${item.title}
+              </h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">
+                ${item.context}
+              </p>
+            </div>
+
+            <div id="doa-arabic-${item.id}" dir="rtl" class="font-arabic text-2xl sm:text-3xl text-[#0F2342] text-right leading-[2.2] bg-[#FAF7F2]/70 rounded-2xl px-4 py-3 border border-[#E5DAC6]">
+              <span class="text-xs font-sans font-bold text-slate-400" dir="ltr">Memuat teks ayat ${item.ref}...</span>
+            </div>
+
+            <div id="doa-trans-${item.id}" class="${doaState.showTranslation ? '' : 'hidden'} text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      filtered.forEach(async (item) => {
+        const verse = await ensureDoaAyahText(item);
+        const arEl = document.getElementById(`doa-arabic-${item.id}`);
+        const trEl = document.getElementById(`doa-trans-${item.id}`);
+        if (!arEl) return;
+
+        if (verse && verse.ar) {
+          arEl.innerHTML = `${verse.ar} <span class="text-[#C99648] font-bold text-xl sm:text-2xl">﴿${toArabicNumber(item.ayahNo)}﴾</span>`;
+          if (trEl) {
+            trEl.textContent = verse.id ? `"${verse.id}"` : '';
+          }
+        } else {
+          arEl.innerHTML = `<span class="text-xs font-sans font-bold text-rose-600" dir="ltr">Teks ayat belum tersedia offline. Buka online sekali atau unduh paket offline.</span>`;
+        }
+      });
+    }
+
+    async function playDoaAyahAudio(doaId, surahNo, ayahNo, btnEl) {
+      const verse = await ensureDoaAyahText({ surahNo, ayahNo });
+      if (!verse || !verse.global) return;
+      playSingleReaderAyahAudio(verse.global, btnEl);
+    }
+    window.playDoaAyahAudio = playDoaAyahAudio;
+
     // ==================== MODUL IQRA — HURUF HIJAIYAH, TAJWID, BACA QUR'AN & KUIS ====================
     const HIJAIYAH_LETTERS = [
       {
@@ -4479,174 +4676,26 @@
     ];
 
     const QUIZ_QUESTIONS = [
-      {
-        prompt: 'ث',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Ta', 'Tsa', 'Ba', 'Jim'],
-        answer: 1,
-        explanation: 'Huruf ث adalah Tsa, memiliki 3 titik di atas dan keluar dari ujung lidah.',
-      },
-      {
-        prompt: 'صَ',
-        question: 'Bagaimana pelafalan huruf berharakat di atas?',
-        options: ['Sa', 'Sya', 'Sha', 'Za'],
-        answer: 2,
-        explanation: 'صَ dibaca "Sha" secara tebal, berbeda dengan سَ (Sa) yang tipis.',
-      },
-      {
-        prompt: 'ـعـ',
-        question: 'Ini adalah bentuk tengah dari huruf apa?',
-        options: ['Ghain', 'Ain', 'Fa', 'Qaf'],
-        answer: 1,
-        explanation: 'ـعـ adalah bentuk tengah dari huruf Ain (ع) yang tidak bertitik.',
-      },
-      {
-        prompt: 'مِنْ عِلْمٍ',
-        question: 'Apakah nama hukum bacaan pada lafaz di atas?',
-        options: ['Ikhfa Haqiqi', 'Idgham Bighunnah', 'Izhar Halqi', 'Iqlab'],
-        answer: 2,
-        explanation: 'Nun sukun bertemu ع (salah satu huruf halqi) dibaca jelas (Izhar Halqi).',
-      },
-      {
-        prompt: 'قْ',
-        question: 'Sifat apa yang muncul saat huruf Qaf berharakat sukun?',
-        options: ['Qalqalah (pantulan)', 'Mad panjang 6 harakat', 'Idgham bilaghunnah', 'Iqlab'],
-        answer: 0,
-        explanation: 'Qaf termasuk huruf qalqalah sehingga memiliki pantulan saat sukun.',
-      },
-      {
-        prompt: 'نّ',
-        question: 'Berapa harakat panjang dengung pada huruf di atas?',
-        options: ['1 harakat', '2 harakat', '4 harakat', 'Tanpa dengung'],
-        answer: 1,
-        explanation: 'Nun atau Mim bertasydid (ghunnah musyaddadah) dibaca dengung 2 harakat.',
-      },
-      {
-        prompt: 'ظ',
-        question: 'Apakah nama huruf hijaiyah di atas?',
-        options: ['Tha', 'Zha', 'Dhad', 'Shad'],
-        answer: 1,
-        explanation: 'Huruf ظ adalah Zha, berkarakter tebal dan memiliki 1 titik di atas.',
-      },
-      {
-        prompt: 'غ',
-        question: 'Bagaimana membedakan huruf Ghain (غ) dengan Ain (ع)?',
-        options: ['Ghain memiliki 1 titik di atas', 'Ghain memiliki 2 titik di bawah', 'Ghain tidak punya tangkai', 'Ghain dibaca tipis'],
-        answer: 0,
-        explanation: 'Bentuk dasar Ghain dan Ain mirip, tetapi Ghain memiliki 1 titik di atas dan dibaca tebal.',
-      },
-      {
-        prompt: 'ـبـ',
-        question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?',
-        options: ['Tunggal', 'Awal kata', 'Tengah kata', 'Akhir kata'],
-        answer: 2,
-        explanation: 'ـبـ memiliki garis sambung di kanan dan kiri sehingga merupakan bentuk tengah dari Ba.',
-      },
-      {
-        prompt: 'رِ',
-        question: 'Bagaimana bacaan huruf Ra berharakat kasrah di atas?',
-        options: ['Ri (tipis / tarqiq)', 'Ra (tebal / tafkhim)', 'Ru (tebal)', 'Ar (memantul)'],
-        answer: 0,
-        explanation: 'Ra berharakat kasrah (رِ) umumnya dibaca tipis (tarqiq).',
-      },
-      {
-        prompt: 'قَا',
-        question: 'Berapa harakat panjang bacaan huruf pada contoh di atas?',
-        options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'],
-        answer: 1,
-        explanation: 'Qaf fathah diikuti Alif merupakan Mad Thabi\'i yang dibaca panjang 2 harakat.',
-      },
-      {
-        prompt: 'مَنْ يَقُوْلُ',
-        question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ya (ي) pada contoh di atas?',
-        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Izhar Syafawi'],
-        answer: 0,
-        explanation: 'Nun sukun bertemu Ya (salah satu huruf ي ، ن ، م ، و) dibaca melebur disertai dengung (Idgham Bighunnah).',
-      },
-      {
-        prompt: 'مِنْ رَبِّهِمْ',
-        question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ra (ر) pada contoh di atas?',
-        options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Iqlab', 'Ikhfa Haqiqi'],
-        answer: 1,
-        explanation: 'Nun sukun bertemu Ra termasuk Idgham Bilaghunnah: melebur ke Ra tanpa dengung.',
-      },
-      {
-        prompt: 'مِنْ بَعْدِ',
-        question: 'Bunyi apa yang muncul saat nun sukun bertemu huruf Ba (ب) pada hukum Iqlab?',
-        options: ['Bunyi Mim mendengung', 'Bunyi Nun jelas', 'Bunyi Sin mendesis', 'Tanpa dengung'],
-        answer: 0,
-        explanation: 'Pada hukum Iqlab, nun sukun/tanwin bertemu Ba berubah menjadi bunyi "m" yang didengungkan.',
-      },
-      {
-        prompt: 'مِنْ قَبْلُ',
-        question: 'Apakah hukum bacaan pada lafaz di atas saat nun sukun bertemu Qaf (ق)?',
-        options: ['Izhar Halqi', 'Ikhfa Haqiqi', 'Idgham Bilaghunnah', 'Izhar Syafawi'],
-        answer: 1,
-        explanation: 'Qaf termasuk huruf Ikhfa Haqiqi sehingga dibaca samar dengan dengung 2 harakat dan bernuansa tebal.',
-      },
-      {
-        prompt: 'لَهُمْ مَا',
-        question: 'Apakah nama hukum bacaan ketika mim sukun bertemu mim berharakat?',
-        options: ['Ikhfa Syafawi', 'Idgham Mitslain / Mimi', 'Izhar Syafawi', 'Qalqalah Kubra'],
-        answer: 1,
-        explanation: 'Mim sukun bertemu Mim berharakat disatukan menjadi satu Mim bertasydid dengan dengung 2 harakat.',
-      },
-      {
-        prompt: 'هُمْ فِيْهَا',
-        question: 'Bagaimana cara membaca mim sukun saat bertemu huruf Fa (ف) pada contoh di atas?',
-        options: ['Dibaca jelas (Izhar Syafawi)', 'Dilebur ke Fa', 'Diubah jadi bunyi Ba', 'Dipantulkan'],
-        answer: 0,
-        explanation: 'Fa bukan huruf Mim maupun Ba, sehingga mim sukun dibaca jelas di bibir (Izhar Syafawi).',
-      },
-      {
-        prompt: 'ثُمَّ',
-        question: 'Huruf bertasydid pada kata di atas adalah huruf apa?',
-        options: ['Nun bertasydid', 'Mim bertasydid', 'Tsa bertasydid', 'Ba bertasydid'],
-        answer: 1,
-        explanation: 'ثُمَّ memiliki Mim bertasydid (مّ) yang wajib ditahan dengungnya selama 2 harakat.',
-      },
-      {
-        prompt: 'حَ',
-        question: 'Dari manakah makhraj huruf Ha (ح) keluar?',
-        options: ['Tenggorokan tengah (Al-Halq)', 'Dua bibir (Asy-Syafatain)', 'Ujung lidah', 'Rongga mulut'],
-        answer: 0,
-        explanation: 'Huruf Ha (ح) keluar dari tenggorokan bagian tengah dengan hembusan nafas hangat.',
-      },
-      {
-        prompt: 'بْ',
-        question: 'Apa jenis pantulan yang terjadi pada huruf Ba sukun di tengah kata?',
-        options: ['Qalqalah Sughra (pantulan kecil)', 'Mad Lazim', 'Ghunnah', 'Idgham'],
-        answer: 0,
-        explanation: 'Huruf qalqalah yang bersukun di tengah kata memiliki pantulan ringan yang disebut Qalqalah Sughra.',
-      },
-      {
-        prompt: 'الْحَمْدُ',
-        question: 'Apakah jenis bacaan Alif Lam pada kata di atas?',
-        options: ['Alif Lam Qamariyah (dibaca jelas)', 'Alif Lam Syamsiyah (melebur)', 'Iqlab', 'Idgham Bilaghunnah'],
-        answer: 0,
-        explanation: 'Lam sukun bertemu huruf Ha (ح) yang termasuk huruf qamariyah sehingga dibaca jelas (al-hamdu).',
-      },
-      {
-        prompt: 'الشَّمْسُ',
-        question: 'Apakah jenis bacaan Alif Lam pada kata di atas?',
-        options: ['Alif Lam Qamariyah', 'Alif Lam Syamsiyah (melebur ke Syin)', 'Izhar Halqi', 'Ikhfa Syafawi'],
-        answer: 1,
-        explanation: 'Syin termasuk huruf syamsiyah sehingga bunyi Lam melebur ke huruf Syin bertasydid (asy-syamsu).',
-      },
-      {
-        prompt: 'بِسْمِ اللَّهِ',
-        question: 'Bagaimana bunyi huruf Lam pada lafaz Allah setelah harakat kasrah (بِسْمِ)?',
-        options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Didengungkan panjang', 'Dipantulkan'],
-        answer: 0,
-        explanation: 'Lafaz Allah yang didahului harakat kasrah dibaca tipis (bismillahi).',
-      },
-      {
-        prompt: 'هُوَ اللَّهُ',
-        question: 'Bagaimana bunyi huruf Lam pada lafaz Allah setelah harakat fathah (هُوَ)?',
-        options: ['Tipis (tarqiq)', 'Tebal (tafkhim)', 'Disamarkan', 'Dilebur tanpa dengung'],
-        answer: 1,
-        explanation: 'Lafaz Allah yang didahului harakat fathah atau dhammah dibaca tebal (huwallahu).',
-      },
+      { prompt: 'ث', question: 'Apakah nama huruf hijaiyah di atas?', options: ['Ta', 'Tsa', 'Ba', 'Jim'], answer: 1, explanation: 'Huruf ث adalah Tsa, memiliki 3 titik di atas dan keluar dari ujung lidah.' },
+      { prompt: 'صَ', question: 'Bagaimana pelafalan huruf berharakat di atas?', options: ['Sa', 'Sya', 'Sha', 'Za'], answer: 2, explanation: 'صَ dibaca "Sha" secara tebal, berbeda dengan سَ (Sa) yang tipis.' },
+      { prompt: 'ـعـ', question: 'Ini adalah bentuk tengah dari huruf apa?', options: ['Ghain', 'Ain', 'Fa', 'Qaf'], answer: 1, explanation: 'ـعـ adalah bentuk tengah dari huruf Ain (ع) yang tidak bertitik.' },
+      { prompt: 'مِنْ عِلْمٍ', question: 'Apakah nama hukum bacaan pada lafaz di atas?', options: ['Ikhfa Haqiqi', 'Idgham Bighunnah', 'Izhar Halqi', 'Iqlab'], answer: 2, explanation: 'Nun sukun bertemu ع (salah satu huruf halqi) dibaca jelas (Izhar Halqi).' },
+      { prompt: 'قْ', question: 'Sifat apa yang muncul saat huruf Qaf berharakat sukun?', options: ['Qalqalah (pantulan)', 'Mad panjang 6 harakat', 'Idgham bilaghunnah', 'Iqlab'], answer: 0, explanation: 'Qaf termasuk huruf qalqalah sehingga memiliki pantulan saat sukun.' },
+      { prompt: 'نّ', question: 'Berapa harakat panjang dengung pada huruf di atas?', options: ['1 harakat', '2 harakat', '4 harakat', 'Tanpa dengung'], answer: 1, explanation: 'Nun atau Mim bertasydid (ghunnah musyaddadah) dibaca dengung 2 harakat.' },
+      { prompt: 'ظ', question: 'Apakah nama huruf hijaiyah di atas?', options: ['Tha', 'Zha', 'Dhad', 'Shad'], answer: 1, explanation: 'Huruf ظ adalah Zha, berkarakter tebal dan memiliki 1 titik di atas.' },
+      { prompt: 'غ', question: 'Bagaimana membedakan huruf Ghain (غ) dengan Ain (ع)?', options: ['Ghain memiliki 1 titik di atas', 'Ghain memiliki 2 titik di bawah', 'Ghain tidak punya tangkai', 'Ghain dibaca tipis'], answer: 0, explanation: 'Bentuk dasar Ghain dan Ain mirip, tetapi Ghain memiliki 1 titik di atas dan dibaca tebal.' },
+      { prompt: 'ـبـ', question: 'Posisi penulisan manakah yang ditunjukkan oleh potongan huruf di atas?', options: ['Tunggal', 'Awal kata', 'Tengah kata', 'Akhir kata'], answer: 2, explanation: 'ـبـ memiliki garis sambung di kanan dan kiri sehingga merupakan bentuk tengah dari Ba.' },
+      { prompt: 'رِ', question: 'Bagaimana bacaan huruf Ra berharakat kasrah di atas?', options: ['Ri (tipis / tarqiq)', 'Ra (tebal / tafkhim)', 'Ru (tebal)', 'Ar (memantul)'], answer: 0, explanation: 'Ra berharakat kasrah (رِ) umumnya dibaca tipis (tarqiq).' },
+      { prompt: 'قَا', question: 'Berapa harakat panjang bacaan huruf pada contoh di atas?', options: ['1 harakat', '2 harakat', '4 harakat', '6 harakat'], answer: 1, explanation: 'Qaf fathah diikuti Alif merupakan Mad Thabi\'i yang dibaca panjang 2 harakat.' },
+      { prompt: 'مَنْ يَقُوْلُ', question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ya (ي) pada contoh di atas?', options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Izhar Halqi', 'Izhar Syafawi'], answer: 0, explanation: 'Nun sukun bertemu Ya (salah satu huruf ي ، ن ، م ، و) dibaca melebur disertai dengung (Idgham Bighunnah).' },
+      { prompt: 'مِنْ رَبِّهِمْ', question: 'Apakah hukum bacaan ketika nun sukun bertemu huruf Ra (ر) pada contoh di atas?', options: ['Idgham Bighunnah', 'Idgham Bilaghunnah', 'Iqlab', 'Ikhfa Haqiqi'], answer: 1, explanation: 'Nun sukun bertemu Ra termasuk Idgham Bilaghunnah: melebur ke Ra tanpa dengung.' },
+      { prompt: 'مِنْ بَعْدِ', question: 'Bunyi apa yang muncul saat nun sukun bertemu huruf Ba (ب) pada hukum Iqlab?', options: ['Bunyi Mim mendengung', 'Bunyi Nun jelas', 'Bunyi Sin mendesis', 'Tanpa dengung'], answer: 0, explanation: 'Pada hukum Iqlab, nun sukun/tanwin bertemu Ba berubah menjadi bunyi "m" yang didengungkan.' },
+      { prompt: 'مِنْ قَبْلُ', question: 'Apakah hukum bacaan pada lafaz di atas saat nun sukun bertemu Qaf (ق)?', options: ['Izhar Halqi', 'Ikhfa Haqiqi', 'Idgham Bilaghunnah', 'Izhar Syafawi'], answer: 1, explanation: 'Qaf termasuk huruf Ikhfa Haqiqi sehingga dibaca samar dengan dengung 2 harakat dan bernuansa tebal.' },
+      { prompt: 'لَهُمْ مَا', question: 'Apakah nama hukum bacaan ketika mim sukun bertemu mim berharakat?', options: ['Ikhfa Syafawi', 'Idgham Mitslain / Mimi', 'Izhar Syafawi', 'Qalqalah Kubra'], answer: 1, explanation: 'Mim sukun bertemu Mim berharakat disatukan menjadi satu Mim bertasydid dengan dengung 2 harakat.' },
+      { prompt: 'هُمْ فِيْهَا', question: 'Bagaimana cara membaca mim sukun saat bertemu huruf Fa (ف) pada contoh di atas?', options: ['Dibaca jelas (Izhar Syafawi)', 'Dilebur ke Fa', 'Diubah jadi bunyi Ba', 'Dipantulkan'], answer: 0, explanation: 'Fa bukan huruf Mim maupun Ba, sehingga mim sukun dibaca jelas di bibir (Izhar Syafawi).' },
+      { prompt: 'ثُمَّ', question: 'Huruf bertasydid pada kata di atas adalah huruf apa?', options: ['Nun bertasydid', 'Mim bertasydid', 'Tsa bertasydid', 'Ba bertasydid'], answer: 1, explanation: 'ثُمَّ memiliki Mim bertasydid (مّ) yang wajib ditahan dengungnya selama 2 harakat.' },
+      { prompt: 'الْحَمْدُ', question: 'Apakah jenis bacaan Alif Lam pada kata di atas?', options: ['Alif Lam Qamariyah (dibaca jelas)', 'Alif Lam Syamsiyah (melebur)', 'Iqlab', 'Idgham Bilaghunnah'], answer: 0, explanation: 'Lam sukun bertemu huruf Ha (ح) yang termasuk huruf qamariyah sehingga dibaca jelas (al-hamdu).' },
+      { prompt: 'الشَّمْسُ', question: 'Apakah jenis bacaan Alif Lam pada kata di atas?', options: ['Alif Lam Qamariyah', 'Alif Lam Syamsiyah (melebur ke Syin)', 'Izhar Halqi', 'Ikhfa Syafawi'], answer: 1, explanation: 'Syin termasuk huruf syamsiyah sehingga bunyi Lam melebur ke huruf Syin bertasydid (asy-syamsu).' }
     ];
 
     function loadIqraVisitedStorage() {
@@ -4753,7 +4802,6 @@
         renderIqraQuizArena();
       }
     }
-    window.switchIqraTab = switchIqraTab;
 
     function setIqraListDisplayMode(mode) {
       iqraState.listDisplayMode = mode;
@@ -4773,7 +4821,6 @@
 
       renderIqraHijaiyahGrid();
     }
-    window.setIqraListDisplayMode = setIqraListDisplayMode;
 
     function setIqraGridHarakat(harakat) {
       iqraState.gridHarakat = harakat;
@@ -4786,7 +4833,6 @@
       });
       renderIqraHijaiyahGrid();
     }
-    window.setIqraGridHarakat = setIqraGridHarakat;
 
     function getIqraGridDisplayInfo(letter) {
       if (iqraState.gridHarakat === 'base') {
@@ -4861,14 +4907,12 @@
       renderIqraHijaiyahGrid();
       renderIqraLetterDetail();
     }
-    window.selectIqraLetter = selectIqraLetter;
 
     function selectIqraHarakat(harakatKey) {
       iqraState.selectedHarakat = harakatKey;
       playSfx('pop');
       renderIqraLetterDetail();
     }
-    window.selectIqraHarakat = selectIqraHarakat;
 
     function renderIqraLetterDetail() {
       const panel = document.getElementById('iqra-letter-detail-panel');
@@ -5000,7 +5044,6 @@
       playSfx('pop');
       renderIqraTajwidSection();
     }
-    window.setIqraTajwidCategory = setIqraTajwidCategory;
 
     function escapeHtmlAttr(str) {
       return String(str || '')
@@ -5255,7 +5298,6 @@
       playSfx('pop');
       renderIqraQuranSection();
     }
-    window.selectIqraQuranStage = selectIqraQuranStage;
 
     function selectIqraQuranLesson(lessonIdx) {
       const stage = getActiveQuranStage();
@@ -5265,7 +5307,6 @@
       playSfx('pop');
       renderIqraQuranSection();
     }
-    window.selectIqraQuranLesson = selectIqraQuranLesson;
 
     function selectIqraQuranVariant(variantIdx) {
       const { lesson } = getActiveQuranLesson();
@@ -5275,7 +5316,6 @@
       playSfx('pop');
       renderIqraQuranPracticePanel();
     }
-    window.selectIqraQuranVariant = selectIqraQuranVariant;
 
     function setIqraQuranPracticeMode(mode) {
       iqraState.quranPracticeMode = mode;
@@ -5295,7 +5335,6 @@
       }
       renderIqraQuranPracticePanel();
     }
-    window.setIqraQuranPracticeMode = setIqraQuranPracticeMode;
 
     function renderIqraQuranSection() {
       const stageTabsEl = document.getElementById('iqra-quran-stage-tabs');
@@ -5563,28 +5602,24 @@
       iqraState.quranPickedParts.push({ id, word });
       renderIqraQuranPracticePanel();
     }
-    window.pickIqraQuranWord = pickIqraQuranWord;
 
     function removeIqraQuranPicked(idx) {
       playSfx('pop');
       iqraState.quranPickedParts.splice(idx, 1);
       renderIqraQuranPracticePanel();
     }
-    window.removeIqraQuranPicked = removeIqraQuranPicked;
 
     function markIqraQuranReadChecked(readKey) {
       iqraState.quranReadDoneMap[readKey] = true;
       playSfx('ayahDone');
       renderIqraQuranSection();
     }
-    window.markIqraQuranReadChecked = markIqraQuranReadChecked;
 
     function resetIqraQuranLesson() {
       iqraState.quranPickedParts = [];
       playSfx('pop');
       renderIqraQuranPracticePanel();
     }
-    window.resetIqraQuranLesson = resetIqraQuranLesson;
 
     function nextIqraQuranLesson() {
       const { stage, lesson, lessonIdx } = getActiveQuranLesson();
@@ -5615,7 +5650,6 @@
         switchIqraTab('kuis');
       }
     }
-    window.nextIqraQuranLesson = nextIqraQuranLesson;
 
     function renderIqraQuizArena() {
       const arena = document.getElementById('iqra-quiz-arena');
@@ -5711,7 +5745,6 @@
 
       renderIqraQuizArena();
     }
-    window.submitIqraQuizAnswer = submitIqraQuizAnswer;
 
     function nextIqraQuizQuestion() {
       ensureIqraQuizOrder();
@@ -5725,19 +5758,18 @@
       playSfx('pop');
       renderIqraQuizArena();
     }
-    window.nextIqraQuizQuestion = nextIqraQuizQuestion;
 
     // ==================== PWA & DIAGNOSTIK ====================
     const MANIFEST_JSON_TEXT = JSON.stringify({
       name: "Hafidz Play — Susun Urutan Kata Ayat",
       short_name: "Hafidz Play",
-      description: "Aplikasi latihan hafalan 114 Surah Al-Qur'an dengan menyusun urutan kata demi kata.",
+      description: "Aplikasi latihan hafalan 114 Surah Al-Qur'an, Iqra Tajwid, dan Doa Pilihan.",
       start_url: "./index.html",
       scope: "./",
       display: "standalone",
       orientation: "portrait",
       background_color: "#FFFFFF",
-      theme_color: "#059669",
+      theme_color: "#0F2342",
       icons: [
         { src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
         { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" }
@@ -5745,7 +5777,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v80';",
+      "const CACHE_NAME = 'hafidz-play-v85';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -6033,225 +6065,6 @@
       });
     }
 
-    const DOA_COLLECTION = [
-      {
-        id: 'doa-sapu-jagat',
-        category: 'harian',
-        badge: 'Doa Sehari-hari',
-        title: 'Doa Kebaikan Dunia & Akhirat (Sapu Jagat)',
-        surahNo: 2,
-        ayahNo: 201,
-        summary: 'Memohon kebaikan hidup di dunia, kebaikan di akhirat, serta perlindungan dari siksa neraka.'
-      },
-      {
-        id: 'doa-orang-tua',
-        category: 'harian',
-        badge: 'Doa Sehari-hari',
-        title: 'Doa Kasih Sayang untuk Kedua Orang Tua',
-        surahNo: 17,
-        ayahNo: 24,
-        summary: 'Memohonkan curahan rahmat bagi ayah dan ibu sebagaimana keduanya merawat sejak kecil.'
-      },
-      {
-        id: 'doa-ilmu',
-        category: 'nabi',
-        badge: 'Doa Nabi Muhammad SAW',
-        title: 'Doa Memohon Tambahan Ilmu yang Bermanfaat',
-        surahNo: 20,
-        ayahNo: 114,
-        summary: 'Munajat singkat agar senantiasa ditambahkan ilmu pengetahuan dan pemahaman yang berkah.'
-      },
-      {
-        id: 'doa-keteguhan-hati',
-        category: 'harian',
-        badge: 'Doa Sehari-hari',
-        title: 'Doa Keteguhan Hati di Atas Hidayah',
-        surahNo: 3,
-        ayahNo: 8,
-        summary: 'Memohon agar hati tidak dipalingkan setelah memperoleh petunjuk dan dianugerahi rahmat.'
-      },
-      {
-        id: 'doa-adam',
-        category: 'nabi',
-        badge: 'Doa Nabi Adam AS',
-        title: 'Doa Taubat & Memohon Ampunan',
-        surahNo: 7,
-        ayahNo: 23,
-        summary: 'Pengakuan kekeliruan dan permohonan ampunan serta rahmat agar tidak termasuk golongan merugi.'
-      },
-      {
-        id: 'doa-ibrahim-keluarga',
-        category: 'nabi',
-        badge: 'Doa Nabi Ibrahim AS',
-        title: 'Doa Menjaga Salat untuk Diri & Keturunan',
-        surahNo: 14,
-        ayahNo: 40,
-        summary: 'Harapan agar diri sendiri beserta anak cucu dijadikan hamba yang istikamah mendirikan salat.'
-      },
-      {
-        id: 'doa-ibrahim-pasangan',
-        category: 'harian',
-        badge: 'Doa Keluarga',
-        title: 'Doa Keluarga Penyejuk Hati (Qurrata A\'yun)',
-        surahNo: 25,
-        ayahNo: 74,
-        summary: 'Memohon pasangan dan keturunan yang menenangkan hati serta menjadi teladan kebaikan.'
-      },
-      {
-        id: 'doa-musa',
-        category: 'nabi',
-        badge: 'Doa Nabi Musa AS',
-        title: 'Doa Kelapangan Dada & Kemudahan Urusan',
-        surahNo: 20,
-        ayahNo: 25,
-        summary: 'Munajat memohon kelapangan hati dan kelancaran tugas ketika menghadapi amanah besar.'
-      },
-      {
-        id: 'doa-yunus',
-        category: 'nabi',
-        badge: 'Doa Nabi Yunus AS',
-        title: 'Doa Tasbih Saat Menghadapi Kesulitan',
-        surahNo: 21,
-        ayahNo: 87,
-        summary: 'Pengakuan keesaan Allah, penyucian diri-Nya, dan penyesalan hamba saat dilanda kesempitan.'
-      },
-      {
-        id: 'doa-zakariya',
-        category: 'nabi',
-        badge: 'Doa Nabi Zakariya AS',
-        title: 'Doa Memohon Keturunan yang Baik',
-        surahNo: 3,
-        ayahNo: 38,
-        summary: 'Permohonan tulus agar dianugerahi keturunan saleh dari sisi Allah Yang Maha Mendengar doa.'
-      },
-      {
-        id: 'doa-nuh',
-        category: 'nabi',
-        badge: 'Doa Nabi Nuh AS',
-        title: 'Doa Berlindung dari Permintaan Tanpa Ilmu',
-        surahNo: 11,
-        ayahNo: 47,
-        summary: 'Memohon perlindungan dari meminta sesuatu yang tidak diketahui hakikatnya serta memohon ampunan.'
-      },
-      {
-        id: 'doa-kelapangan-beban',
-        category: 'harian',
-        badge: 'Doa Sehari-hari',
-        title: 'Doa Keringanan Beban & Pertolongan',
-        surahNo: 2,
-        ayahNo: 286,
-        summary: 'Memohon agar tidak dibebani ujian di luar kesanggupan, dimaafkan kesalahan, dan diberi pertolongan.'
-      }
-    ];
-
-    let doaShowTranslation = true;
-
-    async function renderDoaList() {
-      const container = document.getElementById('doaListContainer');
-      if (!container) return;
-
-      const query = (document.getElementById('doaSearchInput')?.value || '').trim().toLowerCase();
-      const catFilter = document.getElementById('doaCategorySelect')?.value || 'all';
-
-      const filtered = DOA_COLLECTION.filter(item => {
-        if (catFilter !== 'all' && item.category !== catFilter) return false;
-        if (!query) return true;
-        const meta = getSurahMeta(item.surahNo);
-        const surahName = meta ? meta.name.toLowerCase() : '';
-        return (
-          item.title.toLowerCase().includes(query) ||
-          item.badge.toLowerCase().includes(query) ||
-          item.summary.toLowerCase().includes(query) ||
-          surahName.includes(query) ||
-          `${item.surahNo}:${item.ayahNo}`.includes(query)
-        );
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl border-2 border-dashed border-[#E5DAC6] p-8 text-center space-y-1.5">
-            <div class="text-sm font-black text-[#0F2342]">Doa tidak ditemukan</div>
-            <p class="text-xs font-semibold text-slate-500">Coba kata kunci atau pilih kategori doa yang lain.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const meta = getSurahMeta(item.surahNo);
-        const surahLabel = meta ? `QS. ${meta.name} (${item.surahNo}): ${item.ayahNo}` : `QS. ${item.surahNo}:${item.ayahNo}`;
-        return `
-          <article id="doa-card-${item.id}" class="bg-white rounded-3xl border border-[#E5DAC6] p-4 sm:p-6 shadow-2xs space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F3ECE0]">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-1 rounded-xl bg-[#0F2342] text-[#F3D89E] text-[11px] font-black">
-                  ${item.badge}
-                </span>
-                <span class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] border border-[#E5DAC6] text-[#8E6222] text-[11px] font-extrabold">
-                  ${surahLabel}
-                </span>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  onclick="openQuranSurahReader(${item.surahNo}, ${item.ayahNo}); showView('quranReaderView');"
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#FAF7F2] hover:bg-[#F3ECE0] text-[#0F2342] border border-[#E5DAC6] inline-flex items-center gap-1.5 transition"
-                >
-                  <i class="fa-solid fa-book-open text-[11px] text-[#9E7232]"></i>
-                  <span>Mushaf</span>
-                </button>
-
-                <button
-                  type="button"
-                  id="doa-audio-btn-${item.id}"
-                  data-reader-audio-btn=""
-                  class="btn-3d-gold text-[#0F2342] text-xs font-black px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5"
-                >
-                  <i class="fa-solid fa-volume-high"></i>
-                  <span>Audio</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-base sm:text-lg font-black text-[#0F2342]">${item.title}</h3>
-              <p class="text-xs font-semibold text-slate-500 mt-0.5">${item.summary}</p>
-            </div>
-
-            <div id="doa-arabic-${item.id}" dir="rtl" class="font-arabic text-2xl sm:text-3xl text-[#0F2342] text-right leading-[2.2] bg-[#FAF7F2]/70 rounded-2xl px-4 py-3 border border-[#F0E7D6]">
-              <span class="text-xs font-sans text-slate-400">Memuat teks ayat...</span>
-            </div>
-
-            <p id="doa-trans-${item.id}" class="${doaShowTranslation ? '' : 'hidden'} text-xs sm:text-sm text-slate-600 font-medium leading-relaxed"></p>
-          </article>
-        `;
-      }).join('');
-
-      filtered.forEach(async (item) => {
-        const verses = await fetchSurahVerses(item.surahNo);
-        const verse = Array.isArray(verses) ? verses.find(v => Number(v.no) === Number(item.ayahNo)) : null;
-        const arEl = document.getElementById(`doa-arabic-${item.id}`);
-        const trEl = document.getElementById(`doa-trans-${item.id}`);
-        const audioBtn = document.getElementById(`doa-audio-btn-${item.id}`);
-
-        if (verse) {
-          if (arEl) {
-            arEl.innerHTML = `${verse.ar} <span class="text-[#C99648] font-bold text-xl">﴿${toArabicNumber(verse.no)}﴾</span>`;
-          }
-          if (trEl) {
-            trEl.textContent = verse.id || item.summary;
-          }
-          if (audioBtn && verse.global) {
-            audioBtn.setAttribute('data-reader-audio-btn', String(verse.global));
-            audioBtn.onclick = () => playSingleReaderAyahAudio(Number(verse.global), audioBtn);
-          }
-        } else if (arEl) {
-          arEl.innerHTML = `<span class="text-xs font-sans text-rose-600">Ayat belum tersedia offline. Buka menu Mushaf atau unduh paket 114 surah.</span>`;
-        }
-      });
-    }
-
     function initApp() {
       try {
         try {
@@ -6319,10 +6132,12 @@
           playSfx('pop');
           showView('iqraView');
         });
-        document.getElementById('hubOpenDoaBtn').addEventListener('click', () => {
+        document.getElementById('hubOpenDoaBtn').addEventListener('click', openDoaView);
+
+        document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
           stopActiveAudio();
           playSfx('pop');
-          showView('doaView');
+          showView('hubView');
         });
         document.getElementById('backFromDoaBtn').addEventListener('click', () => {
           stopActiveAudio();
@@ -6331,23 +6146,23 @@
         });
         document.getElementById('doaToggleTranslationBtn').addEventListener('click', () => {
           playSfx('pop');
-          doaShowTranslation = !doaShowTranslation;
-          const ic = document.getElementById('doaTranslationIcon');
+          doaState.showTranslation = !doaState.showTranslation;
+          const icon = document.getElementById('doaTranslationIcon');
           const lbl = document.getElementById('doaTranslationLabel');
-          if (ic) ic.className = doaShowTranslation ? 'fa-solid fa-language' : 'fa-solid fa-eye-slash';
-          if (lbl) lbl.textContent = doaShowTranslation ? 'Arti: Tampil' : 'Arti: Sembunyi';
+          if (icon) icon.className = doaState.showTranslation ? 'fa-solid fa-language' : 'fa-solid fa-eye-slash';
+          if (lbl) lbl.textContent = doaState.showTranslation ? 'Arti: Tampil' : 'Arti: Sembunyi';
           renderDoaList();
         });
-        document.getElementById('doaSearchInput').addEventListener('input', renderDoaList);
-        document.getElementById('doaCategorySelect').addEventListener('change', () => {
-          playSfx('pop');
+        document.getElementById('doaSearchInput').addEventListener('input', (e) => {
+          doaState.query = e.target.value || '';
           renderDoaList();
         });
-        document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
-          stopActiveAudio();
+        document.getElementById('doaCategorySelect').addEventListener('change', (e) => {
           playSfx('pop');
-          showView('hubView');
+          doaState.category = e.target.value || 'all';
+          renderDoaList();
         });
+
         document.getElementById('backFromQuranReaderBtn').addEventListener('click', () => {
           stopActiveAudio();
           playSfx('pop');
