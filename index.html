@@ -941,7 +941,7 @@
             Belajar Baca Qur'an
           </button>
           <button type="button" id="iqra-tab-kuis" onclick="switchIqraTab('kuis')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white/10 text-slate-100 hover:bg-white/15 border border-white/15">
-            Kuis Latihan
+            Latihan
           </button>
         </nav>
       </div>
@@ -1048,22 +1048,61 @@
         </div>
       </div>
 
-      <!-- SUB-TAB 4: KUIS LATIHAN -->
+      <!-- SUB-TAB 4: LATIHAN -->
       <div id="iqra-section-kuis" class="hidden space-y-5">
-        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm">
+        <div class="bg-white border-2 border-emerald-100 rounded-3xl p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-base sm:text-lg font-black text-emerald-950">
-              Kuis Latihan Hijaiyah &amp; Tajwid
+              Latihan Hijaiyah &amp; Tajwid
             </h3>
             <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
               Jawab pertanyaan untuk menguji pemahaman huruf, harakat, makhraj, dan hukum tajwid.
             </p>
+          </div>
+          <div id="iqra-quiz-progress-badge" class="px-3.5 py-1.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-black text-emerald-900">
+            Soal 1 dari 20 • Benar: 0
           </div>
         </div>
 
         <div id="iqra-quiz-arena" class="bg-white border-2 border-emerald-100 rounded-3xl p-5 sm:p-7 shadow-sm"></div>
       </div>
     </section>
+
+    <!-- MODAL POP-UP NOTIFIKASI SELESAI LATIHAN IQRA (>= 50% BENAR) -->
+    <div id="iqraPassModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border-2 border-[#D4A359] shadow-2xl text-center space-y-5 animate-pop my-auto">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-[#0F2342] to-[#1D3E6E] border-2 border-[#D4A359] text-[#E2B96E] flex items-center justify-center text-3xl shadow-md">
+          <i class="fa-solid fa-award"></i>
+        </div>
+
+        <div class="space-y-1.5">
+          <span id="iqraPassScoreBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-black">
+            Skor Latihan: 10/20 (50%)
+          </span>
+          <h3 class="text-xl sm:text-2xl font-black text-[#0F2342]">
+            MasyaAllah, Kamu Siap Melangkah!
+          </h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+            Kamu telah menyelesaikan seluruh soal latihan hijaiyah &amp; tajwid dengan baik. Yuk lanjutkan praktik langsung ke mushaf atau hafalan surah!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="iqraPassGoQuranBtn" type="button" class="btn-3d-gold text-[#0F2342] font-black py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-open-reader"></i>
+            <span>Baca Qur'an</span>
+          </button>
+          <button id="iqraPassGoHafidzBtn" type="button" class="btn-3d-green text-white font-black py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-book-quran text-[#E2B96E]"></i>
+            <span>Menu Hafidz</span>
+          </button>
+        </div>
+
+        <button id="iqraPassCloseBtn" type="button" class="w-full btn-3d-white py-2.5 rounded-xl text-xs font-extrabold text-slate-600">
+          Ulangi Latihan Lagi
+        </button>
+      </div>
+    </div>
 
     <!-- MODAL DETAIL TAJWID -->
     <div id="tajwidDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
@@ -4737,6 +4776,7 @@
       quizIndex: 0,
       quizSelected: null,
       quizScore: 0,
+      quizCorrectCount: 0,
       quizAnswered: 0,
     };
 
@@ -5656,8 +5696,16 @@
       if (!arena) return;
 
       ensureIqraQuizOrder();
+      const totalQuestions = QUIZ_QUESTIONS.length;
+      const currentNumber = Math.min(totalQuestions, iqraState.quizCursor + 1);
+      const badgeEl = document.getElementById('iqra-quiz-progress-badge');
+      if (badgeEl) {
+        badgeEl.textContent = `Soal ${currentNumber} dari ${totalQuestions} • Benar: ${iqraState.quizCorrectCount}`;
+      }
+
       const q = QUIZ_QUESTIONS[iqraState.quizIndex] || QUIZ_QUESTIONS[0];
       const hasAnswered = iqraState.quizSelected !== null;
+      const isLastQuestion = iqraState.quizCursor + 1 >= totalQuestions;
 
       arena.innerHTML = `
         <div class="text-center bg-amber-50/70 border-2 border-amber-200 rounded-3xl p-6 mb-6">
@@ -5720,13 +5768,33 @@
                   onclick="nextIqraQuizQuestion()"
                   class="shrink-0 btn-3d-green text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black"
                 >
-                  Latihan Berikutnya
+                  ${isLastQuestion ? 'Selesai Latihan' : 'Latihan Berikutnya'}
                 </button>
               </div>
             `
             : ''
         }
       `;
+    }
+
+    function openIqraPassModal(correctCount, totalQuestions) {
+      const modal = document.getElementById('iqraPassModal');
+      const badge = document.getElementById('iqraPassScoreBadge');
+      if (!modal) return;
+      const pct = Math.round((correctCount / Math.max(1, totalQuestions)) * 100);
+      if (badge) {
+        badge.textContent = `Skor Latihan: ${correctCount}/${totalQuestions} (${pct}%)`;
+      }
+      playSfx('ayahDone');
+      modal.classList.remove('hidden');
+    }
+
+    function resetIqraQuizSession() {
+      buildShuffledQuizOrder();
+      iqraState.quizSelected = null;
+      iqraState.quizScore = 0;
+      iqraState.quizCorrectCount = 0;
+      iqraState.quizAnswered = 0;
     }
 
     function submitIqraQuizAnswer(optionIdx) {
@@ -5738,6 +5806,7 @@
 
       if (optionIdx === q.answer) {
         iqraState.quizScore += 10;
+        iqraState.quizCorrectCount += 1;
         playSfx('ayahDone');
       } else {
         playSfx('wrong');
@@ -5748,9 +5817,17 @@
 
     function nextIqraQuizQuestion() {
       ensureIqraQuizOrder();
+      const totalQuestions = QUIZ_QUESTIONS.length;
       iqraState.quizCursor += 1;
-      if (iqraState.quizCursor >= iqraState.quizOrder.length) {
-        buildShuffledQuizOrder();
+      if (iqraState.quizCursor >= totalQuestions) {
+        const passed = iqraState.quizCorrectCount >= Math.ceil(totalQuestions * 0.5);
+        const finalCorrect = iqraState.quizCorrectCount;
+        resetIqraQuizSession();
+        renderIqraQuizArena();
+        if (passed) {
+          openIqraPassModal(finalCorrect, totalQuestions);
+        }
+        return;
       } else {
         iqraState.quizIndex = iqraState.quizOrder[iqraState.quizCursor];
       }
@@ -5777,7 +5854,7 @@
     }, null, 2);
 
     const SW_JS_TEXT = [
-      "const CACHE_NAME = 'hafidz-play-v85';",
+      "const CACHE_NAME = 'hafidz-play-v88';",
       "const CORE_ASSETS = [",
       "  './',",
       "  './index.html',",
@@ -5866,7 +5943,7 @@
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      ctx.strokeStyle = '#065F46';
+      ctx.strokeStyle = '#0F2342';
       ctx.lineWidth = 6.5;
       ctx.beginPath();
       ctx.moveTo(12, 55);
@@ -5887,7 +5964,7 @@
       ctx.stroke();
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#EAB308';
+      ctx.strokeStyle = '#D4A359';
       ctx.lineWidth = 6.5;
 
       ctx.beginPath();
@@ -5911,7 +5988,7 @@
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = '#064E3B';
+      ctx.fillStyle = '#0F2342';
       ctx.font = `900 ${Math.round(15.5 * scale)}px Nunito, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -6067,409 +6144,429 @@
 
     function initApp() {
       try {
-        try {
-          const favUrl = generateLogoDataUrl(192);
-          const favLink = document.querySelector('link[rel="icon"]');
-          if (favLink && window.location.protocol !== 'https:') {
-            favLink.href = favUrl;
-          }
-        } catch (e) {}
-
-        if (isRunningStandalone()) {
-          try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-          hideInstallOptionFromCapsule();
-        } else {
-          try {
-            if (localStorage.getItem(INSTALLED_FLAG_KEY) === '1') {
-              hideInstallOptionFromCapsule();
-            }
-          } catch (e) {}
-          if ('getInstalledRelatedApps' in navigator) {
-            navigator.getInstalledRelatedApps().then((apps) => {
-              if (Array.isArray(apps) && apps.length > 0) {
-                try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-                hideInstallOptionFromCapsule();
-              }
-            }).catch(() => {});
-          }
+        const favUrl = generateLogoDataUrl(192);
+        const favLink = document.querySelector('link[rel="icon"]');
+        if (favLink && window.location.protocol !== 'https:') {
+          favLink.href = favUrl;
         }
+      } catch (e) {}
 
-        window.matchMedia('(display-mode: standalone)').addEventListener('change', (evt) => {
-          if (evt.matches) {
-            try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+      if (isRunningStandalone()) {
+        try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+        hideInstallOptionFromCapsule();
+      } else {
+        try {
+          if (localStorage.getItem(INSTALLED_FLAG_KEY) === '1') {
             hideInstallOptionFromCapsule();
           }
-        });
-
-        loadSavedProgress();
-        loadQuranBookmarks();
-        loadQuranFavorites();
-        renderSurahGrid();
-        showView('hubView');
-        loadCachedSurahsFromIdb().then(() => {
-          syncAll114SurahsOffline();
-        });
-        initQrisImageHandler();
-
-        window.addEventListener('online', () => {
-          updateOfflineBadge();
-          syncAll114SurahsOffline();
-        });
-        window.addEventListener('offline', updateOfflineBadge);
-
-        document.getElementById('hubOpenHafidzBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          showView('homeView');
-        });
-        document.getElementById('hubOpenQuranReaderBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          showView('quranReaderView');
-        });
-        document.getElementById('hubOpenIqraBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          showView('iqraView');
-        });
-        document.getElementById('hubOpenDoaBtn').addEventListener('click', openDoaView);
-
-        document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          showView('hubView');
-        });
-        document.getElementById('backFromDoaBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          showView('hubView');
-        });
-        document.getElementById('doaToggleTranslationBtn').addEventListener('click', () => {
-          playSfx('pop');
-          doaState.showTranslation = !doaState.showTranslation;
-          const icon = document.getElementById('doaTranslationIcon');
-          const lbl = document.getElementById('doaTranslationLabel');
-          if (icon) icon.className = doaState.showTranslation ? 'fa-solid fa-language' : 'fa-solid fa-eye-slash';
-          if (lbl) lbl.textContent = doaState.showTranslation ? 'Arti: Tampil' : 'Arti: Sembunyi';
-          renderDoaList();
-        });
-        document.getElementById('doaSearchInput').addEventListener('input', (e) => {
-          doaState.query = e.target.value || '';
-          renderDoaList();
-        });
-        document.getElementById('doaCategorySelect').addEventListener('change', (e) => {
-          playSfx('pop');
-          doaState.category = e.target.value || 'all';
-          renderDoaList();
-        });
-
-        document.getElementById('backFromQuranReaderBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          playSfx('pop');
-          if (quranReaderState.viewMode === 'surah') {
-            renderQuranReaderMenu();
-          } else {
-            showView('hubView');
-          }
-        });
-
-        document.getElementById('readerBackToSurahMenuBtn').addEventListener('click', openQuranSurahMenu);
-        document.getElementById('readerContinueBookmarkBtn').addEventListener('click', () => {
-          const latest = getLatestQuranBookmark();
-          if (latest) {
-            openQuranSurahReader(latest.surahNo, latest.ayahNo);
-          }
-        });
-        document.getElementById('readerJumpBookmarkBtn').addEventListener('click', () => {
-          const mark = getSurahBookmarkAyah(quranReaderState.surahNo);
-          if (mark > 0) {
-            playSfx('pop');
-            scrollToReaderAyah(mark);
-          }
-        });
-        document.getElementById('readerMenuSearchInput').addEventListener('input', renderReaderSurahGrid);
-        document.getElementById('readerMenuFilterSelect').addEventListener('change', () => {
-          playSfx('pop');
-          renderReaderSurahGrid();
-        });
-
-        document.getElementById('readerToggleTranslationBtn').addEventListener('click', () => {
-          playSfx('pop');
-          quranReaderState.showTranslation = !quranReaderState.showTranslation;
-          if (quranReaderState.viewMode === 'surah') {
-            renderQuranReaderView(quranReaderState.surahNo, { preserveScroll: true });
-          }
-        });
-        document.getElementById('readerToggleFavoriteBtn').addEventListener('click', () => {
-          toggleQuranSurahFavorite(quranReaderState.surahNo);
-        });
-        document.getElementById('readerSurahSelect').addEventListener('change', (e) => {
-          openQuranSurahReader(Number(e.target.value));
-        });
-        const stepReaderSurah = (delta) => {
-          const nextNo = Math.min(114, Math.max(1, quranReaderState.surahNo + delta));
-          openQuranSurahReader(nextNo);
-        };
-        document.getElementById('prevReaderSurahBtn').addEventListener('click', () => stepReaderSurah(-1));
-        document.getElementById('nextReaderSurahBtn').addEventListener('click', () => stepReaderSurah(1));
-        document.getElementById('prevReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(-1));
-        document.getElementById('nextReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(1));
-
-        document.getElementById('brandHomeBtn').addEventListener('click', () => {
-          saveCurrentSessionProgressBeforeExit();
-          stopActiveAudio();
-          showView('hubView');
-        });
-        document.getElementById('backToMenuBtn').addEventListener('click', () => {
-          saveCurrentSessionProgressBeforeExit();
-          stopActiveAudio();
-          showView('homeView');
-        });
-        document.getElementById('backFromIqraBtn').addEventListener('click', () => {
-          playSfx('pop');
-          showView('hubView');
-        });
-
-        document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
-        document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
-        document.getElementById('mushafModeBadge').addEventListener('click', switchModeInsideActiveSurah);
-        document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
-        document.getElementById('filterSurahSelect').addEventListener('change', () => {
-          playSfx('pop');
-          renderSurahGrid();
-        });
-        document.getElementById('inProgressQuickBtn').addEventListener('click', () => {
-          playSfx('pop');
-          const filterSelect = document.getElementById('filterSurahSelect');
-          filterSelect.value = filterSelect.value === 'in_progress' ? 'all' : 'in_progress';
-          renderSurahGrid();
-        });
-
-        const headerMenuWrap = document.getElementById('headerMenuWrap');
-        const capsuleTube = document.getElementById('capsuleTube');
-        const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
-        const capsuleToggleIcon = document.getElementById('capsuleToggleIcon');
-        const soundLabelPill = document.getElementById('soundLabelPill');
-
-        function setCapsuleMenuOpen(isOpen) {
-          if (!capsuleTube || !headerMenuWrap) return;
-          capsuleTube.setAttribute('data-open', isOpen ? 'true' : 'false');
-          capsuleToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          headerMenuWrap.classList.toggle('capsule-open', isOpen);
-          if (capsuleToggleIcon) {
-            capsuleToggleIcon.className = isOpen
-              ? 'fa-solid fa-xmark text-lg'
-              : 'fa-solid fa-sliders text-base';
-          }
+        } catch (e) {}
+        if ('getInstalledRelatedApps' in navigator) {
+          navigator.getInstalledRelatedApps().then((apps) => {
+            if (Array.isArray(apps) && apps.length > 0) {
+              try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+              hideInstallOptionFromCapsule();
+            }
+          }).catch(() => {});
         }
+      }
 
-        capsuleToggleBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const currentlyOpen = capsuleTube.getAttribute('data-open') === 'true';
-          playSfx('pop');
-          setCapsuleMenuOpen(!currentlyOpen);
-        });
-
-        document.querySelectorAll('[data-capsule-proxy]').forEach((proxyBtn) => {
-          proxyBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const targetId = proxyBtn.getAttribute('data-capsule-proxy');
-            const targetEl = document.getElementById(targetId);
-            if (targetEl) targetEl.click();
-          });
-        });
-
-        document.addEventListener('click', (e) => {
-          if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
-            if (!headerMenuWrap.contains(e.target)) {
-              setCapsuleMenuOpen(false);
-            }
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closeTajwidDetailModal();
-            if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
-              setCapsuleMenuOpen(false);
-            }
-          }
-        });
-
-        const tajwidDetailModal = document.getElementById('tajwidDetailModal');
-        if (tajwidDetailModal) {
-          tajwidDetailModal.addEventListener('click', (e) => {
-            if (e.target === tajwidDetailModal) {
-              closeTajwidDetailModal();
-            }
-          });
-        }
-
-        document.getElementById('soundBtn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          state.sound = !state.sound;
-          document.getElementById('soundIcon').className = state.sound
-            ? "fa-solid fa-volume-high text-base"
-            : "fa-solid fa-volume-xmark text-base opacity-60";
-          if (soundLabelPill) {
-            soundLabelPill.textContent = state.sound ? 'Suara: Aktif' : 'Suara: Mati';
-          }
-          if (state.sound) playSfx('pop');
-        });
-
-        document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
-          e.stopPropagation();
-          playSfx('pop');
-          syncAll114SurahsOffline();
-        });
-
-        document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
-        document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
-        document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
-        document.getElementById('undoWordBtn').addEventListener('click', () => {
-          if (state.pickedWords.length > 0) {
-            removePickedWordAt(state.pickedWords.length - 1);
-          }
-        });
-        document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeAnswer);
-        document.getElementById('nextAyahBtn').addEventListener('click', () => {
-          if (state.ayahIndex + 1 >= state.verses.length) {
-            finishSurahSession();
-          } else {
-            loadSingleAyahFullMode(state.ayahIndex + 1);
-          }
-        });
-
-        document.getElementById('replaySurahBtn').addEventListener('click', () => {
-          if (!state.activeSurah) return;
-          const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
-            ? state.sessionCompletedAyahs
-            : 0;
-          startSurahGame(state.activeSurah.no, resumeIdx);
-        });
-        document.getElementById('resultHomeBtn').addEventListener('click', () => {
-          stopActiveAudio();
-          showView('homeView');
-        });
-
-        const resetModal = document.getElementById('resetModal');
-        document.getElementById('openResetBtn').addEventListener('click', () => {
-          setCapsuleMenuOpen(false);
-          resetModal.classList.remove('hidden');
-        });
-        document.getElementById('cancelResetBtn').addEventListener('click', () => {
-          resetModal.classList.add('hidden');
-        });
-        document.getElementById('confirmResetBtn').addEventListener('click', () => {
-          progressByMode = { step: {}, full: {} };
-          try {
-            localStorage.removeItem(PROGRESS_STORAGE_KEY);
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(LEGACY_STORAGE_KEY);
-          } catch (e) {}
-          refreshHeaderStats();
-          renderSurahGrid();
-          resetModal.classList.add('hidden');
-        });
-
-        const supportModal = document.getElementById('supportModal');
-        const closeSupport = () => supportModal.classList.add('hidden');
-        document.getElementById('supportHeaderBtn').addEventListener('click', () => {
-          playSfx('pop');
-          supportModal.classList.remove('hidden');
-        });
-        document.getElementById('closeSupportTopBtn').addEventListener('click', closeSupport);
-        document.getElementById('closeSupportModalBtn').addEventListener('click', closeSupport);
-        supportModal.addEventListener('click', (e) => {
-          if (e.target === supportModal) closeSupport();
-        });
-
-        const installModal = document.getElementById('installModal');
-        const directInstallBtn = document.getElementById('directInstallModalBtn');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          deferredInstallPrompt = e;
-          try { localStorage.removeItem(INSTALLED_FLAG_KEY); } catch (err) {}
-          showInstallOptionInCapsule();
-          directInstallBtn.classList.remove('hidden');
-        });
-
-        window.addEventListener('appinstalled', () => {
-          deferredInstallPrompt = null;
+      window.matchMedia('(display-mode: standalone)').addEventListener('change', (evt) => {
+        if (evt.matches) {
           try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-          directInstallBtn.classList.add('hidden');
           hideInstallOptionFromCapsule();
-        });
+        }
+      });
 
-        document.getElementById('installAppBtn').addEventListener('click', async () => {
-          setCapsuleMenuOpen(false);
-          if (isRunningStandalone()) {
+      loadSavedProgress();
+      loadQuranBookmarks();
+      loadQuranFavorites();
+      renderSurahGrid();
+      showView('hubView');
+      loadCachedSurahsFromIdb().then(() => {
+        syncAll114SurahsOffline();
+      });
+      initQrisImageHandler();
+
+      window.addEventListener('online', () => {
+        updateOfflineBadge();
+        syncAll114SurahsOffline();
+      });
+      window.addEventListener('offline', updateOfflineBadge);
+
+      document.getElementById('hubOpenHafidzBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('homeView');
+      });
+      document.getElementById('hubOpenQuranReaderBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('quranReaderView');
+      });
+      document.getElementById('hubOpenIqraBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('iqraView');
+      });
+      document.getElementById('hubOpenDoaBtn').addEventListener('click', openDoaView);
+
+      document.getElementById('backFromHafidzHubBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('hubView');
+      });
+      document.getElementById('backFromDoaBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        showView('hubView');
+      });
+      document.getElementById('doaSearchInput').addEventListener('input', (e) => {
+        doaState.query = e.target.value || '';
+        renderDoaList();
+      });
+      document.getElementById('doaCategorySelect').addEventListener('change', (e) => {
+        playSfx('pop');
+        doaState.category = e.target.value || 'all';
+        renderDoaList();
+      });
+      document.getElementById('doaToggleTranslationBtn').addEventListener('click', () => {
+        playSfx('pop');
+        doaState.showTranslation = !doaState.showTranslation;
+        const icon = document.getElementById('doaTranslationIcon');
+        const label = document.getElementById('doaTranslationLabel');
+        if (icon) icon.className = doaState.showTranslation ? 'fa-solid fa-language' : 'fa-solid fa-eye-slash';
+        if (label) label.textContent = doaState.showTranslation ? 'Arti: Tampil' : 'Arti: Sembunyi';
+        renderDoaList();
+      });
+
+      document.getElementById('backFromQuranReaderBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        playSfx('pop');
+        if (quranReaderState.viewMode === 'surah') {
+          renderQuranReaderMenu();
+        } else {
+          showView('hubView');
+        }
+      });
+
+      document.getElementById('readerBackToSurahMenuBtn').addEventListener('click', openQuranSurahMenu);
+      document.getElementById('readerContinueBookmarkBtn').addEventListener('click', () => {
+        const latest = getLatestQuranBookmark();
+        if (latest) {
+          openQuranSurahReader(latest.surahNo, latest.ayahNo);
+        }
+      });
+      document.getElementById('readerJumpBookmarkBtn').addEventListener('click', () => {
+        const mark = getSurahBookmarkAyah(quranReaderState.surahNo);
+        if (mark > 0) {
+          playSfx('pop');
+          scrollToReaderAyah(mark);
+        }
+      });
+      document.getElementById('readerMenuSearchInput').addEventListener('input', renderReaderSurahGrid);
+      document.getElementById('readerMenuFilterSelect').addEventListener('change', () => {
+        playSfx('pop');
+        renderReaderSurahGrid();
+      });
+
+      document.getElementById('readerToggleTranslationBtn').addEventListener('click', () => {
+        playSfx('pop');
+        quranReaderState.showTranslation = !quranReaderState.showTranslation;
+        if (quranReaderState.viewMode === 'surah') {
+          renderQuranReaderView(quranReaderState.surahNo, { preserveScroll: true });
+        }
+      });
+      document.getElementById('readerToggleFavoriteBtn').addEventListener('click', () => {
+        toggleQuranSurahFavorite(quranReaderState.surahNo);
+      });
+      document.getElementById('readerSurahSelect').addEventListener('change', (e) => {
+        openQuranSurahReader(Number(e.target.value));
+      });
+      const stepReaderSurah = (delta) => {
+        const nextNo = Math.min(114, Math.max(1, quranReaderState.surahNo + delta));
+        openQuranSurahReader(nextNo);
+      };
+      document.getElementById('prevReaderSurahBtn').addEventListener('click', () => stepReaderSurah(-1));
+      document.getElementById('nextReaderSurahBtn').addEventListener('click', () => stepReaderSurah(1));
+      document.getElementById('prevReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(-1));
+      document.getElementById('nextReaderSurahBottomBtn').addEventListener('click', () => stepReaderSurah(1));
+
+      document.getElementById('brandHomeBtn').addEventListener('click', () => {
+        saveCurrentSessionProgressBeforeExit();
+        stopActiveAudio();
+        showView('hubView');
+      });
+      document.getElementById('backToMenuBtn').addEventListener('click', () => {
+        saveCurrentSessionProgressBeforeExit();
+        stopActiveAudio();
+        showView('homeView');
+      });
+      document.getElementById('backFromIqraBtn').addEventListener('click', () => {
+        playSfx('pop');
+        showView('hubView');
+      });
+
+      const iqraPassModal = document.getElementById('iqraPassModal');
+      document.getElementById('iqraPassGoQuranBtn').addEventListener('click', () => {
+        if (iqraPassModal) iqraPassModal.classList.add('hidden');
+        playSfx('pop');
+        showView('quranReaderView');
+      });
+      document.getElementById('iqraPassGoHafidzBtn').addEventListener('click', () => {
+        if (iqraPassModal) iqraPassModal.classList.add('hidden');
+        playSfx('pop');
+        showView('homeView');
+      });
+      document.getElementById('iqraPassCloseBtn').addEventListener('click', () => {
+        if (iqraPassModal) iqraPassModal.classList.add('hidden');
+        playSfx('pop');
+      });
+      if (iqraPassModal) {
+        iqraPassModal.addEventListener('click', (e) => {
+          if (e.target === iqraPassModal) iqraPassModal.classList.add('hidden');
+        });
+      }
+
+      document.getElementById('modeStepBtn').addEventListener('click', () => setPlayMode('step'));
+      document.getElementById('modeFullBtn').addEventListener('click', () => setPlayMode('full'));
+      document.getElementById('mushafModeBadge').addEventListener('click', switchModeInsideActiveSurah);
+      document.getElementById('searchSurahInput').addEventListener('input', renderSurahGrid);
+      document.getElementById('filterSurahSelect').addEventListener('change', () => {
+        playSfx('pop');
+        renderSurahGrid();
+      });
+      document.getElementById('inProgressQuickBtn').addEventListener('click', () => {
+        playSfx('pop');
+        const filterSelect = document.getElementById('filterSurahSelect');
+        filterSelect.value = filterSelect.value === 'in_progress' ? 'all' : 'in_progress';
+        renderSurahGrid();
+      });
+
+      const headerMenuWrap = document.getElementById('headerMenuWrap');
+      const capsuleTube = document.getElementById('capsuleTube');
+      const capsuleToggleBtn = document.getElementById('capsuleToggleBtn');
+      const capsuleToggleIcon = document.getElementById('capsuleToggleIcon');
+      const soundLabelPill = document.getElementById('soundLabelPill');
+
+      function setCapsuleMenuOpen(isOpen) {
+        if (!capsuleTube || !headerMenuWrap) return;
+        capsuleTube.setAttribute('data-open', isOpen ? 'true' : 'false');
+        capsuleToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        headerMenuWrap.classList.toggle('capsule-open', isOpen);
+        if (capsuleToggleIcon) {
+          capsuleToggleIcon.className = isOpen
+            ? 'fa-solid fa-xmark text-lg'
+            : 'fa-solid fa-sliders text-base';
+        }
+      }
+
+      capsuleToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const currentlyOpen = capsuleTube.getAttribute('data-open') === 'true';
+        playSfx('pop');
+        setCapsuleMenuOpen(!currentlyOpen);
+      });
+
+      document.querySelectorAll('[data-capsule-proxy]').forEach((proxyBtn) => {
+        proxyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = proxyBtn.getAttribute('data-capsule-proxy');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) targetEl.click();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+          if (!headerMenuWrap.contains(e.target)) {
+            setCapsuleMenuOpen(false);
+          }
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeTajwidDetailModal();
+          if (iqraPassModal && !iqraPassModal.classList.contains('hidden')) {
+            iqraPassModal.classList.add('hidden');
+          }
+          if (capsuleTube && capsuleTube.getAttribute('data-open') === 'true') {
+            setCapsuleMenuOpen(false);
+          }
+        }
+      });
+
+      const tajwidDetailModal = document.getElementById('tajwidDetailModal');
+      if (tajwidDetailModal) {
+        tajwidDetailModal.addEventListener('click', (e) => {
+          if (e.target === tajwidDetailModal) {
+            closeTajwidDetailModal();
+          }
+        });
+      }
+
+      document.getElementById('soundBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.sound = !state.sound;
+        document.getElementById('soundIcon').className = state.sound
+          ? "fa-solid fa-volume-high text-base"
+          : "fa-solid fa-volume-xmark text-base opacity-60";
+        if (soundLabelPill) {
+          soundLabelPill.textContent = state.sound ? 'Suara: Aktif' : 'Suara: Mati';
+        }
+        if (state.sound) playSfx('pop');
+      });
+
+      document.getElementById('offlineReadyBadge').addEventListener('click', (e) => {
+        e.stopPropagation();
+        playSfx('pop');
+        syncAll114SurahsOffline();
+      });
+
+      document.getElementById('listenAyahBtn').addEventListener('click', playCurrentAyahAudio);
+      document.getElementById('listenCompleteAyahBtn').addEventListener('click', playCurrentAyahAudio);
+      document.getElementById('hintBtn').addEventListener('click', triggerHintWord);
+      document.getElementById('undoWordBtn').addEventListener('click', () => {
+        if (state.pickedWords.length > 0) {
+          removePickedWordAt(state.pickedWords.length - 1);
+        }
+      });
+      document.getElementById('checkFullAyahBtn').addEventListener('click', checkFullModeAnswer);
+      document.getElementById('nextAyahBtn').addEventListener('click', () => {
+        if (state.ayahIndex + 1 >= state.verses.length) {
+          finishSurahSession();
+        } else {
+          loadSingleAyahFullMode(state.ayahIndex + 1);
+        }
+      });
+
+      document.getElementById('replaySurahBtn').addEventListener('click', () => {
+        if (!state.activeSurah) return;
+        const resumeIdx = state.hearts <= 0 && state.sessionCompletedAyahs < state.verses.length
+          ? state.sessionCompletedAyahs
+          : 0;
+        startSurahGame(state.activeSurah.no, resumeIdx);
+      });
+      document.getElementById('resultHomeBtn').addEventListener('click', () => {
+        stopActiveAudio();
+        showView('homeView');
+      });
+
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('openResetBtn').addEventListener('click', () => {
+        setCapsuleMenuOpen(false);
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        progressByMode = { step: {}, full: {} };
+        try {
+          localStorage.removeItem(PROGRESS_STORAGE_KEY);
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        } catch (e) {}
+        refreshHeaderStats();
+        renderSurahGrid();
+        resetModal.classList.add('hidden');
+      });
+
+      const supportModal = document.getElementById('supportModal');
+      const closeSupport = () => supportModal.classList.add('hidden');
+      document.getElementById('supportHeaderBtn').addEventListener('click', () => {
+        playSfx('pop');
+        supportModal.classList.remove('hidden');
+      });
+      document.getElementById('closeSupportTopBtn').addEventListener('click', closeSupport);
+      document.getElementById('closeSupportModalBtn').addEventListener('click', closeSupport);
+      supportModal.addEventListener('click', (e) => {
+        if (e.target === supportModal) closeSupport();
+      });
+
+      const installModal = document.getElementById('installModal');
+      const directInstallBtn = document.getElementById('directInstallModalBtn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        try { localStorage.removeItem(INSTALLED_FLAG_KEY); } catch (err) {}
+        showInstallOptionInCapsule();
+        directInstallBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+        directInstallBtn.classList.add('hidden');
+        hideInstallOptionFromCapsule();
+      });
+
+      document.getElementById('installAppBtn').addEventListener('click', async () => {
+        setCapsuleMenuOpen(false);
+        if (isRunningStandalone()) {
+          hideInstallOptionFromCapsule();
+          return;
+        }
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
             hideInstallOptionFromCapsule();
             return;
           }
-          if (deferredInstallPrompt) {
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              deferredInstallPrompt = null;
-              try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-              hideInstallOptionFromCapsule();
-              return;
-            }
-          }
-          installModal.classList.remove('hidden');
-          runPwaDiagnostics();
-        });
-
-        directInstallBtn.addEventListener('click', async () => {
-          if (!deferredInstallPrompt) return;
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          deferredInstallPrompt = null;
-          directInstallBtn.classList.add('hidden');
-          installModal.classList.add('hidden');
-          if (choice && choice.outcome === 'accepted') {
-            try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
-            hideInstallOptionFromCapsule();
-          }
-        });
-
-        document.getElementById('recheckPwaBtn').addEventListener('click', runPwaDiagnostics);
-        document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
-          installModal.classList.add('hidden');
-        });
-        installModal.addEventListener('click', (e) => {
-          if (e.target === installModal) installModal.classList.add('hidden');
-        });
-
-        document.getElementById('dlManifestBtn').addEventListener('click', () => {
-          downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
-        });
-        document.getElementById('dlSwBtn').addEventListener('click', () => {
-          downloadTextFile('sw.js', SW_JS_TEXT, 'application/javascript');
-        });
-        document.getElementById('dlIcon192Btn').addEventListener('click', () => {
-          downloadLogoPng(192, 'icon-192.png');
-        });
-        document.getElementById('dlIcon512Btn').addEventListener('click', () => {
-          downloadLogoPng(512, 'icon-512.png');
-        });
-
-        const copyManifestBtn = document.getElementById('copyManifestBtn');
-        copyManifestBtn.addEventListener('click', () => {
-          copyHelperText(MANIFEST_JSON_TEXT, copyManifestBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin manifest`);
-        });
-        const copySwBtn = document.getElementById('copySwBtn');
-        copySwBtn.addEventListener('click', () => {
-          copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin sw.js`);
-        });
-
-        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
         }
-      } catch (err) {
-        console.error('Hafidz Play init error:', err);
+        installModal.classList.remove('hidden');
+        runPwaDiagnostics();
+      });
+
+      directInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        directInstallBtn.classList.add('hidden');
+        installModal.classList.add('hidden');
+        if (choice && choice.outcome === 'accepted') {
+          try { localStorage.setItem(INSTALLED_FLAG_KEY, '1'); } catch (e) {}
+          hideInstallOptionFromCapsule();
+        }
+      });
+
+      document.getElementById('recheckPwaBtn').addEventListener('click', runPwaDiagnostics);
+      document.getElementById('closeInstallModalBtn').addEventListener('click', () => {
+        installModal.classList.add('hidden');
+      });
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) installModal.classList.add('hidden');
+      });
+
+      document.getElementById('dlManifestBtn').addEventListener('click', () => {
+        downloadTextFile('manifest.json', MANIFEST_JSON_TEXT, 'application/json');
+      });
+      document.getElementById('dlSwBtn').addEventListener('click', () => {
+        downloadTextFile('sw.js', SW_JS_TEXT, 'application/javascript');
+      });
+      document.getElementById('dlIcon192Btn').addEventListener('click', () => {
+        downloadLogoPng(192, 'icon-192.png');
+      });
+      document.getElementById('dlIcon512Btn').addEventListener('click', () => {
+        downloadLogoPng(512, 'icon-512.png');
+      });
+
+      const copyManifestBtn = document.getElementById('copyManifestBtn');
+      copyManifestBtn.addEventListener('click', () => {
+        copyHelperText(MANIFEST_JSON_TEXT, copyManifestBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin manifest`);
+      });
+      const copySwBtn = document.getElementById('copySwBtn');
+      copySwBtn.addEventListener('click', () => {
+        copyHelperText(SW_JS_TEXT, copySwBtn, `<i class="fa-solid fa-copy mr-1"></i>Salin sw.js`);
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       }
     }
 
